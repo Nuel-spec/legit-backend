@@ -1,0 +1,32 @@
+import { z } from 'zod';
+
+const database = z.object({
+  host: z.string().min(1), port: z.coerce.number().int().min(1).max(65535),
+  database: z.string().regex(/^[a-zA-Z0-9_]+$/), user: z.string().min(1), password: z.string().min(1)
+});
+const schema = z.object({
+  environment: z.enum(['development', 'test', 'production']),
+  port: z.coerce.number().int().min(1).max(65535),
+  logLevel: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']), db: database
+});
+export type DatabaseConfig = z.infer<typeof database>;
+export type Config = z.infer<typeof schema>;
+export class ConfigurationError extends Error {
+  constructor() { super('Invalid or missing configuration. Check the documented environment variables.'); }
+}
+export function loadConfig(env: NodeJS.ProcessEnv): Config {
+  const parsed = schema.safeParse({ environment: env.NODE_ENV ?? 'development', port: env.PORT ?? 4000,
+    logLevel: env.LOG_LEVEL ?? 'info', db: { host: env.DB_HOST, port: env.DB_PORT ?? 3306,
+      database: env.DB_NAME, user: env.DB_USER, password: env.DB_PASSWORD } });
+  if (!parsed.success) throw new ConfigurationError();
+  return parsed.data;
+}
+export function loadTestDatabase(env: NodeJS.ProcessEnv): DatabaseConfig {
+  // No fallback to application credentials; guard executes before any connection or DDL.
+  if (env.NODE_ENV === 'production' || env.TEST_DB_NAME !== 'legit_hair_b01_test') throw new ConfigurationError();
+  const parsed = database.safeParse({ host: env.TEST_DB_HOST, port: env.TEST_DB_PORT ?? 3306,
+    database: env.TEST_DB_NAME, user: env.TEST_DB_USER, password: env.TEST_DB_PASSWORD });
+  if (!parsed.success) throw new ConfigurationError();
+  if (env.DB_NAME === parsed.data.database) throw new ConfigurationError();
+  return parsed.data;
+}
