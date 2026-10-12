@@ -7,7 +7,8 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 ## Current milestone
 CURRENT_MILESTONE: B01
-STATUS: NOT_STARTED
+STATUS: BLOCKED
+Implementation and non-database checks completed on 12 October 2026. Real MySQL 8.4 migration/integration evidence is blocked by missing local server and TEST_DB_* configuration. See docs/milestones/B01-summary.md and B01-test-results.md. B01 is not locally verified or owner accepted; do not start B02.
 All B02–B12 milestones are NOT_STARTED. No implementation or tests were performed when this planning pack was created.
 
 ## Decisions before dependent implementation
