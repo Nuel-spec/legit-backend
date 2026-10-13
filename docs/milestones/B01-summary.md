@@ -1,5 +1,23 @@
 # B01 foundation summary
 
+## Current closeout — 13 October 2026
+
+Status: LOCAL_VERIFIED. B01 implementation and all required local checks are complete. Separate MySQL Community 8.4.8 is running on 127.0.0.1:3307, matching the CI service version. Runtime, migration and disposable-test accounts have separate schema-scoped grants. Generated credentials and database data are Git-ignored. XAMPP's existing data/connection are preserved; phpMyAdmin has a second cookie-authenticated connection. See docs/local-mysql.md for start/stop commands and private credential locations.
+
+Real MySQL testing exposed and resolved a migration bug: mysql2's configured BIGINT handling returns GET_LOCK success as the string "1". The runner now accepts numeric or string success and releases the acquired lock. The migration SQL/checksum is unchanged. Updated scripts/verify-postman.mjs executes the full collection against real migrated MySQL and a separate outage process; added scripts/local-mysql.ps1 and docs/local-mysql.md, updated .env.example ports, README and .gitignore/ESLint exclusions for local tooling.
+
+Final evidence under evidence/B01/2026-10-13/: lint/typecheck/build all exit 0; npm test exits 0 with 5 unit, 7 API and 6 real MySQL tests passed, 0 failures/pending; migration/seed exit 0; full Newman collection has 6 requests, 24 assertions, 0 failures; backend npm audit reports 0 vulnerabilities. Pre-fix failures are retained as *-before-lock-fix.txt. MySQL shutdown/start/status scripts were executed successfully; the server is running after restart. The downloaded server binary has a valid Oracle Authenticode signature; archive SHA-256 is recorded in installation.json. See B01-test-results.md for exact commands and counts.
+
+Migration 001_foundation is applied to development/test schemas. Real tests now prove clean application, concurrent serialization, interrupted-record recovery, checksum drift rejection/repair and idempotent synthetic seeding. MySQL DDL still commits implicitly: use unchanged idempotent reruns or reviewed forward migrations, not promised transactional rollback. Tests reset only their two tables in the disposable schema. No production schema or data was touched.
+
+Import the two postman/ JSON files, set baseUrl=http://localhost:4000 and run npm run dev plus folder B01. Successful /ready requires the migrated development schema and the SELECT-only runtime account in .env. Run B01 outage against a separate app on port 4001 with DB_PORT=1, using unavailableBaseUrl=http://localhost:4001. No auth tokens or business IDs are needed; npm run seed:test creates synthetic metadata ID 1. Exact negative JSON bodies/assertions remain embedded. Full collection automation is now verified; manual Postman app clicks are not claimed.
+
+Local verification permits the requested feature-branch push. Remote CI will be inspected after push and its actual result recorded. Owner acceptance remains pending, as do final production MySQL/hosting and later business/provider decisions. No deployment, main merge or B02 work. The prepared review description is B01-pr-description.md; the complete copy-ready next prompt is B02-next-prompt.md and requires explicit B01 acceptance.
+
+## Historical closeout — 12 October 2026
+
+The following records describe the earlier blocked state; the current results above supersede its open local-MySQL gates.
+
 Date: 12 October 2026. Status: BLOCKED. Implemented B01 only on feature/B01-backend-foundation. Non-database local checks pass; required MySQL verification does not. No owner acceptance is inferred.
 
 ## Completed implementation

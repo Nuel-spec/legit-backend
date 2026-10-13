@@ -1,5 +1,36 @@
 # B01 actual test results
 
+## Current verification — 13 October 2026
+
+Windows PowerShell, Node v24.19.0, npm 11.17.0, genuine MySQL Community 8.4.8 on 127.0.0.1:3307. All current local checks pass. Evidence directory: docs/milestones/evidence/B01/2026-10-13/.
+
+| Command | Actual final result | Evidence file |
+| --- | --- | --- |
+| npm run lint | Exit 0 | lint.txt |
+| npm run typecheck | Exit 0 | typecheck.txt |
+| npm run build | Exit 0 | build.txt |
+| npm test | Exit 0; unit 5 passed, API 7 passed, real MySQL 6 passed; total 18 passed, 0 failed, 0 pending | npm-test.txt |
+| npm run migrate with DOTENV_CONFIG_PATH=.env.migration | Exit 0; dedicated migration user, development schema | migrate.txt |
+| npm run seed:test | Exit 0; disposable test schema only | seed.txt |
+| node scripts/verify-postman.mjs | Exit 0; 6 requests, 24 assertions, 0 failures | postman.txt, postman.json |
+| npm audit --json | Exit 0; 0 reported backend dependency vulnerabilities | dependency-audit.json |
+| mysql version/schema/grant query | Exit 0; 8.4.8 and isolated account grants | mysql-version-grants.txt |
+| ./scripts/local-mysql.ps1 stop / start / status | Each exit 0; graceful shutdown then restart, loopback port accepting connections | mysql-stop.txt (no stdout), mysql-start.txt, mysql-status.txt |
+
+Verification commands used `2>&1 | Tee-Object <evidence-file>; exit $LASTEXITCODE` or an equivalent captured exit-code variable. Migration command: set `$env:DOTENV_CONFIG_PATH = '.env.migration'`, run `npm run migrate`, then remove Env:DOTENV_CONFIG_PATH in finally. Newman command: set NEWMAN_MODULE_PATH to the absolute `.local/postman-tools/node_modules/newman/index.js`, B01_EVIDENCE_DIR to the dated directory, run `node scripts/verify-postman.mjs`, then remove both process variables. Independently installed tooling command: `npm install --prefix .local/postman-tools --no-save --package-lock=false --ignore-scripts newman@6.2.3`; this does not change backend package.json/lockfile or CI dependencies. Newman emitted a deprecation warning but all requests/assertions passed. Manual Postman app execution remains unclaimed.
+
+Installation commands: `Invoke-WebRequest -Uri https://cdn.mysql.com/archives/mysql-8.4/mysql-8.4.8-winx64.zip -OutFile .local/mysql-8.4.8-winx64.zip -UseBasicParsing`; `Expand-Archive -LiteralPath .local/mysql-8.4.8-winx64.zip -DestinationPath .local`; mysqld `--no-defaults --initialize-insecure --basedir=<absolute-local-binary-directory> --datadir=<new-absolute-local-data-directory> --console`; hidden Start-Process with `--defaults-file=<absolute .local/mysql.ini>` and `--init-file=<private .local/bootstrap.sql>`. Initialization never accepted client connections; private init-file secured root and provisioned accounts before normal startup. Bootstrap SQL was removed after success. Local files contain generated secrets and are excluded from Git; neither passwords nor SQL containing them are exported.
+
+Actual server query: mysql.exe `--defaults-extra-file=.local/mysql-admin.cnf --batch --skip-column-names -e "SELECT VERSION(); SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME LIKE 'legit_hair%'; SHOW GRANTS FOR 'legit_app'@'127.0.0.1'; SHOW GRANTS FOR 'legit_migrate'@'127.0.0.1'; SHOW GRANTS FOR 'legit_test'@'127.0.0.1';"`. PHP validation: `C:/xampp/php/php.exe -l .local/phpmyadmin-config-proposed.php` and the installed C:/xampp/phpMyAdmin/config.inc.php both passed. The original phpMyAdmin configuration was privately backed up, then the prepared second connection was copied into place with approved filesystem escalation. Authenticode verification returned Valid with Oracle America, Inc. signer. SHA-256/hash and source URL are in installation.json.
+
+Initial real MySQL attempt exposed an implementation failure: GET_LOCK returned string '1', while the runner required numeric 1. Migration/seed exited 1. npm test passed 5 unit, 7 API and 1 MySQL test, with 5 MySQL failures (lock failure and subsequent missing-table cascades), exit 5. These actual failures remain in migrate-before-lock-fix.txt, seed-before-lock-fix.txt and npm-test-before-lock-fix.txt. Safe diagnosis printed only lock return type/value and a boolean identifying lock failure. Fix accepts either success representation; no SQL/checksum or money handling was changed. All affected checks were rerun and now pass.
+
+The six real MySQL tests exercised missing-migration readiness, clean DDL, three simultaneous migration calls, DDL-before-record recovery, checksum drift/repair, repeat seeding and an unavailable connection. No MariaDB or in-memory substitution. Postman now additionally proves 200 readiness using the SELECT-only development account and 503 from a real closed port. Runtime grants are SELECT on development only; migration grants CREATE/SELECT/INSERT there; test grants CREATE/DROP/SELECT/INSERT/UPDATE/DELETE only on the disposable schema. No business/provider/socket checks apply to B01; no deployment or owner acceptance occurred. Remote CI remains to be inspected after the push.
+
+## Historical verification — 12 October 2026
+
+The following records describe the prior blocked state and earlier tool setup. Current results above supersede its local verification outcome.
+
 Date: 12 October 2026. Environment: Windows PowerShell, Node v24.19.0, npm 11.17.0. Baseline repository contained planning documents and no application/test suite. No baseline automated failures existed. Final implementation commit: 0d03f4a.
 
 | Command/check | Actual result | Evidence |

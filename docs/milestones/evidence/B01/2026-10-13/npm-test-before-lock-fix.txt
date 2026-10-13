@@ -1,0 +1,88 @@
+
+> legit-hair-backend@0.1.0 test
+> npm run test:unit && npm run test:api && npm run test:integration
+
+
+> legit-hair-backend@0.1.0 test:unit
+> mocha --import=tsx test/unit/**/*.test.ts
+
+
+
+  configuration and logging
+    √ requires database configuration without exposing values
+    √ rejects invalid ports and environments
+    √ prevents test commands from using application or production schemas
+    √ fails boot with a nonzero exit and safe output before listening (6271ms)
+    √ redacts known structured secret fields
+
+
+  5 passing (6s)
+
+
+> legit-hair-backend@0.1.0 test:api
+> mocha --import=tsx test/api/**/*.test.ts
+
+
+
+  operational API
+    √ returns health independently of database availability (55ms)
+    √ returns ready with the envelope and caller request ID
+    √ returns safe 503 and recovers when the database returns
+    √ replaces unsafe request IDs and keeps concurrent requests distinct
+    √ handles unknown versioned routes without echoing URL secrets
+    √ sanitizes parser errors and body size failures (52ms)
+    √ sanitizes unexpected async errors in both response and logs
+
+
+  7 passing (195ms)
+
+
+> legit-hair-backend@0.1.0 test:integration
+> mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts
+
+
+
+  real MySQL 8.4 foundation (isolated schema only)
+    1) fails readiness before migration, applies clean migrations and becomes ready
+    2) serializes concurrent migration runs without duplicate records
+    3) recovers from DDL completion before migration recording
+    4) rejects migration drift and restores readiness after repair
+    5) seeds a synthetic fixture idempotently
+    √ fails readiness for an unavailable real connection without leaking credentials
+
+
+  1 passing (262ms)
+  5 failing
+
+  1) real MySQL 8.4 foundation (isolated schema only)
+       fails readiness before migration, applies clean migrations and becomes ready:
+     Error: Migration lock unavailable
+      at migrate (src\db\migrations.ts:14:40)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (test\integration\mysql.test.ts:23:5)
+
+  2) real MySQL 8.4 foundation (isolated schema only)
+       serializes concurrent migration runs without duplicate records:
+     Error: Unknown table 'legit_hair_b01_test.foundation_metadata'
+      at Context.<anonymous> (test\integration\mysql.test.ts:27:14)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  3) real MySQL 8.4 foundation (isolated schema only)
+       recovers from DDL completion before migration recording:
+     Error: Table 'legit_hair_b01_test.schema_migrations' doesn't exist
+      at Context.<anonymous> (test\integration\mysql.test.ts:34:14)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  4) real MySQL 8.4 foundation (isolated schema only)
+       rejects migration drift and restores readiness after repair:
+     Error: Table 'legit_hair_b01_test.schema_migrations' doesn't exist
+      at Context.<anonymous> (test\integration\mysql.test.ts:38:14)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  5) real MySQL 8.4 foundation (isolated schema only)
+       seeds a synthetic fixture idempotently:
+     Error: Migration lock unavailable
+      at migrate (src\db\migrations.ts:14:40)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async seedTest (src\db\migrations.ts:31:3)
+      at async Context.<anonymous> (test\integration\mysql.test.ts:44:5)

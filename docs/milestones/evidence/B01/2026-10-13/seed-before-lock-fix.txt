@@ -1,0 +1,10 @@
+
+> legit-hair-backend@0.1.0 seed:test
+> tsx src/db/cli.ts seed:test
+
+node.exe : Database command failed. Check configuration, MySQL availability and migration state.
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Database comman...igration state.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
