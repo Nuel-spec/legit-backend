@@ -7,8 +7,8 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 ## Current milestone
 CURRENT_MILESTONE: B01
-STATUS: LOCAL_VERIFIED
-Required local checks completed on 13 October 2026 against separate MySQL 8.4.8: 18 tests and 24 Postman assertions passed. See docs/milestones/B01-summary.md and B01-test-results.md. GitHub CI and explicit owner acceptance remain gates; do not start B02.
+STATUS: READY_FOR_REVIEW
+Required local checks completed on 13 October 2026 against separate MySQL 8.4.8: 18 tests and 24 Postman assertions passed. Feature branch pushed and GitHub CI passed. See docs/milestones/B01-summary.md and B01-test-results.md. Explicit owner acceptance remains required; do not merge or start B02.
 All B02–B12 milestones are NOT_STARTED. No implementation or tests were performed when this planning pack was created.
 
 ## Decisions before dependent implementation

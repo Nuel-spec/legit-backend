@@ -2,7 +2,7 @@
 
 ## Current closeout — 13 October 2026
 
-Status: LOCAL_VERIFIED. B01 implementation and all required local checks are complete. Separate MySQL Community 8.4.8 is running on 127.0.0.1:3307, matching the CI service version. Runtime, migration and disposable-test accounts have separate schema-scoped grants. Generated credentials and database data are Git-ignored. XAMPP's existing data/connection are preserved; phpMyAdmin has a second cookie-authenticated connection. See docs/local-mysql.md for start/stop commands and private credential locations.
+Status: READY_FOR_REVIEW. B01 implementation, all required local checks and GitHub CI are complete. Separate MySQL Community 8.4.8 is running on 127.0.0.1:3307, matching the CI service version. Runtime, migration and disposable-test accounts have separate schema-scoped grants. Generated credentials and database data are Git-ignored. XAMPP's existing data/connection are preserved; phpMyAdmin has a second cookie-authenticated connection. See docs/local-mysql.md for start/stop commands and private credential locations.
 
 Real MySQL testing exposed and resolved a migration bug: mysql2's configured BIGINT handling returns GET_LOCK success as the string "1". The runner now accepts numeric or string success and releases the acquired lock. The migration SQL/checksum is unchanged. Updated scripts/verify-postman.mjs executes the full collection against real migrated MySQL and a separate outage process; added scripts/local-mysql.ps1 and docs/local-mysql.md, updated .env.example ports, README and .gitignore/ESLint exclusions for local tooling.
 
@@ -12,7 +12,7 @@ Migration 001_foundation is applied to development/test schemas. Real tests now 
 
 Import the two postman/ JSON files, set baseUrl=http://localhost:4000 and run npm run dev plus folder B01. Successful /ready requires the migrated development schema and the SELECT-only runtime account in .env. Run B01 outage against a separate app on port 4001 with DB_PORT=1, using unavailableBaseUrl=http://localhost:4001. No auth tokens or business IDs are needed; npm run seed:test creates synthetic metadata ID 1. Exact negative JSON bodies/assertions remain embedded. Full collection automation is now verified; manual Postman app clicks are not claimed.
 
-Local verification permits the requested feature-branch push. Remote CI will be inspected after push and its actual result recorded. Owner acceptance remains pending, as do final production MySQL/hosting and later business/provider decisions. No deployment, main merge or B02 work. The prepared review description is B01-pr-description.md; the complete copy-ready next prompt is B02-next-prompt.md and requires explicit B01 acceptance.
+Feature branch feature/B01-backend-foundation pushed successfully to GitHub (remote advanced from 304db03 to 04d72b3 without force). [CI run 38379610678](https://github.com/Nuel-spec/legit-backend/actions/runs/38379610678) completed successfully for implementation commit 04d72b3; actual step results are in evidence/B01/2026-10-13/github-ci.json. CI passed npm ci, lint, typecheck, build, npm test and seed:test. Owner acceptance remains pending, as do final production MySQL/hosting and later business/provider decisions. No deployment, main merge or B02 work. The prepared review description is B01-pr-description.md; the complete copy-ready next prompt is B02-next-prompt.md and requires explicit B01 acceptance.
 
 ## Historical closeout — 12 October 2026
 
