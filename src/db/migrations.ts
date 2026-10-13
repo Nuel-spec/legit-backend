@@ -11,7 +11,9 @@ export async function migrate(pool: DatabasePool) {
   let locked = false;
   try {
     const [lock] = await connection.query<RowDataPacket[]>("SELECT GET_LOCK(CONCAT(DATABASE(), ':migrate'), 5) AS acquired");
-    if (lock[0]?.acquired !== 1) throw new Error('Migration lock unavailable');
+    // mysql2 returns BIGINT results as strings when bigNumberStrings is enabled.
+    const acquired = lock[0]?.acquired;
+    if (acquired !== 1 && acquired !== '1') throw new Error('Migration lock unavailable');
     locked = true;
     await connection.query('CREATE TABLE IF NOT EXISTS schema_migrations (id VARCHAR(64) PRIMARY KEY, checksum CHAR(64) NOT NULL, applied_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)) ENGINE=InnoDB');
     const [rows] = await connection.execute<RowDataPacket[]>('SELECT checksum FROM schema_migrations WHERE id = ?', ['001_foundation']);
