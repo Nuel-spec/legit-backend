@@ -11,6 +11,8 @@ B01 foundation only. Node 24.19.0, Express 5 and TypeScript. XAMPP MariaDB 10.4 
 5. `npm run migrate:local` reads private .env.migration and applies the migration to MariaDB. `npm run migrate` uses DB_* from the current environment for other deployments. `npm run seed:test` always targets the isolated MySQL test schema, creating synthetic metadata ID 1. Commands do not create databases/users; HTTP checks need no IDs.
 6. `npm run dev`, or `npm run build` followed by `npm start`. Dotenv loads `.env`; environment variables override it.
 
+At the default LOG_LEVEL=info, each server start logs `Database connected successfully` after a real database connection/version check. If the check fails, it logs `Database connection failed. Check database configuration and availability.` without credentials or raw errors. Health/readiness remain available for diagnosis; a success message does not replace the migration readiness check.
+
 Use phpMyAdmin's original XAMPP connection to browse local development data. Node runs independently of Apache. Daily startup is simply: start XAMPP MySQL, then run `npm run dev`. Apache is needed only for phpMyAdmin.
 
 ## Verification

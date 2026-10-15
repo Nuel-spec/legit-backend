@@ -1,0 +1,7 @@
+{
+  "recordedFromExecutedToolOutput": true,
+  "checks": [
+    { "command": "npm run typecheck", "exitCode": 0, "output": "> legit-hair-backend@0.1.0 typecheck\n> tsc --noEmit\n", "diagnostics": [] },
+    { "command": "npm run build", "exitCode": 0, "output": "> legit-hair-backend@0.1.0 build\n> tsc -p tsconfig.build.json\n", "diagnostics": [] }
+  ]
+}

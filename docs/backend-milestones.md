@@ -1,5 +1,7 @@
 # Backend milestone tracker
 
+Startup logging amendment, 15 October 2026: a real connection/version check now logs success or a safe failure on server start. Local lint/typecheck/build, 21 regression tests and 2 process smoke cases passed. See the dated startup-log evidence directory. B01 remains READY_FOR_REVIEW.
+
 Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL compatibility testing remains required. Local amendment checks passed (21 tests, 24 Postman assertions), and [amendment CI run 38809716073](https://github.com/Nuel-spec/legit-backend/actions/runs/38809716073) passed for c656dc9. PRD remains the scope authority. Passing tests does not establish owner acceptance.
 
 | Milestone | Scope | Status | Entry/exit gate |

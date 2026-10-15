@@ -1,0 +1,54 @@
+[
+  {
+    "case": "actual MariaDB",
+    "expectedMessage": "Database connected successfully",
+    "passed": true,
+    "logs": [
+      {
+        "level": 30,
+        "time": 1792099991089,
+        "port": 64274,
+        "msg": "server listening"
+      },
+      {
+        "level": 30,
+        "time": 1792099991129,
+        "msg": "Database connected successfully"
+      },
+      {
+        "level": 30,
+        "time": 1792099991187,
+        "requestId": "9f7fbbae-8ed8-4387-a58d-f1bbfba1ba8c",
+        "method": "GET",
+        "status": 200,
+        "msg": "request completed"
+      }
+    ]
+  },
+  {
+    "case": "unavailable database",
+    "expectedMessage": "Database connection failed. Check database configuration and availability.",
+    "passed": true,
+    "logs": [
+      {
+        "level": 30,
+        "time": 1792099991788,
+        "port": 64278,
+        "msg": "server listening"
+      },
+      {
+        "level": 50,
+        "time": 1792099991803,
+        "msg": "Database connection failed. Check database configuration and availability."
+      },
+      {
+        "level": 30,
+        "time": 1792099991828,
+        "requestId": "9ef3482f-e3ce-48dc-9d44-8fd3ba93baa2",
+        "method": "GET",
+        "status": 200,
+        "msg": "request completed"
+      }
+    ]
+  }
+]

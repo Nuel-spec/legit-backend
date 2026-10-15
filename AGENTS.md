@@ -8,6 +8,7 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 ## Current milestone
 CURRENT_MILESTONE: B01
 STATUS: READY_FOR_REVIEW
+Startup logging amendment verified on 15 October 2026: 21 regression tests and 2 real-process startup smoke cases passed; see docs/milestones/evidence/B01/2026-10-15-startup-log/.
 Updated 15 October 2026 for owner-requested XAMPP MariaDB development. Local checks: 21 tests passed including 6 real MySQL compatibility tests; 24 MariaDB-backed Postman assertions passed. Amendment pushed and GitHub CI run 38809716073 passed. Approved MariaDB system-table repair and permission-row loss are documented in docs/local-mariadb.md. Explicit owner acceptance remains required; do not merge or start B02.
 All B02–B12 milestones are NOT_STARTED. No implementation or tests were performed when this planning pack was created.
 

@@ -1,5 +1,7 @@
 # feat: establish backend foundation and test infrastructure
 
+Startup logging amendment: each successful server start now performs a database connection/version query and logs `Database connected successfully` only on success. Failures produce a safe generic message while health/readiness remain accessible. Lint/typecheck/build, all 21 regression tests and 2 actual-process startup success/outage checks passed. No migration or HTTP contract changes.
+
 15 October amendment: honours the owner's request to use XAMPP MariaDB 10.4 for daily loopback development. Adds explicit DB_ENGINE selection with production/test safeguards, keeps MySQL 8.4 compatibility tests, configures dedicated development accounts, adds migrate:local and updates setup/API/Postman documentation. All 21 tests (8 unit, 7 API, 6 real MySQL) and 24 MariaDB-backed Postman assertions pass. [CI run 38809716073](https://github.com/Nuel-spec/legit-backend/actions/runs/38809716073) passed for amendment c656dc9. MariaDB readiness also passed with the separate test MySQL instance stopped.
 
 Local setup required an explicitly owner-approved repair of the corrupted mysql.db privilege table. Original files are privately backed up; repair reported a permission-row change from 3 to 0 and then passed integrity checks. Other local schema permissions may require review/restoration. No application data tables or root password were replaced. The application's restricted grants were created after repair. See docs/local-mariadb.md and dated evidence for limitations.

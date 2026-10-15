@@ -1,5 +1,21 @@
 # B01 actual test results
 
+## Startup message verification — 15 October 2026
+
+Evidence directory: docs/milestones/evidence/B01/2026-10-15-startup-log/.
+
+| Executed command | Actual result | Evidence |
+| --- | --- | --- |
+| npm run lint | Exit 0 | lint.txt |
+| npm run typecheck | Exit 0; no diagnostics | checks.json |
+| npm run build | Exit 0; no diagnostics | checks.json |
+| npm test | Exit 0; 8 unit, 7 API, 6 real MySQL; 21 passed, 0 failed/pending | npm-test.txt |
+| node .local/verify-startup-log.mjs | Exit 0; 2 actual-process smoke cases passed | startup-smoke.json |
+
+The ignored smoke helper launched dist/server.js on temporary available ports, captured parsed structured logs, and stopped only its own child processes afterward. Actual MariaDB produced the success message and health/ready 200. An overridden DB_PORT=1 produced the safe error message, no success message, health 200 and ready 503. It did not simulate a successful connection. These two operational checks are separate from the 21 Mocha tests. No credentials or raw database errors were logged.
+
+The existing isolated MySQL service was started with ./scripts/local-mysql.ps1 start solely for npm test and stopped afterward. Text evidence was saved with Tee-Object and normalised to UTF-8; typecheck/build outcomes were recorded from the executed tool output rather than rerunning unchanged checks. API contracts, Postman requests, migration SQL and checksum were unchanged. The preceding full Postman results remain historical evidence, not a newly executed Postman run. Source change and reports stay on the B01 feature branch; no merge, acceptance or B02 work is implied.
+
 ## MariaDB amendment verification — 15 October 2026
 
 Evidence directory: docs/milestones/evidence/B01/2026-10-15/. Environment: XAMPP MariaDB 10.4.32 on port 3306 for development; separate MySQL 8.4.8 on port 3307 for compatibility tests.
