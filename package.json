@@ -17,6 +17,7 @@
     "test:api": "mocha --import=tsx test/api/**/*.test.ts",
     "test:integration": "mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts",
     "migrate": "tsx src/db/cli.ts migrate",
+    "migrate:local": "node --env-file=.env.migration --import=tsx src/db/cli.ts migrate",
     "seed:test": "tsx src/db/cli.ts seed:test"
   },
   "dependencies": {

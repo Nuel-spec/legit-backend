@@ -1,17 +1,30 @@
 import mysql, { type RowDataPacket } from 'mysql2/promise';
 import type { DatabaseConfig } from '../config.js';
+const engines = new WeakMap<DatabasePool, DatabaseConfig['engine']>();
 export function createPool(config: DatabaseConfig) {
-  return mysql.createPool({ ...config, connectionLimit: 5, waitForConnections: false, connectTimeout: 2000,
+  const { engine = 'mysql', ...connection } = config;
+  const pool = mysql.createPool({ ...connection, connectionLimit: 5, waitForConnections: false, connectTimeout: 2000,
     multipleStatements: false, supportBigNumbers: true, bigNumberStrings: true });
+  engines.set(pool, engine);
+  return pool;
 }
 export type DatabasePool = ReturnType<typeof createPool>;
 export async function assertMySQL(pool: DatabasePool) {
   const [rows] = await pool.query<RowDataPacket[]>({ sql: 'SELECT VERSION() AS version', timeout: 2000 });
   const version = String(rows[0]?.version);
-  if (!/^8\.4\./.test(version) || /mariadb/i.test(version)) throw new Error('MySQL 8.4 required');
+  assertDatabaseVersion(version, 'mysql');
+}
+export function assertDatabaseVersion(version: string, engine: DatabaseConfig['engine']) {
+  const supported = engine === 'mysql' ? /^8\.4\.\d+(?:[-+.]|$)/.test(version) && !/mariadb/i.test(version)
+    : /^10\.4\.\d+.*MariaDB/i.test(version);
+  if (!supported) throw new Error('Unsupported database engine or version');
+}
+export async function assertDatabase(pool: DatabasePool) {
+  const [rows] = await pool.query<RowDataPacket[]>({ sql: 'SELECT VERSION() AS version', timeout: 2000 });
+  assertDatabaseVersion(String(rows[0]?.version), engines.get(pool) ?? 'mysql');
 }
 export async function checkReady(pool: DatabasePool) {
-  await assertMySQL(pool);
+  await assertDatabase(pool);
   const [rows] = await pool.query<RowDataPacket[]>({ sql: 'SELECT id, checksum FROM schema_migrations WHERE id = ?', values: ['001_foundation'], timeout: 2000 });
   const { migrationChecksum } = await import('./migrations.js');
   if (rows[0]?.checksum !== migrationChecksum) throw new Error('Migration required');

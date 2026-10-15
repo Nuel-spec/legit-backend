@@ -1,5 +1,7 @@
 # B01 HTTP contract
 
+Local development update, 15 October 2026: explicit DB_ENGINE=mariadb allows XAMPP MariaDB 10.4 on a loopback development connection. Readiness checks that engine and the same migration checksum. Production and compatibility tests still require MySQL 8.4. HTTP paths, envelopes and statuses are unchanged.
+
 Public GET /health -> 200 with data.status=ok. Public GET /ready -> 200 with data.status=ready, or 503 with error.code=NOT_READY and message=Service unavailable. Readiness verifies MySQL 8.4 and migration state, with two-second query/connect limits. Operational endpoints deliberately stay at root; business routes will be /api/v1.
 
 All responses include meta.requestId and X-Request-ID. Errors: unknown route 404 NOT_FOUND; malformed application/json 400 INVALID_JSON; body over 32 KiB 413 BODY_TOO_LARGE; unexpected errors 500 INTERNAL_ERROR. Messages contain no original error text. No B01 endpoint requires authentication, role tokens or business IDs. Unsupported /api/v1 routes return 404.

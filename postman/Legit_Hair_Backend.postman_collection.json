@@ -105,10 +105,10 @@
           ]
         },
         {
-          "name": "B01 MySQL readiness",
+          "name": "B01 database readiness",
           "item": [
             {
-              "name": "Ready (migrated MySQL required)",
+              "name": "Ready (migrated database required)",
               "request": {
                 "method": "GET",
                 "auth": {

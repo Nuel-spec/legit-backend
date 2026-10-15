@@ -11,6 +11,14 @@ describe('configuration and logging', () => {
   it('rejects invalid ports and environments', () => {
     for (const overrides of [{ PORT: '0' }, { PORT: '1.5' }, { DB_PORT: '65536' }, { NODE_ENV: 'invalid' }]) assert.throws(() => loadConfig({ ...valid, ...overrides }));
   });
+  it('permits MariaDB only for explicit loopback development and keeps tests on MySQL', () => {
+    assert.equal(loadConfig({ ...valid, DB_ENGINE: 'mariadb' }).db.engine, 'mariadb');
+    for (const overrides of [{ NODE_ENV: 'production' }, { NODE_ENV: 'test' }, { DB_HOST: 'remote.example' }, { DB_ENGINE: 'invalid' }]) {
+      assert.throws(() => loadConfig({ ...valid, DB_ENGINE: 'mariadb', ...overrides }));
+    }
+    assert.equal(loadTestDatabase({ TEST_DB_HOST: 'localhost', TEST_DB_NAME: 'legit_hair_b01_test',
+      TEST_DB_USER: 'test', TEST_DB_PASSWORD: 'synthetic-secret', DB_ENGINE: 'mariadb' }).engine, 'mysql');
+  });
   it('prevents test commands from using application or production schemas', () => {
     assert.throws(() => loadTestDatabase(valid));
     const test = { TEST_DB_HOST: 'localhost', TEST_DB_NAME: 'legit_hair_b01_test', TEST_DB_USER: 'test', TEST_DB_PASSWORD: 'synthetic-secret' };

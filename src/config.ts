@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 const database = z.object({
+  engine: z.enum(['mysql', 'mariadb']).default('mysql'),
   host: z.string().min(1), port: z.coerce.number().int().min(1).max(65535),
   database: z.string().regex(/^[a-zA-Z0-9_]+$/), user: z.string().min(1), password: z.string().min(1)
 });
@@ -17,8 +18,10 @@ export class ConfigurationError extends Error {
 export function loadConfig(env: NodeJS.ProcessEnv): Config {
   const parsed = schema.safeParse({ environment: env.NODE_ENV ?? 'development', port: env.PORT ?? 4000,
     logLevel: env.LOG_LEVEL ?? 'info', db: { host: env.DB_HOST, port: env.DB_PORT ?? 3306,
-      database: env.DB_NAME, user: env.DB_USER, password: env.DB_PASSWORD } });
+      database: env.DB_NAME, user: env.DB_USER, password: env.DB_PASSWORD, engine: env.DB_ENGINE } });
   if (!parsed.success) throw new ConfigurationError();
+  if (parsed.data.db.engine === 'mariadb' && (parsed.data.environment !== 'development'
+    || !['localhost', '127.0.0.1', '::1'].includes(parsed.data.db.host))) throw new ConfigurationError();
   return parsed.data;
 }
 export function loadTestDatabase(env: NodeJS.ProcessEnv): DatabaseConfig {

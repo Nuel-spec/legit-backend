@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
 import type { RowDataPacket } from 'mysql2/promise';
-import { assertMySQL, type DatabasePool } from './database.js';
+import { assertDatabase, type DatabasePool } from './database.js';
 
 // B01 needs no business tables, workers or outbox. Introduce them with their first consumer.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
 export const migrationChecksum = createHash('sha256').update(migrationSql).digest('hex');
 export async function migrate(pool: DatabasePool) {
-  await assertMySQL(pool);
+  await assertDatabase(pool);
   const connection = await pool.getConnection();
   let locked = false;
   try {

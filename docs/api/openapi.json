@@ -66,7 +66,7 @@
     },
     "/ready": {
       "get": {
-        "summary": "Migrated MySQL readiness",
+        "summary": "Migrated database readiness",
         "security": [],
         "parameters": [
           {
@@ -115,7 +115,7 @@
             }
           },
           "503": {
-            "description": "Database unavailable, wrong engine or missing/drifted migration",
+            "description": "Database unavailable, unsupported engine/version or missing/drifted migration",
             "headers": {
               "X-Request-ID": {
                 "schema": {
