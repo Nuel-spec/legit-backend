@@ -1,10 +1,10 @@
 # Backend milestone tracker
 
-Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL compatibility testing remains required. Local amendment checks passed (21 tests, 24 Postman assertions). The previous CI result remains historical until the amendment is pushed and checked. PRD remains the scope authority. Passing local tests does not establish owner acceptance.
+Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL compatibility testing remains required. Local amendment checks passed (21 tests, 24 Postman assertions), and [amendment CI run 38809716073](https://github.com/Nuel-spec/legit-backend/actions/runs/38809716073) passed for c656dc9. PRD remains the scope authority. Passing tests does not establish owner acceptance.
 
 | Milestone | Scope | Status | Entry/exit gate |
 | --- | --- | --- | --- |
-| B01 | Foundation and test infrastructure | READY_FOR_REVIEW | MariaDB development amendment locally verified: 21 tests and 24 assertions passed; strict MySQL compatibility retained. Amendment CI checked after push. Explicit owner acceptance pending. |
+| B01 | Foundation and test infrastructure | READY_FOR_REVIEW | MariaDB development amendment verified/pushed: 21 tests, 24 assertions and GitHub CI passed; strict MySQL compatibility retained. Explicit owner acceptance pending. |
 | B02 | Authentication and customer accounts | NOT_STARTED | B01 accepted; token strategy and email decisions recorded before dependent implementation. |
 | B03 | Seller onboarding and identity checks | NOT_STARTED | B02 accepted; identity workflow, consent and seller policy approved. |
 | B04 | Catalogue and stock management | NOT_STARTED | B03 accepted. |

@@ -1,0 +1,1 @@
+MariaDB development readiness passed with the separate MySQL test instance stopped.

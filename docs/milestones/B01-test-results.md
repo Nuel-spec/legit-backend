@@ -16,6 +16,8 @@ Evidence directory: docs/milestones/evidence/B01/2026-10-15/. Environment: XAMPP
 | node scripts/verify-postman.mjs | Exit 0; MariaDB-backed positive readiness plus negative/outage checks, 6 requests/24 assertions passed | postman-mariadb.txt, postman.json |
 | MariaDB runtime identity/readiness/grants | 10.4.32-MariaDB, SELECT-only project account, ready; authentication-hash clause removed from export | mariadb-runtime.json |
 | Owner-approved system-table backup/repair | Original files backed up; final CHECK TABLE mysql.db OK; permission-row count change 3 to 0 reported | mariadb-permission-repair.json |
+| MariaDB readiness with test MySQL stopped | Exit 0; daily development independent of test instance | mariadb-without-test-mysql.txt |
+| GitHub CI run 38809716073 | Completed/success for amendment c656dc9; npm ci, lint, typecheck, build, tests and seed pass | github-ci.json |
 
 Commands used the same PowerShell Tee-Object and exit-code capture as earlier evidence; text output is normalised to UTF-8 for review. Contract generation: node scripts/generate-contracts.mjs. migrate:local executes node --env-file=.env.migration --import=tsx src/db/cli.ts migrate. Postman uses the independently installed ignored Newman module via NEWMAN_MODULE_PATH and the dated B01_EVIDENCE_DIR. No new package dependency was installed. No business/provider/socket checks apply.
 
@@ -27,7 +29,7 @@ The first npm test run passed 8 unit/7 API tests but failed the real MySQL befor
 
 The configured test password matched the public example placeholder. It was replaced with a generated private value in the isolated MySQL account and ignored .env, then all six integration tests were rerun successfully. A Git-candidate scan found no generated passwords or MariaDB authentication hashes. Repair backups and previous private environments remain excluded from Git. No password value is included in reports or exports.
 
-Remote CI for the latest amendment is inspected after push; previous successful CI runs remain historical. B01 is not owner-accepted, merged or followed by B02.
+Git push origin feature/B01-backend-foundation succeeded (6b9fc27 to c656dc9, no force). Read-only node .local/check-ci-mariadb.mjs inspected the GitHub Actions API and saved the actual result. [CI run 38809716073](https://github.com/Nuel-spec/legit-backend/actions/runs/38809716073) completed successfully for c656dc9, with dependency install, lint, typecheck, build, tests and seed all successful. The private helper captures authentication internally without exporting credentials. The separate MySQL instance was stopped with ./scripts/local-mysql.ps1 stop; checkReady against the MariaDB runtime account still succeeded. B01 is READY_FOR_REVIEW, not owner-accepted, merged or followed by B02.
 
 ## Current verification — 13 October 2026
 
