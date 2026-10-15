@@ -1,0 +1,76 @@
+node : (node:6500) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At line:2 char:178
++ ... e/B01/2026-10-15'; try { node scripts/verify-postman.mjs 2>&1 | Tee-O ...
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:6500) [DE...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Legit Hair Backend
+
+□ B01 / B01 deterministic
+└ Health
+  GET http://127.0.0.1:61347/health [200 OK, 1.01kB, 55ms]
+  √  HTTP 200
+  √  JSON envelope and request ID
+  √  Expected result
+  √  No sensitive error details
+
+└ Unknown versioned route
+  GET http://127.0.0.1:61347/api/v1/missing [404 Not Found, 1.05kB, 13ms]
+  √  HTTP 404
+  √  JSON envelope and request ID
+  √  Expected result
+  √  No sensitive error details
+
+└ Malformed JSON
+  POST http://127.0.0.1:61347/api/v1/missing [400 Bad Request, 1.06kB, 48ms]
+  √  HTTP 400
+  √  JSON envelope and request ID
+  √  Expected result
+  √  No sensitive error details
+
+□ B01 / B01 database readiness
+└ Ready (migrated database required)
+  GET http://127.0.0.1:61347/ready [200 OK, 1.01kB, 58ms]
+  √  HTTP 200
+  √  JSON envelope and request ID
+  √  Expected result
+  √  No sensitive error details
+
+□ B01 outage
+└ Liveness during outage
+  GET http://127.0.0.1:61348/health [200 OK, 1.01kB, 11ms]
+  √  HTTP 200
+  √  JSON envelope and request ID
+  √  Expected result
+  √  No sensitive error details
+
+└ Readiness during outage
+  GET http://127.0.0.1:61348/ready [503 Service Unavailable, 1.07kB, 18ms]
+  √  HTTP 503
+  √  JSON envelope and request ID
+  √  Expected result
+  √  No sensitive error details
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                 6 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                24 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 841ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 618B (approx)                             │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 33ms [min: 11ms, max: 58ms, s.d.: 20ms] │
+└────────────────────────────────────────────────────────────────┘

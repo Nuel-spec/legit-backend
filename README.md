@@ -1,22 +1,21 @@
 # Legit Hair backend
 
-B01 foundation only. Node 24.19.0, Express 5, TypeScript, MySQL 8.4 LTS. See package-lock.json for exact dependency versions. No customer, seller or payment features exist yet.
+B01 foundation only. Node 24.19.0, Express 5 and TypeScript. XAMPP MariaDB 10.4 is used for local development; MySQL 8.4 remains the production compatibility target. See package-lock.json for exact dependency versions. No customer, seller or payment features exist yet.
 
 ## Local setup
 
 1. Install Node matching `.node-version`, then `npm ci`.
-2. Install a separate MySQL 8.4 server. XAMPP MariaDB is not supported. Production MySQL version and hosting remain owner decisions.
-   This workspace now has MySQL 8.4.8 on port 3307; use `./scripts/local-mysql.ps1 start` after reboot. See [local setup and credentials](docs/local-mysql.md).
-3. Copy `.env.example` to `.env`, replace passwords and configure separate application and test users. Never commit `.env`.
-4. Create `legit_hair_dev` and `legit_hair_b01_test` as an administrator. Grant the application runtime account SELECT only for B01. Use a separate migration account with CREATE, SELECT and INSERT on the development schema when running migrations. The test account requires CREATE, DROP, SELECT, INSERT, UPDATE and DELETE on the test schema only. Do not grant global privileges.
-5. `npm run migrate` uses DB_*; `npm run seed:test` uses TEST_DB_* only and creates synthetic metadata ID 1. Neither command creates databases or users. Health requests need no fixture IDs.
+2. Start **MySQL** in the XAMPP control panel; this is MariaDB on port 3306. For this workspace, .env and .env.migration are already configured with dedicated development accounts. See [MariaDB setup](docs/local-mariadb.md).
+3. For a new checkout, copy `.env.example` to `.env`, replace passwords and provision accounts. Set DB_ENGINE=mariadb only with NODE_ENV=development and a loopback host. Production/test configurations require MySQL. Never commit private .env files.
+4. The MariaDB runtime account has SELECT on legit_hair_dev; its separate migration account has CREATE/SELECT/INSERT there. MySQL integration tests use an independent disposable schema and account on port 3307. No root account is used by Node.
+5. `npm run migrate:local` reads private .env.migration and applies the migration to MariaDB. `npm run migrate` uses DB_* from the current environment for other deployments. `npm run seed:test` always targets the isolated MySQL test schema, creating synthetic metadata ID 1. Commands do not create databases/users; HTTP checks need no IDs.
 6. `npm run dev`, or `npm run build` followed by `npm start`. Dotenv loads `.env`; environment variables override it.
 
-Point phpMyAdmin at the separate MySQL server host and port, with a dedicated login; do not repoint or modify the XAMPP database automatically. Node runs independently of Apache.
+Use phpMyAdmin's original XAMPP connection to browse local development data. Node runs independently of Apache. Daily startup is simply: start XAMPP MySQL, then run `npm run dev`. Apache is needed only for phpMyAdmin.
 
 ## Verification
 
-`npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:unit`, `npm run test:api`, `npm run test:integration`; `npm test` runs all three test suites and fails when the required MySQL configuration/server is unavailable. Integration tests drop only the two B01 tables in the exact disposable schema `legit_hair_b01_test`; never store valuable data there. There is no fallback to DB_* and production mode is rejected. Dedicated credentials restricted to this schema are mandatory.
+`npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:unit`, `npm run test:api`, `npm run test:integration`; `npm test` runs all three suites and requires MySQL compatibility verification. Start that separate instance with `./scripts/local-mysql.ps1 start` when running integration tests; it is not needed for normal development. Integration tests drop only the two B01 tables in the exact disposable MySQL schema legit_hair_b01_test. They never use the MariaDB development schema, never fall back to DB_* and reject production mode. See [MySQL test tooling](docs/local-mysql.md).
 
 CI starts an isolated MySQL service and runs lint, typecheck, build, tests and seed. CI configuration is not evidence of a successful remote run. Socket and provider acceptance scripts are deferred until their implementations exist; B01 makes no provider calls.
 

@@ -1,0 +1,5 @@
+
+> legit-hair-backend@0.1.0 seed:test
+> tsx src/db/cli.ts seed:test
+
+seed:test completed

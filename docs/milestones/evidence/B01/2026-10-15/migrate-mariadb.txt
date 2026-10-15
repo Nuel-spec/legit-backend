@@ -1,0 +1,5 @@
+
+> legit-hair-backend@0.1.0 migrate:local
+> node --env-file=.env.migration --import=tsx src/db/cli.ts migrate
+
+migrate completed

@@ -1,0 +1,62 @@
+
+> legit-hair-backend@0.1.0 test
+> npm run test:unit && npm run test:api && npm run test:integration
+
+
+> legit-hair-backend@0.1.0 test:unit
+> mocha --import=tsx test/unit/**/*.test.ts
+
+
+
+  configuration and logging
+    √ requires database configuration without exposing values
+    √ rejects invalid ports and environments
+    √ permits MariaDB only for explicit loopback development and keeps tests on MySQL
+    √ prevents test commands from using application or production schemas
+    √ fails boot with a nonzero exit and safe output before listening (798ms)
+    √ redacts known structured secret fields
+
+  database engine boundaries
+    √ rejects MariaDB and other MySQL versions in the MySQL verification path
+    √ requires the supported XAMPP MariaDB series when MariaDB is selected
+
+
+  8 passing (825ms)
+
+
+> legit-hair-backend@0.1.0 test:api
+> mocha --import=tsx test/api/**/*.test.ts
+
+
+
+  operational API
+    √ returns health independently of database availability (94ms)
+    √ returns ready with the envelope and caller request ID
+    √ returns safe 503 and recovers when the database returns
+    √ replaces unsafe request IDs and keeps concurrent requests distinct (40ms)
+    √ handles unknown versioned routes without echoing URL secrets
+    √ sanitizes parser errors and body size failures (45ms)
+    √ sanitizes unexpected async errors in both response and logs
+
+
+  7 passing (241ms)
+
+
+> legit-hair-backend@0.1.0 test:integration
+> mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts
+
+
+
+  real MySQL 8.4 foundation (isolated schema only)
+    1) "before all" hook for "fails readiness before migration, applies clean migrations and becomes ready"
+
+
+  0 passing (117ms)
+  1 failing
+
+  1) real MySQL 8.4 foundation (isolated schema only)
+       "before all" hook for "fails readiness before migration, applies clean migrations and becomes ready":
+     Error: Access denied for user 'legit_test'@'localhost' (using password: YES)
+      at assertMySQL (src\db\database.ts:13:29)
+      at Context.<anonymous> (test\integration\mysql.test.ts:14:11)
+      at process.processImmediate (node:internal/timers:534:21)

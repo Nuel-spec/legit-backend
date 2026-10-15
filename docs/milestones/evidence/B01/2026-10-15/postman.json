@@ -1,0 +1,2420 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "03d479e9-dfa9-463e-948f-111579958ef3",
+        "name": "B01",
+        "item": [
+          {
+            "id": "30820166-6876-4f22-a8f6-f9f7fd7fd892",
+            "name": "B01 deterministic",
+            "item": [
+              {
+                "id": "2dab583c-4e5e-49d1-9cc9-caac3e30a9ba",
+                "name": "Health",
+                "request": {
+                  "description": {
+                    "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "health"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET",
+                  "auth": {
+                    "type": "noauth",
+                    "noauth": []
+                  }
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "c978163b-db4c-48f0-ab94-4f79b3265227",
+                      "type": "text/javascript",
+                      "exec": [
+                        "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                        "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                        "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ok'); });",
+                        "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                      ],
+                      "_lastExecutionId": "eb869cf5-8f5d-47f6-b6e7-dae5977a935f"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "b1cca766-031a-4209-8265-055c2305a7e8",
+                "name": "Unknown versioned route",
+                "request": {
+                  "description": {
+                    "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "v1",
+                      "missing"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET",
+                  "auth": {
+                    "type": "noauth",
+                    "noauth": []
+                  }
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "a986eba3-a009-45eb-b413-94dd21ef4756",
+                      "type": "text/javascript",
+                      "exec": [
+                        "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+                        "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                        "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'); });",
+                        "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                      ],
+                      "_lastExecutionId": "cc34562e-ec95-4096-a359-ee480147d147"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "1473997b-2992-4eca-a031-14d4533d55ed",
+                "name": "Malformed JSON",
+                "request": {
+                  "description": {
+                    "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "api",
+                      "v1",
+                      "missing"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "method": "POST",
+                  "body": {
+                    "mode": "raw",
+                    "raw": "{\"password\":\"synthetic-secret\"",
+                    "options": {
+                      "raw": {
+                        "language": "json"
+                      }
+                    }
+                  },
+                  "auth": {
+                    "type": "noauth",
+                    "noauth": []
+                  }
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "ec0b372f-86cf-4a22-80b7-87400a531297",
+                      "type": "text/javascript",
+                      "exec": [
+                        "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                        "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                        "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('INVALID_JSON'); });",
+                        "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                      ],
+                      "_lastExecutionId": "7c89390d-22e6-4dfe-bea9-fd1edde44463"
+                    }
+                  }
+                ]
+              }
+            ],
+            "event": []
+          },
+          {
+            "id": "af9f4b18-7a50-4fb1-bc84-665908d83425",
+            "name": "B01 database readiness",
+            "item": [
+              {
+                "id": "3c7e39e4-086b-4746-b682-efde90fa70cb",
+                "name": "Ready (migrated database required)",
+                "request": {
+                  "description": {
+                    "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+                    "type": "text/plain"
+                  },
+                  "url": {
+                    "path": [
+                      "ready"
+                    ],
+                    "host": [
+                      "{{baseUrl}}"
+                    ],
+                    "query": [],
+                    "variable": []
+                  },
+                  "method": "GET",
+                  "auth": {
+                    "type": "noauth",
+                    "noauth": []
+                  }
+                },
+                "response": [],
+                "event": [
+                  {
+                    "listen": "test",
+                    "script": {
+                      "id": "467be8b6-66a8-4886-91f6-bbb7d624454e",
+                      "type": "text/javascript",
+                      "exec": [
+                        "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                        "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                        "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ready'); });",
+                        "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                      ],
+                      "_lastExecutionId": "8c2ef636-015e-4cc1-8675-b37669cb381e"
+                    }
+                  }
+                ]
+              }
+            ],
+            "event": []
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "212b98e6-1451-4203-a248-aeceaf05a056",
+        "name": "B01 outage",
+        "item": [
+          {
+            "id": "6c18e845-8cbf-4ec8-aaac-e9d00fcc98ff",
+            "name": "Liveness during outage",
+            "request": {
+              "description": {
+                "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "health"
+                ],
+                "host": [
+                  "{{unavailableBaseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET",
+              "auth": {
+                "type": "noauth",
+                "noauth": []
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "1c723286-5d72-4599-8326-951f591d4e85",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                    "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                    "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ok'); });",
+                    "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                  ],
+                  "_lastExecutionId": "56b7733c-9223-4e71-b2ba-ab31dd4fd71b"
+                }
+              }
+            ]
+          },
+          {
+            "id": "031e0deb-21cd-4263-a206-0770f5912c75",
+            "name": "Readiness during outage",
+            "request": {
+              "description": {
+                "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "ready"
+                ],
+                "host": [
+                  "{{unavailableBaseUrl}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "method": "GET",
+              "auth": {
+                "type": "noauth",
+                "noauth": []
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "id": "9d4b9b77-33b2-4276-a519-08a31384ecf5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('HTTP 503', function () { pm.response.to.have.status(503); });",
+                    "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                    "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('NOT_READY'); });",
+                    "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                  ],
+                  "_lastExecutionId": "b15bf055-fa0a-4a8a-b7bd-db710d857b4e"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      }
+    ],
+    "event": [],
+    "variable": [],
+    "info": {
+      "_postman_id": "faa39e20-08ce-4e17-bc35-1aafbf80c304",
+      "name": "Legit Hair Backend",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "ea88a733-e768-4ba0-bc41-6cee71d87630",
+    "name": "Local",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:61347",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:61348",
+        "key": "unavailableBaseUrl"
+      }
+    ]
+  },
+  "globals": {
+    "id": "f2c81f1e-ca71-4e6e-b7a4-94575c2c52ed",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 24,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 33.833333333333336,
+      "responseMin": 11,
+      "responseMax": 58,
+      "responseSd": 20.16115627195579,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1792099206842,
+      "completed": 1792099207683
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 6,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "1d8fb10d-c1a3-44b3-82a8-3b26e5b1fb94",
+          "httpRequestId": "ef0901ac-daf4-422e-8b1c-57c041fc8486"
+        },
+        "item": {
+          "id": "2dab583c-4e5e-49d1-9cc9-caac3e30a9ba",
+          "name": "Health",
+          "request": {
+            "description": {
+              "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "c978163b-db4c-48f0-ab94-4f79b3265227",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ok'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ],
+                "_lastExecutionId": "eb869cf5-8f5d-47f6-b6e7-dae5977a935f"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "61347",
+            "path": [
+              "health"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b434491b-5aaa-4806-bbf6-7a0fed9b37a2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:61347",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "231e07dd-880e-49ba-ab73-c5d35df7a343",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "x-request-id",
+              "value": "0900bf37-aa7f-4473-ae06-8e225ceacc75"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "84"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"54-9skOhngX0IRdkD6mVC4/7m/gelM\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 15 Oct 2026 21:20:06 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              73,
+              100,
+              34,
+              58,
+              34,
+              48,
+              57,
+              48,
+              48,
+              98,
+              102,
+              51,
+              55,
+              45,
+              97,
+              97,
+              55,
+              102,
+              45,
+              52,
+              52,
+              55,
+              51,
+              45,
+              97,
+              101,
+              48,
+              54,
+              45,
+              56,
+              101,
+              50,
+              50,
+              53,
+              99,
+              101,
+              97,
+              99,
+              99,
+              55,
+              53,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 55,
+          "responseSize": 84
+        },
+        "id": "2dab583c-4e5e-49d1-9cc9-caac3e30a9ba",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON envelope and request ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Expected result",
+            "skipped": false
+          },
+          {
+            "assertion": "No sensitive error details",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "7dc2a978-0b34-4398-b6da-ab3d508fadec",
+          "length": 6,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "ea3ae8b9-6fdf-4ba4-acdf-f2283de9ed63"
+        },
+        "item": {
+          "id": "b1cca766-031a-4209-8265-055c2305a7e8",
+          "name": "Unknown versioned route",
+          "request": {
+            "description": {
+              "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "missing"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a986eba3-a009-45eb-b413-94dd21ef4756",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ],
+                "_lastExecutionId": "cc34562e-ec95-4096-a359-ee480147d147"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "61347",
+            "path": [
+              "api",
+              "v1",
+              "missing"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b5956af0-b5fd-4e26-a8ee-3cef16ecba24",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:61347",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "66a08a58-f29d-4467-9ff1-0b9745007e41",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "x-request-id",
+              "value": "ee6b741d-6c40-49a9-a219-920033439af0"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "118"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"76-62GRmuWqiE4uYcNZQHitxgJmFbs\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 15 Oct 2026 21:20:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              78,
+              79,
+              84,
+              95,
+              70,
+              79,
+              85,
+              78,
+              68,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              82,
+              111,
+              117,
+              116,
+              101,
+              32,
+              110,
+              111,
+              116,
+              32,
+              102,
+              111,
+              117,
+              110,
+              100,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              73,
+              100,
+              34,
+              58,
+              34,
+              101,
+              101,
+              54,
+              98,
+              55,
+              52,
+              49,
+              100,
+              45,
+              54,
+              99,
+              52,
+              48,
+              45,
+              52,
+              57,
+              97,
+              57,
+              45,
+              97,
+              50,
+              49,
+              57,
+              45,
+              57,
+              50,
+              48,
+              48,
+              51,
+              51,
+              52,
+              51,
+              57,
+              97,
+              102,
+              48,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 13,
+          "responseSize": 118
+        },
+        "id": "b1cca766-031a-4209-8265-055c2305a7e8",
+        "assertions": [
+          {
+            "assertion": "HTTP 404",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON envelope and request ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Expected result",
+            "skipped": false
+          },
+          {
+            "assertion": "No sensitive error details",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2cd5783d-58dc-4659-839e-497cd5226842",
+          "length": 6,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "0ae2581f-925f-40ff-af03-06f56f15fa55"
+        },
+        "item": {
+          "id": "1473997b-2992-4eca-a031-14d4533d55ed",
+          "name": "Malformed JSON",
+          "request": {
+            "description": {
+              "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "api",
+                "v1",
+                "missing"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\":\"synthetic-secret\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "ec0b372f-86cf-4a22-80b7-87400a531297",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('INVALID_JSON'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ],
+                "_lastExecutionId": "7c89390d-22e6-4dfe-bea9-fd1edde44463"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "61347",
+            "path": [
+              "api",
+              "v1",
+              "missing"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e366ece2-eed0-415d-9b2d-26364e46126b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:61347",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "30",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"password\":\"synthetic-secret\"",
+            "options": {
+              "raw": {
+                "language": "json"
+              }
+            }
+          },
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "2af98c07-6cda-47d2-85ab-74c326fbac3c",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "x-request-id",
+              "value": "93b7e048-1f22-4e09-86eb-a5b2d5c85b77"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "123"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"7b-cwE+iO/4e7O/jz9cTpVFhy+6630\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 15 Oct 2026 21:20:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              73,
+              78,
+              86,
+              65,
+              76,
+              73,
+              68,
+              95,
+              74,
+              83,
+              79,
+              78,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              74,
+              83,
+              79,
+              78,
+              32,
+              98,
+              111,
+              100,
+              121,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              73,
+              100,
+              34,
+              58,
+              34,
+              57,
+              51,
+              98,
+              55,
+              101,
+              48,
+              52,
+              56,
+              45,
+              49,
+              102,
+              50,
+              50,
+              45,
+              52,
+              101,
+              48,
+              57,
+              45,
+              56,
+              54,
+              101,
+              98,
+              45,
+              97,
+              53,
+              98,
+              50,
+              100,
+              53,
+              99,
+              56,
+              53,
+              98,
+              55,
+              55,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 48,
+          "responseSize": 123
+        },
+        "id": "1473997b-2992-4eca-a031-14d4533d55ed",
+        "assertions": [
+          {
+            "assertion": "HTTP 400",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON envelope and request ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Expected result",
+            "skipped": false
+          },
+          {
+            "assertion": "No sensitive error details",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c3a07af5-c272-41f2-98fd-5f26c3d14aaa",
+          "length": 6,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "0f45bd6f-d8f5-4350-a94a-25b9b6b0b64c"
+        },
+        "item": {
+          "id": "3c7e39e4-086b-4746-b682-efde90fa70cb",
+          "name": "Ready (migrated database required)",
+          "request": {
+            "description": {
+              "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "ready"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "467be8b6-66a8-4886-91f6-bbb7d624454e",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ready'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ],
+                "_lastExecutionId": "8c2ef636-015e-4cc1-8675-b37669cb381e"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "61347",
+            "path": [
+              "ready"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0723ba48-9d99-4aa2-8e59-2769c99902f2",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:61347",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "65223bfc-b58e-49b2-b616-28953d50d78b",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "x-request-id",
+              "value": "419ae94c-5ae0-4630-8a43-33c94d514698"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "87"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"57-l9l4kEeyHuH1FMuCQEtArhjEYps\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 15 Oct 2026 21:20:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              114,
+              101,
+              97,
+              100,
+              121,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              73,
+              100,
+              34,
+              58,
+              34,
+              52,
+              49,
+              57,
+              97,
+              101,
+              57,
+              52,
+              99,
+              45,
+              53,
+              97,
+              101,
+              48,
+              45,
+              52,
+              54,
+              51,
+              48,
+              45,
+              56,
+              97,
+              52,
+              51,
+              45,
+              51,
+              51,
+              99,
+              57,
+              52,
+              100,
+              53,
+              49,
+              52,
+              54,
+              57,
+              56,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 58,
+          "responseSize": 87
+        },
+        "id": "3c7e39e4-086b-4746-b682-efde90fa70cb",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON envelope and request ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Expected result",
+            "skipped": false
+          },
+          {
+            "assertion": "No sensitive error details",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "5944b5d0-105c-48e0-a65b-88b334539cd8",
+          "length": 6,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "0a6705f5-2439-4f89-ba71-f8dbd56ef731"
+        },
+        "item": {
+          "id": "6c18e845-8cbf-4ec8-aaac-e9d00fcc98ff",
+          "name": "Liveness during outage",
+          "request": {
+            "description": {
+              "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "health"
+              ],
+              "host": [
+                "{{unavailableBaseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "1c723286-5d72-4599-8326-951f591d4e85",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ok'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ],
+                "_lastExecutionId": "56b7733c-9223-4e71-b2ba-ab31dd4fd71b"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "61348",
+            "path": [
+              "health"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4a20f04a-bab3-4b08-809a-133cbd01badc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:61348",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "d1f63d1d-2436-4ac6-a927-04122034250d",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "x-request-id",
+              "value": "fdc6fee0-ca5a-4e45-b237-0450e2ed18db"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "84"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"54-n+nMbKAu903A+WhUXv1bcJ0RPpU\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 15 Oct 2026 21:20:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              100,
+              97,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              115,
+              116,
+              97,
+              116,
+              117,
+              115,
+              34,
+              58,
+              34,
+              111,
+              107,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              73,
+              100,
+              34,
+              58,
+              34,
+              102,
+              100,
+              99,
+              54,
+              102,
+              101,
+              101,
+              48,
+              45,
+              99,
+              97,
+              53,
+              97,
+              45,
+              52,
+              101,
+              52,
+              53,
+              45,
+              98,
+              50,
+              51,
+              55,
+              45,
+              48,
+              52,
+              53,
+              48,
+              101,
+              50,
+              101,
+              100,
+              49,
+              56,
+              100,
+              98,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 11,
+          "responseSize": 84
+        },
+        "id": "6c18e845-8cbf-4ec8-aaac-e9d00fcc98ff",
+        "assertions": [
+          {
+            "assertion": "HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON envelope and request ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Expected result",
+            "skipped": false
+          },
+          {
+            "assertion": "No sensitive error details",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2cef1393-5515-44d4-91ab-0d1ed6a57b2a",
+          "length": 6,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "d30bb7e2-98fe-4710-b7a7-e2787eaa1bce"
+        },
+        "item": {
+          "id": "031e0deb-21cd-4263-a206-0770f5912c75",
+          "name": "Readiness during outage",
+          "request": {
+            "description": {
+              "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "ready"
+              ],
+              "host": [
+                "{{unavailableBaseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET",
+            "auth": {
+              "type": "noauth",
+              "noauth": []
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "9d4b9b77-33b2-4276-a519-08a31384ecf5",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 503', function () { pm.response.to.have.status(503); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('NOT_READY'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ],
+                "_lastExecutionId": "b15bf055-fa0a-4a8a-b7bd-db710d857b4e"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "61348",
+            "path": [
+              "ready"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0b336af1-bacb-4c4a-ba4e-c837fcb6989e",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:61348",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET",
+          "auth": {
+            "type": "noauth",
+            "noauth": []
+          }
+        },
+        "response": {
+          "id": "1937ba85-0877-46c5-bf4b-2c1c94f38307",
+          "status": "Service Unavailable",
+          "code": 503,
+          "header": [
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Cross-Origin-Resource-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "Origin-Agent-Cluster",
+              "value": "?1"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "no-referrer"
+            },
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=31536000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-DNS-Prefetch-Control",
+              "value": "off"
+            },
+            {
+              "key": "X-Download-Options",
+              "value": "noopen"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "X-Permitted-Cross-Domain-Policies",
+              "value": "none"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "x-request-id",
+              "value": "49cecd56-65fa-465b-b03a-36c00c0ebcae"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "122"
+            },
+            {
+              "key": "ETag",
+              "value": "W/\"7a-15Oo3678cD0qykjM2TKVNeloIyw\""
+            },
+            {
+              "key": "Date",
+              "value": "Thu, 15 Oct 2026 21:20:07 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              101,
+              114,
+              114,
+              111,
+              114,
+              34,
+              58,
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              78,
+              79,
+              84,
+              95,
+              82,
+              69,
+              65,
+              68,
+              89,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              83,
+              101,
+              114,
+              118,
+              105,
+              99,
+              101,
+              32,
+              117,
+              110,
+              97,
+              118,
+              97,
+              105,
+              108,
+              97,
+              98,
+              108,
+              101,
+              34,
+              125,
+              44,
+              34,
+              109,
+              101,
+              116,
+              97,
+              34,
+              58,
+              123,
+              34,
+              114,
+              101,
+              113,
+              117,
+              101,
+              115,
+              116,
+              73,
+              100,
+              34,
+              58,
+              34,
+              52,
+              57,
+              99,
+              101,
+              99,
+              100,
+              53,
+              54,
+              45,
+              54,
+              53,
+              102,
+              97,
+              45,
+              52,
+              54,
+              53,
+              98,
+              45,
+              98,
+              48,
+              51,
+              97,
+              45,
+              51,
+              54,
+              99,
+              48,
+              48,
+              99,
+              48,
+              101,
+              98,
+              99,
+              97,
+              101,
+              34,
+              125,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 18,
+          "responseSize": 122
+        },
+        "id": "031e0deb-21cd-4263-a206-0770f5912c75",
+        "assertions": [
+          {
+            "assertion": "HTTP 503",
+            "skipped": false
+          },
+          {
+            "assertion": "JSON envelope and request ID",
+            "skipped": false
+          },
+          {
+            "assertion": "Expected result",
+            "skipped": false
+          },
+          {
+            "assertion": "No sensitive error details",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 618
+    },
+    "failures": [],
+    "error": null
+  }
+}

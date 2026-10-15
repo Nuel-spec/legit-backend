@@ -1,5 +1,9 @@
 # feat: establish backend foundation and test infrastructure
 
+15 October amendment: honours the owner's request to use XAMPP MariaDB 10.4 for daily loopback development. Adds explicit DB_ENGINE selection with production/test safeguards, keeps MySQL 8.4 compatibility tests, configures dedicated development accounts, adds migrate:local and updates setup/API/Postman documentation. All 21 tests (8 unit, 7 API, 6 real MySQL) and 24 MariaDB-backed Postman assertions pass. New CI result is recorded after push.
+
+Local setup required an explicitly owner-approved repair of the corrupted mysql.db privilege table. Original files are privately backed up; repair reported a permission-row change from 3 to 0 and then passed integrity checks. Other local schema permissions may require review/restoration. No application data tables or root password were replaced. The application's restricted grants were created after repair. See docs/local-mariadb.md and dated evidence for limitations.
+
 Creates the B01 Express/TypeScript service and public health/readiness endpoints. Configuration failures stop startup safely; unavailable or unmigrated MySQL returns 503 readiness. Adds safe response envelopes, request correlation, structured logging, checksum-tracked migrations, isolated tests, CI, OpenAPI and Postman contracts.
 
 Real MySQL testing found that GET_LOCK returns a string with the configured BIGINT handling. The migration runner now accepts either numeric or string success and releases the lock correctly. Adds separate MySQL 8.4.8 local setup on port 3307 with schema-limited accounts, hidden-process lifecycle commands and phpMyAdmin setup documentation. Local credentials, database data and optional external Postman tooling are ignored by Git.

@@ -1,5 +1,34 @@
 # B01 actual test results
 
+## MariaDB amendment verification — 15 October 2026
+
+Evidence directory: docs/milestones/evidence/B01/2026-10-15/. Environment: XAMPP MariaDB 10.4.32 on port 3306 for development; separate MySQL 8.4.8 on port 3307 for compatibility tests.
+
+| Executed command/check | Result | Evidence |
+| --- | --- | --- |
+| npm run lint | Exit 0 | lint.txt |
+| npm run typecheck | Exit 0 | typecheck.txt |
+| npm run build | Exit 0 | build.txt |
+| npm test | Exit 0; 8 unit, 7 HTTP, 6 real MySQL passed; 21 total, 0 failed/pending | npm-test.txt |
+| npm run migrate:local | Exit 0 against MariaDB with its dedicated migration account | migrate-mariadb.txt |
+| npm run seed:test | Exit 0 against isolated MySQL; no MariaDB test fallback | seed-mysql.txt |
+| npm run test:integration after private test credential rotation | Exit 0; 6 real MySQL passed, 0 failed/pending | mysql-after-credential-rotation.txt |
+| node scripts/verify-postman.mjs | Exit 0; MariaDB-backed positive readiness plus negative/outage checks, 6 requests/24 assertions passed | postman-mariadb.txt, postman.json |
+| MariaDB runtime identity/readiness/grants | 10.4.32-MariaDB, SELECT-only project account, ready; authentication-hash clause removed from export | mariadb-runtime.json |
+| Owner-approved system-table backup/repair | Original files backed up; final CHECK TABLE mysql.db OK; permission-row count change 3 to 0 reported | mariadb-permission-repair.json |
+
+Commands used the same PowerShell Tee-Object and exit-code capture as earlier evidence; text output is normalised to UTF-8 for review. Contract generation: node scripts/generate-contracts.mjs. migrate:local executes node --env-file=.env.migration --import=tsx src/db/cli.ts migrate. Postman uses the independently installed ignored Newman module via NEWMAN_MODULE_PATH and the dated B01_EVIDENCE_DIR. No new package dependency was installed. No business/provider/socket checks apply.
+
+The added unit cases verify explicit loopback-only development MariaDB selection, rejection in production/test/remote-host configurations, strict MySQL test settings despite application DB_ENGINE=mariadb, and engine/version mismatch rejection. Existing real MySQL migration/locking/recovery tests all passed. MariaDB itself was verified through migration, actual version/account/grant queries and the full HTTP collection, not reported as MySQL compatibility evidence.
+
+Initial provisioning failed ER_GET_ERRNO/ER_NOT_KEYFILE from corrupt mysql.db. Table-scoped grants also failed; no bypass was retained. After explicit owner approval, the original db.frm/db.MAI/db.MAD files were copied while holding FLUSH TABLES WITH READ LOCK, then UNLOCK TABLES. REPAIR TABLE mysql.db QUICK reported rows 3 to 0 but failed CHECK TABLE; REPAIR TABLE mysql.db then passed CHECK TABLE. FLUSH PRIVILEGES preceded successful account creation/grants. Existing schema permissions may require restoration; backed-up originals were not overwritten. No application data table was repaired/dropped. Passwords were generated into ignored files; no root credentials or password hashes are committed.
+
+The first npm test run passed 8 unit/7 API tests but failed the real MySQL before-all login (0 integration passed, 1 hook failed; 6 bodies not executed). Evidence: npm-test-before-test-account-sync.txt. Synchronising the dedicated test user's password with existing private configuration resolved it. Two early migration commands still used the original MySQL environment before provisioning succeeded; their successful output is labelled migrate-before-env-switch-mysql.txt and migrate-still-mysql.txt, not MariaDB evidence. Final migrate-mariadb.txt was captured only after the private engine/port switch. No previously failing result is counted as a pass.
+
+The configured test password matched the public example placeholder. It was replaced with a generated private value in the isolated MySQL account and ignored .env, then all six integration tests were rerun successfully. A Git-candidate scan found no generated passwords or MariaDB authentication hashes. Repair backups and previous private environments remain excluded from Git. No password value is included in reports or exports.
+
+Remote CI for the latest amendment is inspected after push; previous successful CI runs remain historical. B01 is not owner-accepted, merged or followed by B02.
+
 ## Current verification — 13 October 2026
 
 Windows PowerShell, Node v24.19.0, npm 11.17.0, genuine MySQL Community 8.4.8 on 127.0.0.1:3307. All current local checks pass. Evidence directory: docs/milestones/evidence/B01/2026-10-13/.

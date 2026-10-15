@@ -1,5 +1,17 @@
 # B01 foundation summary
 
+## MariaDB development amendment — 15 October 2026
+
+Owner requested XAMPP MariaDB for daily development, superseding the previous local-only-MySQL requirement. Application .env and .env.migration now use explicit DB_ENGINE=mariadb on 127.0.0.1:3306 with restricted accounts; prior files are backed up privately. Production and TEST_DB_* remain strict MySQL 8.4, and normal startup no longer requires the separate MySQL instance. No B02 work or owner acceptance is inferred.
+
+Changed: src/config.ts, src/db/database.ts, src/db/migrations.ts; unit configuration/engine tests; package.json migrate:local command; .env.example; AGENTS.md, README, local guides, architecture decision, API/Postman descriptions/generator and milestone reports/evidence. The same migration SQL and checksum are used on both engines. MariaDB is accepted only with an explicit setting, a loopback host and development mode; test/production MariaDB configurations fail validation. No business policy changed.
+
+Actual local results in evidence/B01/2026-10-15/: lint/typecheck/build passed; 21 tests passed (8 unit, 7 HTTP, 6 real MySQL), 0 failed/pending; MariaDB migration and separate MySQL seed passed; MariaDB-backed full Postman collection passed 6 requests/24 assertions, including successful readiness and outage 503. Production compatibility evidence is the real MySQL suite, not the MariaDB Postman run. Remote CI for this amendment is checked after push.
+
+MariaDB setup was initially blocked by corrupt mysql.db privilege data/index pages. The owner explicitly approved backup/repair. Original files were copied under a global read lock to .local/mariadb-db-backup-1792099028675. Quick repair reported row count 3 to 0 and failed integrity; full repair subsequently passed CHECK TABLE. Existing schema permissions may need restoration/recreation; no application data tables or root password were replaced. New restricted project grants were created after repair. Authentication hashes are excluded from exported grant evidence. Details, backup location and actual results are in docs/local-mariadb.md and mariadb-permission-repair.json. A separate MySQL test login mismatch was corrected by synchronising its dedicated account with the existing private TEST_DB_PASSWORD, then all tests passed. Initial failed test output is retained.
+
+Start **MySQL** in XAMPP, then run `npm run dev`; check /health and /ready on port 4000. Use `npm run migrate:local` for the private migration account and the original XAMPP phpMyAdmin connection to browse data. Existing Postman collection/environment import instructions remain valid; no authentication or fixture IDs are needed. Migration DDL is not transactionally reversible; use unchanged idempotent reruns or reviewed forward migrations. Separate MySQL test tooling is needed only for compatibility checks. No merge or subsequent milestone is authorised. Complete next prompt remains B02-next-prompt.md, gated by explicit B01 acceptance.
+
 ## Current closeout — 13 October 2026
 
 Status: READY_FOR_REVIEW. B01 implementation, all required local checks and GitHub CI are complete. Separate MySQL Community 8.4.8 is running on 127.0.0.1:3307, matching the CI service version. Runtime, migration and disposable-test accounts have separate schema-scoped grants. Generated credentials and database data are Git-ignored. XAMPP's existing data/connection are preserved; phpMyAdmin has a second cookie-authenticated connection. See docs/local-mysql.md for start/stop commands and private credential locations.

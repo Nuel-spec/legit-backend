@@ -8,7 +8,7 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 ## Current milestone
 CURRENT_MILESTONE: B01
 STATUS: READY_FOR_REVIEW
-Required local checks completed on 13 October 2026 against separate MySQL 8.4.8: 18 tests and 24 Postman assertions passed. Feature branch pushed and GitHub CI passed. See docs/milestones/B01-summary.md and B01-test-results.md. Explicit owner acceptance remains required; do not merge or start B02.
+Updated 15 October 2026 for owner-requested XAMPP MariaDB development. Local checks: 21 tests passed including 6 real MySQL compatibility tests; 24 MariaDB-backed Postman assertions passed. Prior GitHub CI passed; the latest amendment requires its own remote CI check. Approved MariaDB system-table repair and permission-row loss are documented in docs/local-mariadb.md. Explicit owner acceptance remains required; do not merge or start B02.
 All B02–B12 milestones are NOT_STARTED. No implementation or tests were performed when this planning pack was created.
 
 ## Decisions before dependent implementation
@@ -17,7 +17,7 @@ Record choices in docs/decisions/: Dojah identity check and consent text; seller
 ## Scope and engineering rules
 - Work on the backend only. Use Node.js supported LTS, Express, proposed TypeScript, Socket.IO and MySQL; record pinned versions in the lockfile and architecture decisions. Use Mocha for backend unit and integration tests and Supertest for HTTP tests. Jest remains the PRD frontend testing choice.
 - Inspect the repository, its applicable AGENTS.md files and the PRD before editing. Preserve unrelated work. Never replace existing repository instructions wholesale. If the repository is empty, scaffold only the current milestone.
-- Local XAMPP is tooling: standard distributions may use MariaDB. Use separately installed MySQL matching production and point phpMyAdmin to it; Node runs independently. Do not claim MariaDB-only tests prove MySQL compatibility.
+- Owner decision, 15 October 2026: use XAMPP MariaDB 10.4 for loopback local development. Production and required compatibility tests remain MySQL 8.4 on the separate instance; do not claim MariaDB-only tests prove MySQL compatibility. Node runs independently; use the original XAMPP phpMyAdmin connection for local development.
 - Use modular services, repositories and provider adapters, explicit validation, central errors, versioned API contracts and least privilege. Keep controllers thin. Prefer practical modular architecture; do not introduce microservices without a demonstrated need.
 - Apply schema migrations rather than manual production changes. Integration tests use a dedicated disposable MySQL schema; prevent test commands from targeting production. Test transaction locks and races against real MySQL, not an in-memory substitute. Use synthetic fixtures and no live personal identity data.
 - NGN is the base settlement currency. Store money as integer minor units, with safe numeric handling and explicit rounding; snapshot prices, delivery allocation and commission rules. USD is indicative display only. Never add real USD settlement, wallets, escrow, coupons, variants, nationwide delivery or other excluded scope.

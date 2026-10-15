@@ -1,0 +1,81 @@
+{
+  "backup": ".local/mariadb-db-backup-1792099028675",
+  "files": [
+    {
+      "name": "db.frm",
+      "sha256": "41eb4604354629ed46e714319ac4237d6d939726bff2bbbf902002530e0d18d4"
+    },
+    {
+      "name": "db.MAI",
+      "sha256": "ffda531cd81dc794d49cfdbcff9477f9c58aff14964727d2d35266734d2adc59"
+    },
+    {
+      "name": "db.MAD",
+      "sha256": "65036c57c6390364a97c46dece566941b705e247a27aefb640b0ccff136a6e3e"
+    }
+  ],
+  "operations": [
+    {
+      "sql": "REPAIR TABLE mysql.db QUICK",
+      "rows": [
+        {
+          "Table": "mysql.db",
+          "Op": "repair",
+          "Msg_type": "warning",
+          "Msg_text": "Number of rows changed from 3 to 0"
+        },
+        {
+          "Table": "mysql.db",
+          "Op": "repair",
+          "Msg_type": "status",
+          "Msg_text": "OK"
+        }
+      ]
+    },
+    {
+      "sql": "CHECK TABLE mysql.db",
+      "rows": [
+        {
+          "Table": "mysql.db",
+          "Op": "check",
+          "Msg_type": "error",
+          "Msg_text": "Page 0:  Got error: 176 when reading datafile"
+        },
+        {
+          "Table": "mysql.db",
+          "Op": "check",
+          "Msg_type": "error",
+          "Msg_text": "Corrupt"
+        }
+      ]
+    },
+    {
+      "sql": "REPAIR TABLE mysql.db",
+      "rows": [
+        {
+          "Table": "mysql.db",
+          "Op": "repair",
+          "Msg_type": "info",
+          "Msg_text": "Wrong CRC on datapage at 1"
+        },
+        {
+          "Table": "mysql.db",
+          "Op": "repair",
+          "Msg_type": "status",
+          "Msg_text": "OK"
+        }
+      ]
+    },
+    {
+      "sql": "CHECK TABLE mysql.db",
+      "rows": [
+        {
+          "Table": "mysql.db",
+          "Op": "check",
+          "Msg_type": "status",
+          "Msg_text": "OK"
+        }
+      ]
+    }
+  ]
+}
