@@ -1,0 +1,25 @@
+import 'dotenv/config';
+import { loadConfig } from './config.js';
+import { createLogger } from './logger.js';
+import { createApp } from './app.js';
+import { assertDatabase, checkReady, createPool } from './db/database.js';
+try {
+  const config = loadConfig(process.env);
+  const logger = createLogger(config.logLevel);
+  const pool = createPool(config.db);
+  const server = createApp({ logger, ready: () => checkReady(pool) }).listen(config.port, () => {
+    logger.info({ port: config.port }, 'server listening');
+    void assertDatabase(pool)
+      .then(() => logger.info('Database connected successfully'))
+      .catch(() => logger.error('Database connection failed. Check database configuration and availability.'));
+  });
+  server.on('error', () => { logger.fatal('Server failed to listen'); void pool.end(); process.exitCode = 1; });
+  let stopping = false;
+  const stop = () => {
+    if (stopping) return;
+    stopping = true;
+    const deadline = setTimeout(() => process.exit(1), 10000); deadline.unref();
+    server.close(() => { void pool.end().then(() => { clearTimeout(deadline); }).catch(() => { process.exitCode = 1; }); });
+  };
+  process.on('SIGTERM', stop); process.on('SIGINT', stop);
+} catch { process.stderr.write('Startup failed: invalid or missing configuration. Check .env.example.\n'); process.exitCode = 1; }

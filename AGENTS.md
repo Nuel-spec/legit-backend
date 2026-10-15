@@ -7,7 +7,9 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 ## Current milestone
 CURRENT_MILESTONE: B01
-STATUS: NOT_STARTED
+STATUS: READY_FOR_REVIEW
+Startup logging amendment verified on 15 October 2026: 21 regression tests and 2 real-process startup smoke cases passed; see docs/milestones/evidence/B01/2026-10-15-startup-log/.
+Updated 15 October 2026 for owner-requested XAMPP MariaDB development. Local checks: 21 tests passed including 6 real MySQL compatibility tests; 24 MariaDB-backed Postman assertions passed. Amendment pushed and GitHub CI run 38809716073 passed. Approved MariaDB system-table repair and permission-row loss are documented in docs/local-mariadb.md. Explicit owner acceptance remains required; do not merge or start B02.
 All B02–B12 milestones are NOT_STARTED. No implementation or tests were performed when this planning pack was created.
 
 ## Decisions before dependent implementation
@@ -16,7 +18,7 @@ Record choices in docs/decisions/: Dojah identity check and consent text; seller
 ## Scope and engineering rules
 - Work on the backend only. Use Node.js supported LTS, Express, proposed TypeScript, Socket.IO and MySQL; record pinned versions in the lockfile and architecture decisions. Use Mocha for backend unit and integration tests and Supertest for HTTP tests. Jest remains the PRD frontend testing choice.
 - Inspect the repository, its applicable AGENTS.md files and the PRD before editing. Preserve unrelated work. Never replace existing repository instructions wholesale. If the repository is empty, scaffold only the current milestone.
-- Local XAMPP is tooling: standard distributions may use MariaDB. Use separately installed MySQL matching production and point phpMyAdmin to it; Node runs independently. Do not claim MariaDB-only tests prove MySQL compatibility.
+- Owner decision, 15 October 2026: use XAMPP MariaDB 10.4 for loopback local development. Production and required compatibility tests remain MySQL 8.4 on the separate instance; do not claim MariaDB-only tests prove MySQL compatibility. Node runs independently; use the original XAMPP phpMyAdmin connection for local development.
 - Use modular services, repositories and provider adapters, explicit validation, central errors, versioned API contracts and least privilege. Keep controllers thin. Prefer practical modular architecture; do not introduce microservices without a demonstrated need.
 - Apply schema migrations rather than manual production changes. Integration tests use a dedicated disposable MySQL schema; prevent test commands from targeting production. Test transaction locks and races against real MySQL, not an in-memory substitute. Use synthetic fixtures and no live personal identity data.
 - NGN is the base settlement currency. Store money as integer minor units, with safe numeric handling and explicit rounding; snapshot prices, delivery allocation and commission rules. USD is indicative display only. Never add real USD settlement, wallets, escrow, coupons, variants, nationwide delivery or other excluded scope.
@@ -56,3 +58,45 @@ Define and document npm run lint, npm run typecheck, npm run test:unit, npm run 
 - docs/api/: actual API contracts and OpenAPI specification as routes are built.
 - postman/Legit_Hair_Backend.postman_collection.json and postman/Local.postman_environment.json: actual maintained collection and placeholder environment.
 - docs/milestones/: closeout reports and evidence.
+
+## Git and GitHub Development Workflow
+
+All backend development must follow a milestone-based Git workflow.
+
+### Branch Management
+- The `main` branch represents reviewed and accepted work.
+- Each milestone must be developed on a separate feature branch.
+- Branch naming convention: `feature/B01-backend-foundation`, `feature/B02-authentication`, etc.
+- Never push unfinished milestone changes directly to `main`.
+
+### Commit Standards
+Use clear, descriptive conventional commits.
+
+Examples:
+- `chore: configure Express and TypeScript`
+- `feat: implement database connection`
+- `test: add health endpoint integration tests`
+- `docs: update B01 milestone summary`
+- `fix: resolve database migration error`
+
+### GitHub Push Requirements
+- Make small commits after completing meaningful tasks.
+- Push the current feature branch to GitHub after successful local verification.
+- Never commit `.env`, API keys, database passwords or other secrets.
+- Never force-push or overwrite remote changes without explicit approval.
+- Do not automatically merge a feature branch into `main`.
+
+### Milestone Completion
+At the end of each milestone:
+
+1. Run lint, type checking and relevant automated tests.
+2. Generate the milestone summary and actual test results.
+3. Update the Postman collection and API documentation.
+4. Update the milestone tracker and AGENTS.md.
+5. Commit the completed milestone work.
+6. Push the feature branch to GitHub.
+7. Provide a pull request description with changes, tests, risks and remaining issues.
+8. Wait for explicit milestone approval before merging or starting the next milestone.
+
+### Safety Rules
+Before performing Git operations, inspect the current branch, working tree and remote configuration. Preserve unrelated changes. Never automatically delete branches, discard uncommitted work or force-push.

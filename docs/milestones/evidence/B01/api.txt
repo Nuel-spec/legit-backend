@@ -1,0 +1,16 @@
+
+> legit-hair-backend@0.1.0 test:api
+> mocha --import=tsx test/api/**/*.test.ts
+
+
+
+  operational API
+    √ returns health independently of database availability (90ms)
+    √ returns ready with the envelope and caller request ID
+    √ returns safe 503 and recovers when the database returns
+    √ replaces unsafe request IDs and keeps concurrent requests distinct (61ms)
+    √ handles unknown versioned routes without echoing URL secrets
+    √ sanitizes parser errors and body size failures (651ms)
+
+
+  6 passing (866ms)

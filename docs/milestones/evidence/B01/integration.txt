@@ -1,0 +1,19 @@
+
+> legit-hair-backend@0.1.0 test:integration
+> mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts
+
+
+
+  real MySQL 8.4 foundation (isolated schema only)
+    1) "before all" hook for "fails readiness before migration, applies clean migrations and becomes ready"
+
+
+  0 passing (21ms)
+  1 failing
+
+  1) real MySQL 8.4 foundation (isolated schema only)
+       "before all" hook for "fails readiness before migration, applies clean migrations and becomes ready":
+     Error: Invalid or missing configuration. Check the documented environment variables.
+      at loadTestDatabase (src\config.ts:26:90)
+      at Context.<anonymous> (test\integration\mysql.test.ts:13:23)
+      at process.processImmediate (node:internal/timers:534:21)

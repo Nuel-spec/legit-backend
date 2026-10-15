@@ -1,0 +1,28 @@
+# Legit Hair backend
+
+B01 foundation only. Node 24.19.0, Express 5 and TypeScript. XAMPP MariaDB 10.4 is used for local development; MySQL 8.4 remains the production compatibility target. See package-lock.json for exact dependency versions. No customer, seller or payment features exist yet.
+
+## Local setup
+
+1. Install Node matching `.node-version`, then `npm ci`.
+2. Start **MySQL** in the XAMPP control panel; this is MariaDB on port 3306. For this workspace, .env and .env.migration are already configured with dedicated development accounts. See [MariaDB setup](docs/local-mariadb.md).
+3. For a new checkout, copy `.env.example` to `.env`, replace passwords and provision accounts. Set DB_ENGINE=mariadb only with NODE_ENV=development and a loopback host. Production/test configurations require MySQL. Never commit private .env files.
+4. The MariaDB runtime account has SELECT on legit_hair_dev; its separate migration account has CREATE/SELECT/INSERT there. MySQL integration tests use an independent disposable schema and account on port 3307. No root account is used by Node.
+5. `npm run migrate:local` reads private .env.migration and applies the migration to MariaDB. `npm run migrate` uses DB_* from the current environment for other deployments. `npm run seed:test` always targets the isolated MySQL test schema, creating synthetic metadata ID 1. Commands do not create databases/users; HTTP checks need no IDs.
+6. `npm run dev`, or `npm run build` followed by `npm start`. Dotenv loads `.env`; environment variables override it.
+
+At the default LOG_LEVEL=info, each server start logs `Database connected successfully` after a real database connection/version check. If the check fails, it logs `Database connection failed. Check database configuration and availability.` without credentials or raw errors. Health/readiness remain available for diagnosis; a success message does not replace the migration readiness check.
+
+Use phpMyAdmin's original XAMPP connection to browse local development data. Node runs independently of Apache. Daily startup is simply: start XAMPP MySQL, then run `npm run dev`. Apache is needed only for phpMyAdmin.
+
+## Verification
+
+`npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:unit`, `npm run test:api`, `npm run test:integration`; `npm test` runs all three suites and requires MySQL compatibility verification. Start that separate instance with `./scripts/local-mysql.ps1 start` when running integration tests; it is not needed for normal development. Integration tests drop only the two B01 tables in the exact disposable MySQL schema legit_hair_b01_test. They never use the MariaDB development schema, never fall back to DB_* and reject production mode. See [MySQL test tooling](docs/local-mysql.md).
+
+CI starts an isolated MySQL service and runs lint, typecheck, build, tests and seed. CI configuration is not evidence of a successful remote run. Socket and provider acceptance scripts are deferred until their implementations exist; B01 makes no provider calls.
+
+Import the collection and environment in `postman/`, set `baseUrl=http://localhost:4000`, then run the B01 folder. Run the outage folder separately with MySQL stopped or with a second app process configured to DB_PORT=1 on PORT=4001 and `unavailableBaseUrl=http://localhost:4001`. Do not disrupt a shared database. Requests have no authentication or bodies except the deliberately malformed JSON request. Postman manual execution must be recorded separately from automated HTTP tests.
+
+An optional automated Postman runner is `node scripts/verify-postman.mjs` after `npm run build`. Set NEWMAN_MODULE_PATH to the absolute `index.js` path of an independently installed Newman distribution (this workspace uses `.local/postman-tools/node_modules/newman/index.js`). Newman is excluded from backend dependencies because of its unresolved tooling advisories; it is not needed by npm test or CI. The runner now executes the full collection: six requests and twenty-four assertions against two temporary servers, including real migrated-MySQL readiness and a separate closed-port outage. It reads application credentials from .env but exports only placeholder/temporary HTTP URLs. Optional B01_EVIDENCE_DIR selects an evidence directory. Manual Postman app execution remains separately reportable.
+
+See `docs/api/openapi.json`, architecture decisions, and B01 closeout reports. No deployment or owner acceptance is claimed.

@@ -1,0 +1,31 @@
+import express from 'express';
+import helmet from 'helmet';
+import { randomUUID } from 'node:crypto';
+import type { Logger } from 'pino';
+import { createErrorHandler } from './errors.js';
+
+export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger }) {
+  const app = express();
+  app.disable('x-powered-by');
+  app.use(helmet());
+  app.use((req, res, next) => {
+    const supplied = req.get('x-request-id');
+    res.locals.requestId = supplied && /^[a-zA-Z0-9_-]{1,64}$/.test(supplied) ? supplied : randomUUID();
+    res.set('x-request-id', res.locals.requestId as string);
+    res.on('finish', () => dependencies.logger.info({ requestId: res.locals.requestId, method: req.method,
+      status: res.statusCode }, 'request completed')); // No URL/query/body/header/exception logging.
+    next();
+  });
+  app.use(express.json({ limit: '32kb' }));
+  app.get('/health', (_req, res) => res.json({ data: { status: 'ok' }, meta: { requestId: res.locals.requestId } }));
+  app.get('/ready', async (_req, res) => {
+    try { await dependencies.ready(); }
+    catch { res.status(503).json({ error: { code: 'NOT_READY', message: 'Service unavailable' }, meta: { requestId: res.locals.requestId } }); return; }
+    res.json({ data: { status: 'ready' }, meta: { requestId: res.locals.requestId } });
+  });
+  // Future product routes mount under this versioned boundary.
+  app.use('/api/v1', express.Router());
+  app.use((_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' }, meta: { requestId: res.locals.requestId } }));
+  app.use(createErrorHandler(dependencies.logger));
+  return app;
+}

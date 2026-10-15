@@ -1,0 +1,15 @@
+
+> legit-hair-backend@0.1.0 test:unit
+> mocha --import=tsx test/unit/**/*.test.ts
+
+
+
+  configuration and logging
+    √ requires database configuration without exposing values
+    √ rejects invalid ports and environments
+    √ prevents test commands from using application or production schemas
+    √ fails boot with a nonzero exit and safe output before listening (1492ms)
+    √ redacts known structured secret fields
+
+
+  5 passing (2s)

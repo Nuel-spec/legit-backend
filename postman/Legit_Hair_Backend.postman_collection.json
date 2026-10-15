@@ -1,0 +1,198 @@
+{
+  "info": {
+    "name": "Legit Hair Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "B01",
+      "item": [
+        {
+          "name": "B01 deterministic",
+          "item": [
+            {
+              "name": "Health",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": "{{baseUrl}}/health",
+                "description": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                      "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                      "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ok'); });",
+                      "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Unknown versioned route",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": "{{baseUrl}}/api/v1/missing",
+                "description": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+                      "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                      "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'); });",
+                      "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Malformed JSON",
+              "request": {
+                "method": "POST",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/v1/missing",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\"password\":\"synthetic-secret\"",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "description": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 400', function () { pm.response.to.have.status(400); });",
+                      "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                      "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('INVALID_JSON'); });",
+                      "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "B01 database readiness",
+          "item": [
+            {
+              "name": "Ready (migrated database required)",
+              "request": {
+                "method": "GET",
+                "auth": {
+                  "type": "noauth"
+                },
+                "header": [],
+                "url": "{{baseUrl}}/ready",
+                "description": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run."
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                      "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                      "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ready'); });",
+                      "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B01 outage",
+      "item": [
+        {
+          "name": "Liveness during outage",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{unavailableBaseUrl}}/health",
+            "description": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().data.status).to.eql('ok'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Readiness during outage",
+          "request": {
+            "method": "GET",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "url": "{{unavailableBaseUrl}}/ready",
+            "description": "B01: no authentication or business fixture IDs. See README for isolated MySQL setup and outage run."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 503', function () { pm.response.to.have.status(503); });",
+                  "pm.test('JSON envelope and request ID', function () { const b = pm.response.json(); pm.expect(b.meta.requestId).to.eql(pm.response.headers.get('x-request-id')); pm.expect(b.meta.requestId).to.be.a('string'); });",
+                  "pm.test('Expected result', function () { pm.expect(pm.response.json().error.code).to.eql('NOT_READY'); });",
+                  "pm.test('No sensitive error details', function () { pm.expect(pm.response.text()).not.to.include('synthetic-secret'); pm.expect(pm.response.json()).not.to.have.property('stack'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

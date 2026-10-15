@@ -1,0 +1,57 @@
+
+> legit-hair-backend@0.1.0 test
+> npm run test:unit && npm run test:api && npm run test:integration
+
+
+> legit-hair-backend@0.1.0 test:unit
+> mocha --import=tsx test/unit/**/*.test.ts
+
+
+
+  configuration and logging
+    √ requires database configuration without exposing values
+    √ rejects invalid ports and environments
+    √ prevents test commands from using application or production schemas
+    √ fails boot with a nonzero exit and safe output before listening (1419ms)
+    √ redacts known structured secret fields
+
+
+  5 passing (1s)
+
+
+> legit-hair-backend@0.1.0 test:api
+> mocha --import=tsx test/api/**/*.test.ts
+
+
+
+  operational API
+    √ returns health independently of database availability (63ms)
+    √ returns ready with the envelope and caller request ID
+    √ returns safe 503 and recovers when the database returns
+    √ replaces unsafe request IDs and keeps concurrent requests distinct (39ms)
+    √ handles unknown versioned routes without echoing URL secrets
+    √ sanitizes parser errors and body size failures (56ms)
+    √ sanitizes unexpected async errors in both response and logs
+
+
+  7 passing (213ms)
+
+
+> legit-hair-backend@0.1.0 test:integration
+> mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts
+
+
+
+  real MySQL 8.4 foundation (isolated schema only)
+    1) "before all" hook for "fails readiness before migration, applies clean migrations and becomes ready"
+
+
+  0 passing (17ms)
+  1 failing
+
+  1) real MySQL 8.4 foundation (isolated schema only)
+       "before all" hook for "fails readiness before migration, applies clean migrations and becomes ready":
+     Error: Invalid or missing configuration. Check the documented environment variables.
+      at loadTestDatabase (src\config.ts:26:90)
+      at Context.<anonymous> (test\integration\mysql.test.ts:13:23)
+      at process.processImmediate (node:internal/timers:534:21)

@@ -1,0 +1,18 @@
+{
+  "engine": "mariadb",
+  "port": 3306,
+  "schema": "legit_hair_dev",
+  "version": {
+    "version": "10.4.32-MariaDB",
+    "account": "legit_dev_app@127.0.0.1"
+  },
+  "runtimeReady": true,
+  "grants": [
+    {
+      "Grants for legit_dev_app@127.0.0.1": "GRANT USAGE ON *.* TO `legit_dev_app`@`127.0.0.1`"
+    },
+    {
+      "Grants for legit_dev_app@127.0.0.1": "GRANT SELECT ON `legit_hair_dev`.* TO `legit_dev_app`@`127.0.0.1`"
+    }
+  ]
+}
