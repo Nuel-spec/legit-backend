@@ -193,6 +193,1243 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B02",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{registrationEmail}}\",\n  \"name\": \"Synthetic New Customer\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.test('Customer only', () => pm.expect(pm.response.json().data.role).to.eql('customer'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate registration",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{registrationEmail}}\",\n  \"name\": \"Synthetic New Customer\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('EMAIL_EXISTS'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid registration",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"invalid\",\n  \"password\": \"short\",\n  \"role\": \"administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unverified login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{registrationEmail}}\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('EMAIL_UNVERIFIED'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resend verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/verification/request",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{registrationEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Expired verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/verify-email",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{expiredVerificationToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_TOKEN'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verify fixture email",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/verify-email",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{verificationToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Verification single use",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/verify-email",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{verificationToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_TOKEN'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unauthenticated profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Incorrect password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b02.customer@example.test\",\n  \"password\": \"Wrong synthetic password!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_CREDENTIALS'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b02.customer@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.environment.set('accessToken', pm.response.json().data.accessToken);",
+                  "pm.environment.set('refreshToken', pm.response.json().data.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My profile",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.test('Fixture ID', () => pm.expect(pm.response.json().data.id).to.eql('11111111-1111-4111-8111-111111111111'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create address",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/me/addresses",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"Synthetic Customer\",\n  \"phone\": \"+2348000000000\",\n  \"line1\": \"1 Synthetic Street\",\n  \"line2\": \"\",\n  \"city\": \"Ikeja\",\n  \"state\": \"Lagos\",\n  \"country\": \"NG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.environment.set('addressId', pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List addresses",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me/addresses",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read address",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me/addresses/{{addressId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update address",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/me/addresses/{{addressId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"Synthetic Customer\",\n  \"phone\": \"+2348000000000\",\n  \"line1\": \"2 Synthetic Street\",\n  \"line2\": \"\",\n  \"city\": \"Ikeja\",\n  \"state\": \"Lagos\",\n  \"country\": \"NG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other customer address denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me/addresses/{{otherAddressId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other address update denied",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/me/addresses/{{otherAddressId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recipient\": \"Synthetic Customer\",\n  \"phone\": \"+2348000000000\",\n  \"line1\": \"1 Synthetic Street\",\n  \"line2\": \"\",\n  \"city\": \"Ikeja\",\n  \"state\": \"Lagos\",\n  \"country\": \"NG\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other address delete denied",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/me/addresses/{{otherAddressId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404', () => pm.response.to.have.status(404));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete address",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/me/addresses/{{addressId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Refresh rotation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/refresh",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.environment.set('oldRefreshToken', pm.environment.get('refreshToken'));",
+                  "pm.environment.set('accessToken', pm.response.json().data.accessToken);",
+                  "pm.environment.set('refreshToken', pm.response.json().data.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject reused refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/refresh",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{oldRefreshToken}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Family revoked",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login again",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b02.customer@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.environment.set('accessToken', pm.response.json().data.accessToken);",
+                  "pm.environment.set('refreshToken', pm.response.json().data.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout revocation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forgot unknown account",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/forgot",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"missing@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 202', () => pm.response.to.have.status(202));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Expired reset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/reset",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{expiredResetToken}}\",\n  \"password\": \"Changed synthetic password 456!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_TOKEN'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/reset",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"Changed synthetic password 456!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204', () => pm.response.to.have.status(204));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reset single use",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/password/reset",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{resetToken}}\",\n  \"password\": \"Changed synthetic password 456!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_TOKEN'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login changed password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b02.customer@example.test\",\n  \"password\": \"Changed synthetic password 456!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.environment.set('accessToken', pm.response.json().data.accessToken);",
+                  "pm.environment.set('refreshToken', pm.response.json().data.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Support login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b02.support@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });",
+                  "pm.environment.set('accessToken', pm.response.json().data.accessToken);",
+                  "pm.environment.set('refreshToken', pm.response.json().data.refreshToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Forbidden address role",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/me/addresses",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B02. Use npm run seed:test and a server pointed ONLY at the disposable MySQL test schema. Fixture IDs and public synthetic tokens are documented in docs/api/B02.md. No live secrets in this export.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Request envelope', () => pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code', () => pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));",
+                  "pm.test('No password/hash disclosure', () => { pm.expect(pm.response.text()).not.to.include('scrypt$'); pm.expect(pm.response.json ? pm.response.text() : '').not.to.include('Synthetic password'); });"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.environment.get('registrationEmail')) pm.environment.set('registrationEmail', 'new.' + Date.now() + '@example.test');"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

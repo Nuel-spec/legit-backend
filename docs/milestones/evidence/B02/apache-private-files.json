@@ -1,0 +1,17 @@
+[
+    {
+        "path":  "/legit-backend-development/",
+        "status":  403,
+        "passed":  true
+    },
+    {
+        "path":  "/legit-backend-development/.env",
+        "status":  403,
+        "passed":  true
+    },
+    {
+        "path":  "/legit-backend-development/.local/mail/",
+        "status":  403,
+        "passed":  true
+    }
+]

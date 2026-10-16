@@ -1,0 +1,55 @@
+{
+  "database": "local XAMPP MariaDB 10.4",
+  "transport": "fake filesystem mailbox",
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/ready",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/auth/register",
+      "status": 201,
+      "passed": true
+    },
+    {
+      "name": "filesystem fake email delivery",
+      "passed": true
+    },
+    {
+      "path": "/api/v1/auth/verify-email",
+      "status": 204,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/auth/logout",
+      "status": 204,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "passed": true
+    },
+    {
+      "name": "actual-process startup success and secret-free logs",
+      "passed": true
+    }
+  ],
+  "retainedFixture": "One synthetic b02.smoke.<timestamp>@example.test account and private fake-mail JSON retained in local development only."
+}

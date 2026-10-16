@@ -1,0 +1,5 @@
+{
+    "command":  "node scripts/serve-b02-test.mjs",
+    "readinessStatus":  200,
+    "passed":  true
+}

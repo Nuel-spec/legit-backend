@@ -1,0 +1,705 @@
+{
+  "database": "MySQL 8.4 disposable schema",
+  "transport": "in-process fake",
+  "fakeMessagesDelivered": 2,
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 66,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 113,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 33,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Register",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        },
+        {
+          "name": "Customer only",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Duplicate registration",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid registration",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unverified login",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Resend verification",
+      "status": 202,
+      "assertions": [
+        {
+          "name": "HTTP 202",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Expired verification",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verify fixture email",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Verification single use",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unauthenticated profile",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Incorrect password",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "My profile",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        },
+        {
+          "name": "Fixture ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create address",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List addresses",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Read address",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Update address",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other customer address denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other address update denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other address delete denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete address",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Refresh rotation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject reused refresh",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Family revoked",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login again",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Logout revocation",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Forgot unknown account",
+      "status": 202,
+      "assertions": [
+        {
+          "name": "HTTP 202",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Expired reset",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reset password",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reset single use",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login changed password",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Support login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Forbidden address role",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "No password/hash disclosure",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

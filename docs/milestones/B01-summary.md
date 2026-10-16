@@ -1,5 +1,9 @@
 # B01 foundation summary
 
+## Owner acceptance — 16 October 2026
+
+The owner explicitly replied “I accept” to the B01 acceptance/B02 authorisation question in chat. B01 is ACCEPTED and B02 was authorised. No merge into main was requested. Earlier entries below describe the historical review state and retain their evidence unchanged. The 16 October local Aria outage and subsequent account recovery are documented separately in docs/local-mariadb.md and the B02 summary; they do not establish B02 acceptance.
+
 ## Startup message amendment — 15 October 2026
 
 src/server.ts now runs the existing connection/version check after HTTP starts and logs `Database connected successfully` through the structured logger only after that check passes. Failure logs a safe generic message; the HTTP server remains available for health/readiness diagnosis. README documents the default info-level message. No new migration, environment variable or HTTP contract is required; existing API/Postman artifacts remain applicable.
