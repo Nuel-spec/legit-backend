@@ -25,7 +25,7 @@ export async function assertDatabase(pool: DatabasePool) {
 }
 export async function checkReady(pool: DatabasePool) {
   await assertDatabase(pool);
-  const [rows] = await pool.query<RowDataPacket[]>({ sql: 'SELECT id, checksum FROM schema_migrations WHERE id = ?', values: ['001_foundation'], timeout: 2000 });
-  const { migrationChecksum } = await import('./migrations.js');
-  if (rows[0]?.checksum !== migrationChecksum) throw new Error('Migration required');
+  const [rows] = await pool.query<RowDataPacket[]>({ sql: 'SELECT id, checksum FROM schema_migrations', timeout: 2000 });
+  const { migrations } = await import('./migrations.js');
+  for (const migration of migrations) if (!rows.some(row => row.id === migration.id && row.checksum === migration.checksum)) throw new Error('Migration required');
 }

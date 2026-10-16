@@ -1,0 +1,45 @@
+import { randomUUID } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { z } from 'zod';
+import { AuthRepository, rows } from '../auth/repository.js';
+import { unseal } from '../auth/crypto.js';
+
+const messageSchema = z.object({ to: z.email(), purpose: z.enum(['verify', 'reset']), token: z.string() });
+export type EmailMessage = z.infer<typeof messageSchema>;
+export interface EmailTransport { send(id: string, message: EmailMessage): Promise<void> }
+export class FakeEmailTransport implements EmailTransport {
+  constructor(readonly directory = '.local/mail') {}
+  async send(id: string, message: EmailMessage) {
+    await mkdir(this.directory, { recursive: true, mode: 0o700 });
+    // Stable job ID makes retries idempotent. This is private local test delivery, never a live provider.
+    await writeFile(join(this.directory, `${id}.json`), JSON.stringify({ id, ...message }), { mode: 0o600 });
+  }
+}
+export class EmailWorker {
+  constructor(readonly repository: AuthRepository, readonly key: Buffer, readonly transport: EmailTransport) {}
+  async runOne() {
+    const leaseId = randomUUID();
+    const job = await this.repository.transaction(async db => {
+      const entry = (await rows(db, `SELECT id,payload,attempts FROM email_jobs WHERE
+        (status='pending' AND available_at<=NOW(6)) OR (status='processing' AND lease_until<=NOW(6))
+        ORDER BY available_at,id LIMIT 1 FOR UPDATE`))[0];
+      if (!entry) return undefined;
+      if (Number(entry.attempts) >= 5) {
+        await db.execute("UPDATE email_jobs SET status='dead',last_error='RETRIES_EXHAUSTED',lease_id=NULL,lease_until=NULL WHERE id=?", [entry.id]);
+        return undefined;
+      }
+      await db.execute("UPDATE email_jobs SET status='processing',attempts=attempts+1,lease_until=DATE_ADD(NOW(6),INTERVAL 60 SECOND),lease_id=? WHERE id=?", [leaseId, entry.id]);
+      return entry;
+    });
+    if (!job) return false;
+    try {
+      await this.transport.send(job.id, messageSchema.parse(unseal(job.payload, this.key)));
+      await this.repository.pool.execute("UPDATE email_jobs SET status='sent',payload=NULL,lease_until=NULL,lease_id=NULL,last_error=NULL WHERE id=? AND lease_id=?", [job.id, leaseId]);
+    } catch {
+      await this.repository.pool.execute(`UPDATE email_jobs SET status=?,last_error='DELIVERY_FAILED',lease_until=NULL,lease_id=NULL,
+        available_at=DATE_ADD(NOW(6),INTERVAL ? SECOND) WHERE id=? AND lease_id=?`, [Number(job.attempts) + 1 >= 5 ? 'dead' : 'pending', Math.min(3600, 30 * 2 ** Number(job.attempts)), job.id, leaseId]);
+    }
+    return true;
+  }
+}

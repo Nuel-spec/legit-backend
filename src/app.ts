@@ -3,8 +3,10 @@ import helmet from 'helmet';
 import { randomUUID } from 'node:crypto';
 import type { Logger } from 'pino';
 import { createErrorHandler } from './errors.js';
+import { authRouter } from './auth/router.js';
+import type { AuthService } from './auth/service.js';
 
-export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger }) {
+export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService }) {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
@@ -23,8 +25,7 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     catch { res.status(503).json({ error: { code: 'NOT_READY', message: 'Service unavailable' }, meta: { requestId: res.locals.requestId } }); return; }
     res.json({ data: { status: 'ready' }, meta: { requestId: res.locals.requestId } });
   });
-  // Future product routes mount under this versioned boundary.
-  app.use('/api/v1', express.Router());
+  if (dependencies.auth) app.use('/api/v1', authRouter(dependencies.auth));
   app.use((_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' }, meta: { requestId: res.locals.requestId } }));
   app.use(createErrorHandler(dependencies.logger));
   return app;
