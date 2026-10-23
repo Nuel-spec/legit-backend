@@ -3,11 +3,15 @@ import { loadConfig } from './config.js';
 import { createLogger } from './logger.js';
 import { createApp } from './app.js';
 import { assertDatabase, checkReady, createPool } from './db/database.js';
+import { AuthRepository } from './auth/repository.js';
+import { AuthService } from './auth/service.js';
+import { loadEmailKey } from './email/config.js';
 try {
   const config = loadConfig(process.env);
+  const emailKey = loadEmailKey(process.env);
   const logger = createLogger(config.logLevel);
   const pool = createPool(config.db);
-  const server = createApp({ logger, ready: () => checkReady(pool) }).listen(config.port, () => {
+  const server = createApp({ logger, ready: () => checkReady(pool), auth: new AuthService(new AuthRepository(pool), emailKey) }).listen(config.port, () => {
     logger.info({ port: config.port }, 'server listening');
     void assertDatabase(pool)
       .then(() => logger.info('Database connected successfully'))

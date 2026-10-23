@@ -4,7 +4,7 @@ import request from 'supertest';
 import type { RowDataPacket } from 'mysql2/promise';
 import { loadTestDatabase } from '../../src/config.js';
 import { assertMySQL, checkReady, createPool, type DatabasePool } from '../../src/db/database.js';
-import { migrate, migrationChecksum, seedTest } from '../../src/db/migrations.js';
+import { migrate, migrationChecksum, migrations, seedTest } from '../../src/db/migrations.js';
 import { createApp } from '../../src/app.js';
 import { createLogger } from '../../src/logger.js';
 describe('real MySQL 8.4 foundation (isolated schema only)', () => {
@@ -27,7 +27,7 @@ describe('real MySQL 8.4 foundation (isolated schema only)', () => {
     await db.query('DROP TABLE foundation_metadata'); await db.query('DROP TABLE schema_migrations');
     await Promise.all([migrate(db), migrate(db), migrate(db)]);
     const [rows] = await db.query<RowDataPacket[]>('SELECT * FROM schema_migrations');
-    assert.equal(rows.length, 1); assert.equal(rows[0]?.checksum, migrationChecksum);
+    assert.equal(rows.length, migrations.length); assert.equal(rows.find(row => row.id === '001_foundation')?.checksum, migrationChecksum);
   });
   it('recovers from DDL completion before migration recording', async () => {
     const db = pool!;
@@ -35,9 +35,9 @@ describe('real MySQL 8.4 foundation (isolated schema only)', () => {
   });
   it('rejects migration drift and restores readiness after repair', async () => {
     const db = pool!;
-    await db.execute("UPDATE schema_migrations SET checksum = REPEAT('0', 64)");
+    await db.execute("UPDATE schema_migrations SET checksum = REPEAT('0', 64) WHERE id='001_foundation'");
     await assert.rejects(migrate(db), /checksum/); await assert.rejects(checkReady(db));
-    await db.execute('UPDATE schema_migrations SET checksum = ?', [migrationChecksum]); await migrate(db);
+    await db.execute("UPDATE schema_migrations SET checksum = ? WHERE id='001_foundation'", [migrationChecksum]); await migrate(db);
   });
   it('seeds a synthetic fixture idempotently', async () => {
     const db = pool!;

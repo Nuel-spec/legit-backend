@@ -1,5 +1,15 @@
 # XAMPP MariaDB development
 
+## Recovery and B02 permissions — 16 October 2026
+
+The backend repository is inside XAMPP htdocs. Its root `.htaccess` denies all Apache access, protecting environment files, backups and fake-mail tokens; Node serves the API independently on port 4000. The separate `/phpmyadmin` application remains available. This protection was verified with actual HTTP HEAD checks (403) for the repository, .env and .local/mail directory. Other hosting must keep repository secrets outside public static roots or enforce equivalent denial.
+
+The startup log reported `Cannot find checkpoint record`, `Aria recovery failed`, and failure to initialise the Aria/plugin tables. No database listener was found on 3306. With MariaDB stopped, the complete data directory and my.ini were backed up privately to `.local/mariadb-recovery-20261016-164250/`. Standard offline Aria recovery hit a sort-buffer error; fallback safe recovery completed for all 24 Aria tables. Numbered recovery logs and remaining control state were archived in that backup (not discarded). Online repair and a clean restart followed. Final table checks reported OK, with a mysql.proxies_priv data-file-size warning still present after restart. Five account records remained and mysql.db contained zero rows, matching the pre-repair check; the earlier documented permission loss was not reversed by this repair. Application InnoDB files were not replaced or deleted. Never use XAMPP backup-folder replacement as a substitute for an inspected recovery.
+
+The app account still failed authentication after server recovery. During authorised B02 work, legit_dev_app and the missing legit_dev_migrate were synchronized/created from their existing private .env/.env.migration credentials. Only legit_hair_dev schema permissions were granted: runtime SELECT/INSERT/UPDATE/DELETE; migration CREATE/SELECT/INSERT/REFERENCES. No root password was changed. The separate MySQL test account gained schema-scoped REFERENCES to create B02 foreign keys. No app uses an administrator account.
+
+Migration 002 then applied successfully to MariaDB; an actual Node process passed readiness, registration, filesystem fake-email delivery, verification, login/profile, logout/revocation and secret-free startup checks (10 checks). Evidence: `docs/milestones/evidence/B02/local-smoke.json`. This is MariaDB development evidence, not MySQL compatibility proof. MySQL 8.4 compatibility has its separate 23-test evidence.
+
 Owner requested MariaDB for local development on 15 October 2026. This supersedes the earlier local-MySQL requirement. Production and compatibility tests remain MySQL 8.4; MariaDB results are not MySQL evidence.
 
 For normal use:

@@ -18,13 +18,17 @@
     "test:integration": "mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts",
     "migrate": "tsx src/db/cli.ts migrate",
     "migrate:local": "node --env-file=.env.migration --import=tsx src/db/cli.ts migrate",
-    "seed:test": "tsx src/db/cli.ts seed:test"
+    "seed:test": "tsx src/db/cli.ts seed:test",
+    "email:drain": "tsx src/email/cli.ts",
+    "test:provider": "tsx src/email/check.ts",
+    "email:work": "tsx src/email/cli.ts --watch"
   },
   "dependencies": {
     "dotenv": "18.0.7",
     "express": "5.3.0",
     "helmet": "8.3.0",
     "mysql2": "3.24.5",
+    "nodemailer": "10.2.1",
     "pino": "10.4.0",
     "zod": "4.6.7"
   },
@@ -33,6 +37,7 @@
     "@types/express": "5.0.6",
     "@types/mocha": "10.0.10",
     "@types/node": "24.19.2",
+    "@types/nodemailer": "8.0.2",
     "@types/supertest": "7.2.1",
     "eslint": "10.12.0",
     "mocha": "12.0.3",

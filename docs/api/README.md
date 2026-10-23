@@ -9,3 +9,6 @@ All responses include meta.requestId and X-Request-ID. Errors: unknown route 404
 Request bodies for health and readiness: none. Negative parser fixture: POST /api/v1/missing with Content-Type application/json and exact malformed body `{"password":"synthetic-secret"`. The body intentionally lacks the closing brace. No live secrets are fixtures.
 
 `npm run seed:test` creates metadata ID 1 in the isolated schema for migration tests, not an exposed API resource. There are no product/account seed IDs. See openapi.json and Postman for status/envelope assertions.
+# B02 addition
+
+Authentication and saved addresses are documented in [B02.md](B02.md) and the maintained OpenAPI. B01 operational paths retain their contracts; readiness now requires migration 002 as well as 001. Regenerate both milestones with `node scripts/generate-contracts.mjs`.

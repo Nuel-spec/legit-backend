@@ -6,11 +6,14 @@ Place this file at the root of a dedicated backend repository. For a monorepo, p
 The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.docx is the proposed implementation sequence. API routes and policy defaults in this pack are proposed contracts, not already implemented features. Owner-approved scope and decisions take precedence over these proposals. Do not copy this instruction file into the frontend as frontend guidance.
 
 ## Current milestone
-CURRENT_MILESTONE: B01
+Owner explicitly accepted B01 and authorised B02 in chat on 16 October 2026. B01 is ACCEPTED. Historical notes below retain their original context; no merge authorised.
+CURRENT_MILESTONE: B02
 STATUS: READY_FOR_REVIEW
+23 October 2026 Gmail amendment: owner selected Gmail for real transactional delivery. SMTP adapter and continuous outbox worker added; see docs/gmail.md and docs/milestones/B02-gmail-amendment.md. Live authentication/receipt remain pending private Google App Password configuration; B02 acceptance remains pending.
+B02 local verification on 16 October 2026: 42 Mocha tests passed (12 unit, 7 API, 23 real MySQL), 33 Postman requests/113 assertions passed, and 10 actual-process MariaDB/fake-mail checks passed. Live email provider/sender and production session integration remain documented gates. Explicit B02 acceptance required; do not merge or start B03.
 Startup logging amendment verified on 15 October 2026: 21 regression tests and 2 real-process startup smoke cases passed; see docs/milestones/evidence/B01/2026-10-15-startup-log/.
-Updated 15 October 2026 for owner-requested XAMPP MariaDB development. Local checks: 21 tests passed including 6 real MySQL compatibility tests; 24 MariaDB-backed Postman assertions passed. Amendment pushed and GitHub CI run 38809716073 passed. Approved MariaDB system-table repair and permission-row loss are documented in docs/local-mariadb.md. Explicit owner acceptance remains required; do not merge or start B02.
-All B02–B12 milestones are NOT_STARTED. No implementation or tests were performed when this planning pack was created.
+Historical B01 amendment, 15 October 2026: owner-requested XAMPP MariaDB development passed 21 tests including 6 real MySQL compatibility tests and 24 MariaDB-backed Postman assertions. GitHub CI run 38809716073 passed. Approved MariaDB system-table repair and permission-row loss are documented in docs/local-mariadb.md. B01 acceptance was subsequently received on 16 October 2026.
+B02 is READY_FOR_REVIEW; B03–B12 remain NOT_STARTED. No implementation or tests were performed when the original planning pack was created.
 
 ## Decisions before dependent implementation
 Record choices in docs/decisions/: Dojah identity check and consent text; seller approval policy; commission basis and rate; return window and earnings hold duration; delivery zone charges and mixed seller allocation; COD eligibility and collection reconciliation; provider accounts and email sender; hosting region, budget and domain ownership. Do independent local work while these are unresolved; do not silently invent business policy or label dependent behaviour accepted.

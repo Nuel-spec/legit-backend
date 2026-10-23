@@ -26,3 +26,13 @@ Import the collection and environment in `postman/`, set `baseUrl=http://localho
 An optional automated Postman runner is `node scripts/verify-postman.mjs` after `npm run build`. Set NEWMAN_MODULE_PATH to the absolute `index.js` path of an independently installed Newman distribution (this workspace uses `.local/postman-tools/node_modules/newman/index.js`). Newman is excluded from backend dependencies because of its unresolved tooling advisories; it is not needed by npm test or CI. The runner now executes the full collection: six requests and twenty-four assertions against two temporary servers, including real migrated-MySQL readiness and a separate closed-port outage. It reads application credentials from .env but exports only placeholder/temporary HTTP URLs. Optional B01_EVIDENCE_DIR selects an evidence directory. Manual Postman app execution remains separately reportable.
 
 See `docs/api/openapi.json`, architecture decisions, and B01 closeout reports. No deployment or owner acceptance is claimed.
+# B02 account development
+
+B01 was explicitly accepted on 16 October 2026. B02 adds authentication, roles, saved addresses and durable fake transactional email. See [account API and Postman instructions](docs/api/B02.md) and [token/email decision](docs/decisions/2026-10-16-B02-authentication.md).
+
+Start XAMPP MySQL, run `npm run migrate:local`, then `npm run dev`. Set a stable private 64-hex `EMAIL_JOB_KEY` and `EMAIL_TRANSPORT=fake` in `.env`. `npm run email:drain` delivers due local jobs to the ignored `.local/mail/` directory. Protect these token-bearing files. Production fake email is disabled; live sender/provider acceptance remains a release gate.
+
+For disposable MySQL verification: `./scripts/local-mysql.ps1 start`, `npm test`, `npm run seed:test`. To use the complete B02 Postman folder manually: `npm run build`, `npm run seed:test`, `node scripts/serve-b02-test.mjs`, then set baseUrl to http://127.0.0.1:4002 in the imported Local environment. Do not seed normal development data. `npm run test:provider` explicitly reports the missing live email acceptance gate and exits nonzero.
+# Gmail delivery amendment
+
+For real registration verification and password-reset emails, follow [Gmail setup](docs/gmail.md). Configure `EMAIL_TRANSPORT=gmail`, `GMAIL_USER` and a Google App Password privately. Run `npm run email:work` alongside `npm run dev`; `npm run test:provider` checks SMTP authentication without sending mail. The original fake-mode instructions above remain applicable to deterministic local testing only.

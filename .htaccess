@@ -1,0 +1,3 @@
+# This is a Node backend repository, not an Apache/PHP document root.
+# Protect source, private environment files and local fake-mail tokens under XAMPP.
+Require all denied

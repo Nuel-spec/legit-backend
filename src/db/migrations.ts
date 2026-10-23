@@ -1,10 +1,17 @@
 import { createHash } from 'node:crypto';
 import type { RowDataPacket } from 'mysql2/promise';
 import { assertDatabase, type DatabasePool } from './database.js';
+import { authTables } from '../auth/schema.js';
+import { seedAuthFixtures } from '../auth/fixtures.js';
 
-// B01 needs no business tables, workers or outbox. Introduce them with their first consumer.
+// Applied B01 SQL and checksum remain immutable.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
 export const migrationChecksum = createHash('sha256').update(migrationSql).digest('hex');
+export const authMigrationChecksum = createHash('sha256').update(authTables.join('\n')).digest('hex');
+export const migrations = [
+  { id: '001_foundation', checksum: migrationChecksum, statements: [migrationSql] },
+  { id: '002_authentication', checksum: authMigrationChecksum, statements: authTables }
+];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);
   const connection = await pool.getConnection();
@@ -16,20 +23,26 @@ export async function migrate(pool: DatabasePool) {
     if (acquired !== 1 && acquired !== '1') throw new Error('Migration lock unavailable');
     locked = true;
     await connection.query('CREATE TABLE IF NOT EXISTS schema_migrations (id VARCHAR(64) PRIMARY KEY, checksum CHAR(64) NOT NULL, applied_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)) ENGINE=InnoDB');
-    const [rows] = await connection.execute<RowDataPacket[]>('SELECT checksum FROM schema_migrations WHERE id = ?', ['001_foundation']);
-    if (rows.length) {
-      if (rows[0]?.checksum !== migrationChecksum) throw new Error('Migration checksum mismatch');
-      return;
+    for (const migration of migrations) {
+      const [rows] = await connection.execute<RowDataPacket[]>('SELECT checksum FROM schema_migrations WHERE id = ?', [migration.id]);
+      if (rows.length) {
+        if (rows[0]?.checksum !== migration.checksum) throw new Error('Migration checksum mismatch');
+        continue;
+      }
+      // Each DDL commits implicitly. Idempotent CREATE permits recovery after partial application.
+      for (const sql of migration.statements) await connection.query(sql);
+      await connection.execute('INSERT INTO schema_migrations (id, checksum) VALUES (?, ?)', [migration.id, migration.checksum]);
     }
-    // MySQL DDL commits implicitly. Idempotent CREATE permits recovery after DDL-before-record failure.
-    await connection.query(migrationSql);
-    await connection.execute('INSERT INTO schema_migrations (id, checksum) VALUES (?, ?)', ['001_foundation', migrationChecksum]);
   } finally {
     try { if (locked) await connection.query("SELECT RELEASE_LOCK(CONCAT(DATABASE(), ':migrate'))"); }
     finally { connection.release(); }
   }
 }
 export async function seedTest(pool: DatabasePool) {
+  // Verify schema before any DDL; no production/development fixture seeding.
+  const [schema] = await pool.query<RowDataPacket[]>('SELECT DATABASE() AS name');
+  if (schema[0]?.name !== 'legit_hair_b01_test') throw new Error('Disposable test schema required');
   await migrate(pool);
   await pool.execute("INSERT INTO foundation_metadata (id, schema_version) VALUES (1, 'B01') ON DUPLICATE KEY UPDATE schema_version = 'B01'");
+  await seedAuthFixtures(pool);
 }
