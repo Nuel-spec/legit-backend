@@ -1,3 +1,3 @@
-// This gate deliberately fails until a live transactional email adapter is approved and implemented.
-process.stderr.write('BLOCKED: transactional email provider, authenticated sender and real delivery acceptance are not configured. Local fake mail is not provider evidence.\n');
+// Retained compatibility entry point; use the configured TypeScript SMTP check.
+process.stderr.write('Use npm run test:provider for Gmail SMTP authentication. Actual inbox receipt and token consumption must be verified separately; SMTP authentication alone is not provider acceptance.\n');
 process.exitCode = 1;

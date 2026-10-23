@@ -1,0 +1,37 @@
+import nodemailer from 'nodemailer';
+import type { EmailMessage, EmailTransport } from './worker.js';
+import { FakeEmailTransport } from './worker.js';
+import { loadEmailConfig } from './config.js';
+
+export function gmailOptions(user: string, pass: string) {
+  return { host: 'smtp.gmail.com', port: 465, secure: true, auth: { user, pass },
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000,
+    logger: false, debug: false, tls: { minVersion: 'TLSv1.2' as const } };
+}
+export function emailContent(message: EmailMessage) {
+  const verify = message.purpose === 'verify';
+  return {
+    subject: verify ? 'Verify your Legit Hair email address' : 'Reset your Legit Hair password',
+    text: `Your Legit Hair ${verify ? 'email verification' : 'password reset'} token is:\n\n${message.token}\n\n` +
+      `Use this token in the ${verify ? 'email verification' : 'password reset'} form. ` +
+      `It expires in ${verify ? '24 hours' : '30 minutes'} from the time you requested it and can only be used once.\n\n` +
+      'If you did not request this, you can ignore this email.'
+  };
+}
+export class GmailEmailTransport implements EmailTransport {
+  private readonly client;
+  constructor(readonly user: string, password: string) {
+    this.client = nodemailer.createTransport(gmailOptions(user, password));
+  }
+  async verify() { await this.client.verify(); }
+  async send(id: string, message: EmailMessage) {
+    const result = await this.client.sendMail({ from: { name: 'Legit Hair', address: this.user },
+      to: message.to, messageId: `<${id}@${this.user.split('@')[1]}>`, ...emailContent(message),
+      disableFileAccess: true, disableUrlAccess: true });
+    if (!result.accepted.length || result.rejected.length) throw new Error('Email not accepted');
+  }
+}
+export function createEmailTransport(env: NodeJS.ProcessEnv): EmailTransport {
+  const config = loadEmailConfig(env);
+  return config.transport === 'gmail' ? new GmailEmailTransport(config.user, config.password) : new FakeEmailTransport();
+}

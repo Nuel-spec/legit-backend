@@ -33,3 +33,6 @@ B01 was explicitly accepted on 16 October 2026. B02 adds authentication, roles, 
 Start XAMPP MySQL, run `npm run migrate:local`, then `npm run dev`. Set a stable private 64-hex `EMAIL_JOB_KEY` and `EMAIL_TRANSPORT=fake` in `.env`. `npm run email:drain` delivers due local jobs to the ignored `.local/mail/` directory. Protect these token-bearing files. Production fake email is disabled; live sender/provider acceptance remains a release gate.
 
 For disposable MySQL verification: `./scripts/local-mysql.ps1 start`, `npm test`, `npm run seed:test`. To use the complete B02 Postman folder manually: `npm run build`, `npm run seed:test`, `node scripts/serve-b02-test.mjs`, then set baseUrl to http://127.0.0.1:4002 in the imported Local environment. Do not seed normal development data. `npm run test:provider` explicitly reports the missing live email acceptance gate and exits nonzero.
+# Gmail delivery amendment
+
+For real registration verification and password-reset emails, follow [Gmail setup](docs/gmail.md). Configure `EMAIL_TRANSPORT=gmail`, `GMAIL_USER` and a Google App Password privately. Run `npm run email:work` alongside `npm run dev`; `npm run test:provider` checks SMTP authentication without sending mail. The original fake-mode instructions above remain applicable to deterministic local testing only.

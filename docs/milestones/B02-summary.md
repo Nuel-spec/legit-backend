@@ -1,5 +1,7 @@
 # B02 authentication and customer accounts — 16 October 2026
 
+23 October Gmail amendment: see [amendment report](B02-gmail-amendment.md) and [setup instructions](../gmail.md). Gmail delivery is now implemented; references below to fake-only implementation describe the original closeout. Live receipt remains unverified pending credentials.
+
 Status: READY_FOR_REVIEW, not accepted. Owner explicitly accepted B01 and authorised B02 in chat (“I accept”). B01 saved summary, actual test/startup evidence and PRD were inspected. Existing clean branch `feature/B02-backend-development-authentication` was used. No main merge, deployment or B03 work.
 
 Implemented registration with unique normalized email/customer-only role, asynchronous salted scrypt password hashing, verification/resend, verified login, logout, opaque bearer access and refresh tokens, rotation/reuse family revocation, password reset/all-session revocation, persisted current roles and customer-owned saved-address CRUD. Public role mutation is not exposed. Purpose tokens are single use, expiring and hash-only. Database locks serialize refresh/reset/logout/ownership writes. Controllers validate and delegate to service/repository. Persisted HMAC rate buckets bound sensitive endpoints. Responses/logs avoid credentials and identity values.

@@ -1,5 +1,7 @@
 # Backend milestone tracker
 
+23 October 2026: owner requested Gmail transactional delivery. Adapter, continuous worker and setup instructions added within B02. See [amendment report](milestones/B02-gmail-amendment.md). Live Gmail authentication/receipt remain pending; no B02 acceptance or B03 work.
+
 16 October 2026: owner explicitly accepted B01 in chat after the B01 acceptance/B02 authorisation question. B02 is authorised; no merge authorised. Historical entries retain their original context.
 
 Startup logging amendment, 15 October 2026: a real connection/version check now logs success or a safe failure on server start. Local lint/typecheck/build, 21 regression tests and 2 process smoke cases passed. See the dated startup-log evidence directory. B01 remains READY_FOR_REVIEW.
