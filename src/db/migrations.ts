@@ -3,6 +3,8 @@ import type { RowDataPacket } from 'mysql2/promise';
 import { assertDatabase, type DatabasePool } from './database.js';
 import { authTables } from '../auth/schema.js';
 import { seedAuthFixtures } from '../auth/fixtures.js';
+import { sellerTables } from '../sellers/schema.js';
+import { seedSellerFixtures } from '../sellers/fixtures.js';
 
 // Applied B01 SQL and checksum remain immutable.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
@@ -10,7 +12,8 @@ export const migrationChecksum = createHash('sha256').update(migrationSql).diges
 export const authMigrationChecksum = createHash('sha256').update(authTables.join('\n')).digest('hex');
 export const migrations = [
   { id: '001_foundation', checksum: migrationChecksum, statements: [migrationSql] },
-  { id: '002_authentication', checksum: authMigrationChecksum, statements: authTables }
+  { id: '002_authentication', checksum: authMigrationChecksum, statements: authTables },
+  { id: '003_sellers', checksum: createHash('sha256').update(sellerTables.join('\n')).digest('hex'), statements: sellerTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);
@@ -45,4 +48,5 @@ export async function seedTest(pool: DatabasePool) {
   await migrate(pool);
   await pool.execute("INSERT INTO foundation_metadata (id, schema_version) VALUES (1, 'B01') ON DUPLICATE KEY UPDATE schema_version = 'B01'");
   await seedAuthFixtures(pool);
+  await seedSellerFixtures(pool);
 }

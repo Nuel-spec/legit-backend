@@ -1,0 +1,598 @@
+{
+  "database": "MySQL 8.4 disposable schema",
+  "identityProvider": "disabled; no network calls",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 97,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 26,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Missing authentication",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login individual",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login business",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Missing business name",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject approval injection",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create individual",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Pending and unverified",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create business",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Pending and unverified",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Duplicate application",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin review queue",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Bounded review page",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin inspect application",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Customer review queue denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Own profile",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Owned fixture",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other seller access denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Self approval denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Seller audit denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Identity deferred",
+      "status": 503,
+      "assertions": [
+        {
+          "name": "HTTP 503",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Approve individual",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Approval separate from identity",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Stale retry denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Approved capabilities",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Can sell while unverified",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Suspend individual",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Suspended capabilities",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Cannot sell",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Audit decisions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Two structured decisions",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Restore approval",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject business",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid transition",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No identity verification claims",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

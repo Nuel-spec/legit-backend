@@ -36,3 +36,9 @@ For disposable MySQL verification: `./scripts/local-mysql.ps1 start`, `npm test`
 # Gmail delivery amendment
 
 For real registration verification and password-reset emails, follow [Gmail setup](docs/gmail.md). Configure `EMAIL_TRANSPORT=gmail`, `GMAIL_USER` and a Google App Password privately. Run `npm run email:work` alongside `npm run dev`; `npm run test:provider` checks SMTP authentication without sending mail. The original fake-mode instructions above remain applicable to deterministic local testing only.
+
+# B03 seller onboarding
+
+Both individual and business sellers may apply. An administrator reviews and manually approves, rejects or suspends applications; identity remains unverified with Dojah disabled by owner decision. See [seller API, fixtures and Postman usage](docs/api/B03.md). Apply additive migration 003 with `npm run migrate:local` for XAMPP development, or `npm run migrate` with the target migration account. Do not run test seeding against development data.
+
+`npm test` includes B03 ownership, administrator decisions, suspension, concurrency and recovery on isolated real MySQL. These tests now clean seller child tables before authentication fixture users. For Postman, build and seed, start `node scripts/serve-b02-test.mjs`, set baseUrl=http://127.0.0.1:4002 and run the B03 folder. The seed command resets only the documented synthetic B03 applications. Restricted catalogue/order operations remain later milestones and must use the transactional seller-approval guard.

@@ -1,5 +1,9 @@
 # Backend milestone tracker
 
+24 October 2026: both individual/business sellers and manual administrator approval while unverified approved by owner. B03 amended scope is READY_FOR_REVIEW: 64 automated tests and 26 Postman requests/97 assertions passed; lint/typecheck/build and local MariaDB migration passed. Dojah remains deferred. B03 acceptance, merge and B04 authorisation remain pending. See [B03 summary](milestones/B03-summary.md) and decisions/2026-10-23-B03-scope.md. Earlier dated entries retain their historical context.
+
+23 October 2026: owner explicitly approved B02 and authorised B03, deferring Dojah. B02 is ACCEPTED; B03 is IN_PROGRESS. No merge authorised. See decisions/2026-10-23-B03-scope.md. Seller eligibility and approval-without-identity policy await owner choices before dependent implementation.
+
 23 October 2026: owner requested Gmail transactional delivery. Adapter, continuous worker and setup instructions added within B02. See [amendment report](milestones/B02-gmail-amendment.md). Live Gmail authentication/receipt remain pending; no B02 acceptance or B03 work.
 
 16 October 2026: owner explicitly accepted B01 in chat after the B01 acceptance/B02 authorisation question. B02 is authorised; no merge authorised. Historical entries retain their original context.
@@ -11,8 +15,8 @@ Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL com
 | Milestone | Scope | Status | Entry/exit gate |
 | --- | --- | --- | --- |
 | B01 | Foundation and test infrastructure | ACCEPTED | MariaDB development amendment verified/pushed: 21 tests, 24 assertions and GitHub CI passed; strict MySQL compatibility retained. Explicit owner acceptance received 16 October 2026. |
-| B02 | Authentication and customer accounts | READY_FOR_REVIEW | B01 accepted 16 October; token/local-email ADR recorded; 42 tests, 113 Postman assertions and 10 MariaDB smoke checks passed. Live email/sender and production client session gates remain. Explicit B02 acceptance pending. |
-| B03 | Seller onboarding and identity checks | NOT_STARTED | B02 accepted; identity workflow, consent and seller policy approved. |
+| B02 | Authentication and customer accounts | ACCEPTED | Explicit owner approval on 23 October 2026. Gmail amendment has 46 passing automated tests; live delivery and production integration evidence retain their documented limits. |
+| B03 | Seller onboarding and identity checks | READY_FOR_REVIEW | Both seller types, manual admin decisions/audit and suspension guard verified: 64 tests, 26 requests/97 assertions. Owner deferred Dojah/identity collection; identity stays unverified. Explicit B03 acceptance pending. |
 | B04 | Catalogue and stock management | NOT_STARTED | B03 accepted. |
 | B05 | Baskets and delivery quotations | NOT_STARTED | B04 accepted; delivery zones, charges and mixed-seller allocation approved. |
 | B06 | Orders and inventory reservations | NOT_STARTED | B05 accepted; reservation and COD rules approved. |
