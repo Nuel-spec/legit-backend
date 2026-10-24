@@ -75,13 +75,13 @@ POST /auth/register; POST /auth/login; GET /me. Align the contract with actual i
 Implement only B03 for the Legit Hair backend under the PRD. Confirm B02 is accepted and inspect its evidence before dependent work.
 
 ### Required scope
-Create seller profiles, consent records and one agreed Dojah verification workflow through an adapter. Keep verification pending, verified, failed and manual review separate from admin approval and suspension. Store provider references and minimal identity data; redact sensitive identifiers. Never invent the chosen NIN or BVN check.
+Owner-approved amendment, 23–24 October 2026: allow both individual and business seller applications and manual administrator approval without identity verification. Implement seller profiles, ownership, admin review/approval/rejection/suspension and structured audit decisions. Keep identity status not_started/unverified. Dojah integration, identity collection, identity-check consent and provider callbacks are deferred; do not collect NIN/BVN or fabricate verification results. See docs/decisions/2026-10-23-B03-scope.md.
 
 ### Acceptance evidence
-Mock success, rejection, timeout and duplicate callbacks; verify provider requests follow current documented contract; sellers cannot approve themselves; suspended sellers lose restricted capabilities; audit records capture approval decisions without raw identity values.
+Verify both applicant types, invalid/duplicate applications, ownership and staff-role denial, self-approval denial, stale/concurrent decisions, approval independent of identity, suspension guards, audit rollback/recovery and safe redaction against real MySQL. Confirm the verification endpoint is disabled with no provider calls. Original provider-contract/callback evidence is deferred by owner instruction.
 
 ### Proposed Postman samples
-POST /sellers; POST /sellers/me/verification; PATCH /admin/sellers/:sellerId/status. Align the contract with actual implementation and explain any approved change. Include positive and negative requests, fixture IDs and response assertions.
+POST /sellers; GET /sellers/me; GET /sellers/me/capabilities; GET /admin/sellers; GET /admin/sellers/:sellerId; PATCH /admin/sellers/:sellerId/status; GET /admin/sellers/:sellerId/decisions. POST /sellers/me/verification returns 503 IDENTITY_VERIFICATION_DEFERRED. Include positive and negative requests, fixture IDs and response assertions. Actual versioned contract: docs/api/B03.md.
 
 ## Scope and engineering rules
 - Work on the backend only. Use Node.js supported LTS, Express, proposed TypeScript, Socket.IO and MySQL; record pinned versions in the lockfile and architecture decisions. Use Mocha for backend unit and integration tests and Supertest for HTTP tests. Jest remains the PRD frontend testing choice.

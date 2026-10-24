@@ -12,3 +12,7 @@ Request bodies for health and readiness: none. Negative parser fixture: POST /ap
 # B02 addition
 
 Authentication and saved addresses are documented in [B02.md](B02.md) and the maintained OpenAPI. B01 operational paths retain their contracts; readiness now requires migration 002 as well as 001. Regenerate both milestones with `node scripts/generate-contracts.mjs`.
+
+# B03 addition
+
+Seller onboarding, manual administrator review/decisions, capabilities and audit are documented in [B03.md](B03.md). Both seller types are allowed; Dojah/identity collection is disabled by owner instruction. Readiness now requires migrations 001–003. Regenerate all actual contracts with `node scripts/generate-contracts.mjs`.
