@@ -5,6 +5,9 @@ import type { Logger } from 'pino';
 import { createErrorHandler } from './errors.js';
 import { authRouter } from './auth/router.js';
 import type { AuthService } from './auth/service.js';
+import { sellerRouter } from './sellers/router.js';
+import { SellerRepository } from './sellers/repository.js';
+import { SellerService } from './sellers/service.js';
 
 export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService }) {
   const app = express();
@@ -25,7 +28,10 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     catch { res.status(503).json({ error: { code: 'NOT_READY', message: 'Service unavailable' }, meta: { requestId: res.locals.requestId } }); return; }
     res.json({ data: { status: 'ready' }, meta: { requestId: res.locals.requestId } });
   });
-  if (dependencies.auth) app.use('/api/v1', authRouter(dependencies.auth));
+  if (dependencies.auth) {
+    app.use('/api/v1', authRouter(dependencies.auth));
+    app.use('/api/v1', sellerRouter(dependencies.auth, new SellerService(new SellerRepository(dependencies.auth.repository.pool))));
+  }
   app.use((_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' }, meta: { requestId: res.locals.requestId } }));
   app.use(createErrorHandler(dependencies.logger));
   return app;
