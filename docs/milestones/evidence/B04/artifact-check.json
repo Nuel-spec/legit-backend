@@ -1,0 +1,9 @@
+{
+  "checkedFiles": 48,
+  "privateValueLeaks": 0,
+  "populatedRuntimeExports": 0,
+  "brokenOpenapiReferences": 0,
+  "priorSchemaSqlUnchanged": true,
+  "userPostmanWorkspaceFilesExcluded": true,
+  "openapiVersion": "0.4.0"
+}

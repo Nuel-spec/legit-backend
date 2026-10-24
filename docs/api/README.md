@@ -16,3 +16,7 @@ Authentication and saved addresses are documented in [B02.md](B02.md) and the ma
 # B03 addition
 
 Seller onboarding, manual administrator review/decisions, capabilities and audit are documented in [B03.md](B03.md). Both seller types are allowed; Dojah/identity collection is disabled by owner instruction. Readiness now requires migrations 001–003. Regenerate all actual contracts with `node scripts/generate-contracts.mjs`.
+
+# B04 addition
+
+Catalogue, stock, administrator publication and bounded binary image uploads are documented in [B04.md](B04.md), including a detailed Postman walkthrough. Readiness requires migrations 001–004. Public reads expose only published products in active categories from approved sellers or the company; image bytes follow the same visibility rules. Regenerate actual OpenAPI/Postman contracts with `node scripts/generate-contracts.mjs`.
