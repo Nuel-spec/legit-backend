@@ -1,5 +1,7 @@
 # Backend milestone tracker
 
+24 October 2026 acceptance: owner explicitly stated "I accept B03". B03 is ACCEPTED for the amended manual-approval scope; Dojah/identity collection remains deferred. No merge or B04 authorisation was given. Earlier review-pending entries below are historical, not current status.
+
 24 October 2026: both individual/business sellers and manual administrator approval while unverified approved by owner. B03 amended scope is READY_FOR_REVIEW: 64 automated tests and 26 Postman requests/97 assertions passed; lint/typecheck/build and local MariaDB migration passed. Dojah remains deferred. B03 acceptance, merge and B04 authorisation remain pending. See [B03 summary](milestones/B03-summary.md) and decisions/2026-10-23-B03-scope.md. Earlier dated entries retain their historical context.
 
 23 October 2026: owner explicitly approved B02 and authorised B03, deferring Dojah. B02 is ACCEPTED; B03 is IN_PROGRESS. No merge authorised. See decisions/2026-10-23-B03-scope.md. Seller eligibility and approval-without-identity policy await owner choices before dependent implementation.
@@ -16,7 +18,7 @@ Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL com
 | --- | --- | --- | --- |
 | B01 | Foundation and test infrastructure | ACCEPTED | MariaDB development amendment verified/pushed: 21 tests, 24 assertions and GitHub CI passed; strict MySQL compatibility retained. Explicit owner acceptance received 16 October 2026. |
 | B02 | Authentication and customer accounts | ACCEPTED | Explicit owner approval on 23 October 2026. Gmail amendment has 46 passing automated tests; live delivery and production integration evidence retain their documented limits. |
-| B03 | Seller onboarding and identity checks | READY_FOR_REVIEW | Both seller types, manual admin decisions/audit and suspension guard verified: 64 tests, 26 requests/97 assertions. Owner deferred Dojah/identity collection; identity stays unverified. Explicit B03 acceptance pending. |
+| B03 | Seller onboarding and identity checks | ACCEPTED | Explicit owner acceptance received 24 October 2026. Both seller types/manual admin approval; 64 tests, 26 requests/97 assertions recorded. Dojah/identity collection remains deferred. No merge authorised. |
 | B04 | Catalogue and stock management | NOT_STARTED | B03 accepted. |
 | B05 | Baskets and delivery quotations | NOT_STARTED | B04 accepted; delivery zones, charges and mixed-seller allocation approved. |
 | B06 | Orders and inventory reservations | NOT_STARTED | B05 accepted; reservation and COD rules approved. |
