@@ -8,6 +8,9 @@ import type { AuthService } from './auth/service.js';
 import { sellerRouter } from './sellers/router.js';
 import { SellerRepository } from './sellers/repository.js';
 import { SellerService } from './sellers/service.js';
+import { catalogueRouter } from './catalogue/router.js';
+import { CatalogueService } from './catalogue/service.js';
+import { CatalogueRepository } from './catalogue/repository.js';
 
 export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService }) {
   const app = express();
@@ -31,6 +34,7 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
   if (dependencies.auth) {
     app.use('/api/v1', authRouter(dependencies.auth));
     app.use('/api/v1', sellerRouter(dependencies.auth, new SellerService(new SellerRepository(dependencies.auth.repository.pool))));
+    app.use('/api/v1', catalogueRouter(dependencies.auth, new CatalogueService(new CatalogueRepository(dependencies.auth.repository.pool))));
   }
   app.use((_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' }, meta: { requestId: res.locals.requestId } }));
   app.use(createErrorHandler(dependencies.logger));
