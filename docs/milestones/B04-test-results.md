@@ -29,3 +29,8 @@ Initial npm test was blocked by sandbox esbuild spawn EPERM (npm-test-initial.tx
 No manual Postman GUI execution, load test, production backup restoration, remote CI pass, live image provider, Gmail inbox receipt or Dojah evidence was produced. Those are separate acceptance claims. Documentation-only completion edits do not change the executed application behavior.
 
 The ignored local artifact scanner privately reads existing environment secret values and reports counts only; user Postman workspace files are explicitly excluded from its candidate list and from commits. It also validates reference resolution in OpenAPI and empty runtime exports. Its count reflects files present at scan time. seed:test was executed separately after the final suite, never alongside it. GitHub delivery is reported in the final response; read-only branch lookup precedes any push.
+
+
+## Owner manual testing and acceptance ? 26 October 2026
+
+26 October 2026: owner reported completion of B04 manual Postman testing, accepted B04 by stating they are done with B04, and explicitly authorised pushing to GitHub. B04 is ACCEPTED. This is owner-reported GUI completion, not an independently captured manual assertion report. No merge, deployment or B05 implementation authorised; existing production/provider gates remain. No fresh automated suite was run for this documentation-only acceptance update. The executed automated results above remain dated 24 October 2026. Manual troubleshooting included correcting the B03/B04 token mix-up, category selection, upload MIME and product IDs; no token values are recorded.

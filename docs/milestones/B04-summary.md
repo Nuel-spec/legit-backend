@@ -1,6 +1,10 @@
 # B04 catalogue and stock closeout — 24 October 2026
 
-Status: READY_FOR_REVIEW, not accepted. Owner explicitly accepted B03; inspected its summary, test report and saved evidence, root AGENTS.md and PRD before dependent implementation. Owner supplied the B04 prompt and selected administrator-only product publication after reviewing the options. Created feature/B04-catalogue-stock from accepted B03 without merging into main. Preserved untracked .postman/, postman/collections/, postman/environments/ and postman/globals/ user workspace files; they are not staged as milestone exports.
+Status: ACCEPTED on 26 October 2026.
+
+26 October 2026: owner reported completion of B04 manual Postman testing, accepted B04 by stating they are done with B04, and explicitly authorised pushing to GitHub. B04 is ACCEPTED. This is owner-reported GUI completion, not an independently captured manual assertion report. No merge, deployment or B05 implementation authorised; existing production/provider gates remain.
+
+Historical implementation closeout (24 October 2026): Owner explicitly accepted B03; inspected its summary, test report and saved evidence, root AGENTS.md and PRD before dependent implementation. Owner supplied the B04 prompt and selected administrator-only product publication after reviewing the options. Created feature/B04-catalogue-stock from accepted B03 without merging into main. Preserved untracked .postman/, postman/collections/, postman/environments/ and postman/globals/ user workspace files; they are not staged as milestone exports.
 
 Completed scope: administrator category creation/update/deactivation; seller and company product creation/edit/inspection; ownership/role/session/approval controls; draft/public visibility; administrator publication/unpublication; stock adjustments with signed integer deltas, version checks, durable idempotency and ledger/audit; low-stock thresholds/queries; search, price/brand/colour/size metadata filters, newest/price/popularity sorts, bounded public and private pagination, related products by category. Colour/size remain descriptive, not variants. Popularity is paid units sold, initialized at zero with no client mutation; future payment integration must be authoritative. No basket, delivery quote, reservation, payment or order functionality.
 
