@@ -1,5 +1,11 @@
 # B03 actual test results — 24 October 2026
 
+## Owner-reported manual Postman results — reported 25 October 2026
+
+The owner confirmed in chat that all 26 B03 manual Postman requests passed after completing the guided walkthrough. Reported result: 26 passed, 0 failed, 0 skipped or blocked. This is owner-reported manual evidence, separate from the automated executions below; no screenshots or exported run report were supplied, and the exact execution date was not separately confirmed. No new automated run, provider verification or merge is implied. Dojah and identity collection remain deferred.
+
+## Automated local results — 24 October 2026
+
 These are executed local results for the owner-amended B03 scope, not owner acceptance. MySQL checks used separate MySQL 8.4 on 127.0.0.1:3307, exact guarded disposable schema legit_hair_b01_test and synthetic records only. Local MariaDB migration is separately identified below.
 
 | Executed command/check | Result | Evidence under evidence/B03/ |
