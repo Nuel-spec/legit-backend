@@ -1,5 +1,7 @@
 # Copy-ready B03 prompt (requires explicit B02 acceptance)
 
+Historical original prompt below is superseded for identity scope by owner decisions on 23–24 October 2026: B02 is ACCEPTED; both individual and business sellers are allowed; manual administrator approval without identity verification is allowed. Dojah, identity collection/consent and provider callbacks are deferred. Keep identity not_started/unverified. Use docs/decisions/2026-10-23-B03-scope.md and the amended B03 section in docs/Codex_Backend_Milestone_Prompts.md; do not execute the original provider requirements below.
+
 Implement only B03 Seller onboarding and identity checks for the Legit Hair backend under the PRD. First confirm explicit owner acceptance of B02 and inspect docs/milestones/B02-summary.md, B02-test-results.md, evidence/B02/, applicable AGENTS.md files, the PRD and current decisions. If B02 is not accepted, request that acceptance before dependent implementation. Do not merge automatically.
 
 Implement seller profile/application submission, consent recording, an agreed Dojah identity-check adapter with local fake transport, persisted verification outcomes/retries, and authorised administrator approval/rejection/suspension with an audit trail. Passing identity verification must not automatically approve selling. Enforce applicant ownership and staff permissions. Do not expose identity secrets or collect live personal identity data for tests. Preserve B02 authentication/session/address protections.
