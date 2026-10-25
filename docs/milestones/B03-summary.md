@@ -1,5 +1,7 @@
 # B03 closeout — 24 October 2026
 
+Current status: ACCEPTED. Owner explicitly stated "I accept B03" on 24 October 2026. Acceptance covers the owner-amended scope with Dojah/identity collection deferred; it does not establish new provider evidence. No merge or B04 authorisation was given. Original closeout statements below retain their historical context.
+
 Status: READY_FOR_REVIEW, not owner-accepted. B02 explicit acceptance and its saved summary/test/Gmail evidence were inspected. The PRD and root AGENTS.md were inspected before implementation. Existing feature/B03-seller-onboarding and pre-existing acceptance/scope documentation edits were preserved. No merge, deployment or B04 implementation.
 
 Owner-approved scope change: both individual and business applicants; manual administrator approval while identity remains not_started/unverified. Dojah integration, identity collection, identity-check consent, provider references/callbacks and provider acceptance are explicitly deferred. The original provider workflow/fake callback evidence is not claimed as completed. No NIN/BVN check was invented. See ../decisions/2026-10-23-B03-scope.md.
