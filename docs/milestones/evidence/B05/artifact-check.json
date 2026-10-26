@@ -1,8 +1,10 @@
 {
-  "emptyRuntimeExports": 15,
-  "syntheticAccountFixtureTokensExcluded": 4,
-  "openApiReferences": "resolved",
-  "postmanRequests": 15,
-  "postmanAssertions": 40,
-  "postmanFailures": 0
+  "basket005SqlUnchanged": true,
+  "checkedFiles": 52,
+  "privateValueLeaks": 0,
+  "populatedRuntimeExports": 0,
+  "brokenOpenapiReferences": 0,
+  "priorSchemaSqlUnchanged": true,
+  "userPostmanWorkspaceFilesExcluded": true,
+  "openapiVersion": "0.5.0"
 }

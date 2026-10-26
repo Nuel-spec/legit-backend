@@ -1,0 +1,12 @@
+{
+  "scope": "Loopback XAMPP development only",
+  "permission": "UPDATE",
+  "tables": [
+    "checkout_settings",
+    "delivery_options"
+  ],
+  "account": "Existing migration account only",
+  "reason": "MariaDB upsert requires UPDATE privilege on inserted columns as well as self-updated id; column-only id grant was insufficient",
+  "runtimePrivilegesChanged": false,
+  "productionChanged": false
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Local MariaDB development; runtime account",
+  "readiness": "passed",
+  "activeSampleZones": 4,
+  "inactiveSamplePickup": true,
+  "indicativeRateUnset": true
+}
