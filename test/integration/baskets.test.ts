@@ -11,6 +11,7 @@ import { digest, newToken } from '../../src/auth/crypto.js';
 import { catalogueFixtureIds as ids, seedCatalogueFixtures } from '../../src/catalogue/fixtures.js';
 import { createApp } from '../../src/app.js';
 import { createLogger } from '../../src/logger.js';
+import { basketCleanup } from '../../src/baskets/schema.js';
 
 describe('B05 real MySQL basket credential and ownership foundations', function () {
   this.timeout(30000);
@@ -19,20 +20,21 @@ describe('B05 real MySQL basket credential and ownership foundations', function 
   before(async () => {
     pool = createPool(loadTestDatabase(process.env));
     await assertMySQL(pool); await migrate(pool);
-    await pool.execute('DELETE FROM baskets');
+    for (const table of basketCleanup.slice(0,5)) await pool.query(`DELETE FROM ${table}`);
     await seedCatalogueFixtures(pool);
     const auth = new AuthService(new AuthRepository(pool), Buffer.alloc(32, 7));
     app = createApp({ auth, ready: () => checkReady(pool), logger: createLogger('info', { write: chunk => { logs += chunk; } }) });
   });
   beforeEach(async () => {
-    await pool.execute('DELETE FROM baskets'); logs = ''; tokens.clear();
+    for (const table of basketCleanup.slice(0,5)) await pool.query(`DELETE FROM ${table}`);
+    logs = ''; tokens.clear();
     for (const id of [ids.seller, ids.other, ids.admin]) {
       const sessionId = randomUUID(), token = newToken(); tokens.set(id, token);
       await pool.execute('INSERT INTO auth_sessions(id,user_id,expires_at) VALUES (?,?,DATE_ADD(NOW(6),INTERVAL 1 HOUR))', [sessionId, id]);
       await pool.execute("INSERT INTO session_tokens(token_hash,session_id,kind,expires_at) VALUES (?,?,'access',DATE_ADD(NOW(6),INTERVAL 1 HOUR))", [digest(token), sessionId]);
     }
   });
-  after(async () => { if (pool) { await pool.execute('DELETE FROM baskets'); await pool.end(); } });
+  after(async () => { if (pool) { for (const table of basketCleanup.slice(0,5)) await pool.query(`DELETE FROM ${table}`); await pool.end(); } });
   const bearer = (id: string = ids.seller) => `Bearer ${tokens.get(id)}`;
   const guest = async () => (await request(app).post('/api/v1/baskets').send({}).expect(201)).body.data;
 

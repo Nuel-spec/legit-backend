@@ -20,9 +20,9 @@ try{
   const summary=await new Promise((resolve,reject)=>newman.run({
     collection:JSON.parse(readFileSync('postman/Legit_Hair_Backend.postman_collection.json','utf8')),
     environment:JSON.parse(readFileSync('postman/Local.postman_environment.json','utf8')),
-    folder:'B05 foundation',workingDir:process.cwd(),envVar:[{key:'baseUrl',value:`http://127.0.0.1:${server.address().port}`}],reporters:['cli']
+    folder:'B05',workingDir:process.cwd(),envVar:[{key:'baseUrl',value:`http://127.0.0.1:${server.address().port}`}],reporters:['cli']
   },(error,result)=>error?reject(error):resolve(result)));
-  const report={database:'MySQL 8.4 guarded disposable schema',scope:'Basket credential/ownership foundations only; no item/merge/quote acceptance',
+  const report={database:'MySQL 8.4 guarded disposable schema',scope:'B05 baskets, merge, Lagos delivery/pickup and indicative USD; synthetic fixtures only',
     stats:summary.run.stats,failures:summary.run.failures.map(f=>({test:f.error.test,name:f.error.name})),
     executions:summary.run.executions.map(e=>({name:e.item.name,status:e.response?.code,assertions:e.assertions?.map(a=>({name:a.assertion,passed:!a.error}))}))};
   mkdirSync('docs/milestones/evidence/B05',{recursive:true});

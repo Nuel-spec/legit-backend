@@ -12,4 +12,4 @@ export const basketTables = [
 ];
 
 // Only used by guarded disposable-schema test/fixture cleanup.
-export const basketCleanup = ['baskets'];
+export const basketCleanup = ['basket_operations', 'checkout_quotes', 'basket_merges', 'basket_items', 'baskets', 'checkout_audit', 'delivery_options', 'checkout_settings'];

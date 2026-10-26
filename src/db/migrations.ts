@@ -8,6 +8,9 @@ import { seedSellerFixtures } from '../sellers/fixtures.js';
 import { catalogueTables } from '../catalogue/schema.js';
 import { seedCatalogueFixtures } from '../catalogue/fixtures.js';
 import { basketTables } from '../baskets/schema.js';
+import { checkoutTables } from '../baskets/checkout-schema.js';
+import { basketCleanup } from '../baskets/schema.js';
+import { seedBasketFixtures } from '../baskets/fixtures.js';
 
 // Applied B01 SQL and checksum remain immutable.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
@@ -18,7 +21,8 @@ export const migrations = [
   { id: '002_authentication', checksum: authMigrationChecksum, statements: authTables },
   { id: '003_sellers', checksum: createHash('sha256').update(sellerTables.join('\n')).digest('hex'), statements: sellerTables },
   { id: '004_catalogue', checksum: createHash('sha256').update(catalogueTables.join('\n')).digest('hex'), statements: catalogueTables },
-  { id: '005_baskets', checksum: createHash('sha256').update(basketTables.join('\n')).digest('hex'), statements: basketTables }
+  { id: '005_baskets', checksum: createHash('sha256').update(basketTables.join('\n')).digest('hex'), statements: basketTables },
+  { id: '006_basket_checkout', checksum: createHash('sha256').update(checkoutTables.join('\n')).digest('hex'), statements: checkoutTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);
@@ -51,8 +55,11 @@ export async function seedTest(pool: DatabasePool) {
   const [schema] = await pool.query<RowDataPacket[]>('SELECT DATABASE() AS name');
   if (schema[0]?.name !== 'legit_hair_b01_test') throw new Error('Disposable test schema required');
   await migrate(pool);
+  // Disposable fixture reset must precede catalogue/user cleanup because of basket/quote foreign keys.
+  for (const table of basketCleanup) await pool.query(`DELETE FROM ${table}`);
   await pool.execute("INSERT INTO foundation_metadata (id, schema_version) VALUES (1, 'B01') ON DUPLICATE KEY UPDATE schema_version = 'B01'");
   await seedAuthFixtures(pool);
   await seedSellerFixtures(pool);
   await seedCatalogueFixtures(pool);
+  await seedBasketFixtures(pool);
 }
