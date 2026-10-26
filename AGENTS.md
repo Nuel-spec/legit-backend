@@ -7,10 +7,12 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 ## Current milestone
 
+26 October 2026: owner supplied the B05 implementation prompt, authorising B05 on feature/B05-baskets-delivery. B04 remains ACCEPTED. Basket credential/ownership foundations are in progress; delivery, merge, limits and quote policies await owner answers. No merge authorised.
+
 26 October 2026: owner reported completion of B04 manual Postman testing, accepted B04 by stating they are done with B04, and explicitly authorised pushing to GitHub. B04 is ACCEPTED. This is owner-reported GUI completion, not an independently captured manual assertion report. No merge, deployment or B05 implementation authorised; existing production/provider gates remain.
 Owner explicitly accepted B01 and authorised B02 in chat on 16 October 2026. B01 is ACCEPTED. Historical notes below retain their original context; no merge authorised.
-CURRENT_MILESTONE: B04
-STATUS: ACCEPTED
+CURRENT_MILESTONE: B05
+STATUS: IN_PROGRESS
 24 October 2026 B04 closeout: catalogue/stock/admin-publication/upload scope locally verified. Lint/typecheck/build passed; 85 automated tests (23 unit, 7 API, 55 real MySQL), 41 Postman requests/105 assertions passed. Migration 004 applied locally to MariaDB; production object storage/capacity and existing live-provider gates remain. B04 acceptance/merge/B05 authorisation remain pending. See docs/milestones/B04-summary.md.
 24 October 2026: owner authorised B04 by supplying its implementation prompt and selected administrator-only product publication. B03 remains ACCEPTED, Dojah deferred. B04 proceeds only on its feature branch; no merge authorised.
 24 October 2026: owner explicitly stated "I accept B03". B03 is ACCEPTED with Dojah/identity collection still deferred. No merge or B04 authorisation was given; B04 remains NOT_STARTED. Acceptance does not create new provider or manual test evidence.

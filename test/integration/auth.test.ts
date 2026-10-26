@@ -1,3 +1,4 @@
+import { basketCleanup } from '../../src/baskets/schema.js';
 import 'dotenv/config';
 import { strict as assert } from 'node:assert';
 import { randomUUID } from 'node:crypto';
@@ -22,16 +23,16 @@ describe('B02 real MySQL authentication, ownership and recovery', function () {
   const address = { recipient: 'Synthetic Customer', phone: '+2348000000000', line1: '1 Test Street', city: 'Ikeja', state: 'Lagos', country: 'NG' };
   before(async () => {
     pool = createPool(loadTestDatabase(process.env)); await assertMySQL(pool);
-    for (const table of [...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DROP TABLE IF EXISTS ${table}`);
+    for (const table of [...basketCleanup, ...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DROP TABLE IF EXISTS ${table}`);
     // Also exercises recovery when the first CREATE committed before 002 was recorded.
-    if ((await rows(pool, "SHOW TABLES LIKE 'schema_migrations'")).length) await pool.query("DELETE FROM schema_migrations WHERE id IN ('002_authentication','003_sellers','004_catalogue')");
+    if ((await rows(pool, "SHOW TABLES LIKE 'schema_migrations'")).length) await pool.query("DELETE FROM schema_migrations WHERE id IN ('002_authentication','003_sellers','004_catalogue','005_baskets')");
     await pool.query(authTables[0]!);
     await migrate(pool); await checkReady(pool);
     repo = new AuthRepository(pool); service = new AuthService(repo, key);
     app = createApp({ auth: service, logger: createLogger('info', { write: chunk => { logs += chunk; } }), ready: () => checkReady(pool) });
   });
   beforeEach(async () => {
-    for (const table of [...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DELETE FROM ${table}`);
+    for (const table of [...basketCleanup, ...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DELETE FROM ${table}`);
     logs = '';
   });
   after(async () => { if (pool) await pool.end(); });

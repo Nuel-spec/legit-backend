@@ -7,6 +7,7 @@ import { sellerTables } from '../sellers/schema.js';
 import { seedSellerFixtures } from '../sellers/fixtures.js';
 import { catalogueTables } from '../catalogue/schema.js';
 import { seedCatalogueFixtures } from '../catalogue/fixtures.js';
+import { basketTables } from '../baskets/schema.js';
 
 // Applied B01 SQL and checksum remain immutable.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
@@ -16,7 +17,8 @@ export const migrations = [
   { id: '001_foundation', checksum: migrationChecksum, statements: [migrationSql] },
   { id: '002_authentication', checksum: authMigrationChecksum, statements: authTables },
   { id: '003_sellers', checksum: createHash('sha256').update(sellerTables.join('\n')).digest('hex'), statements: sellerTables },
-  { id: '004_catalogue', checksum: createHash('sha256').update(catalogueTables.join('\n')).digest('hex'), statements: catalogueTables }
+  { id: '004_catalogue', checksum: createHash('sha256').update(catalogueTables.join('\n')).digest('hex'), statements: catalogueTables },
+  { id: '005_baskets', checksum: createHash('sha256').update(basketTables.join('\n')).digest('hex'), statements: basketTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);

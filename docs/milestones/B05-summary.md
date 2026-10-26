@@ -1,0 +1,13 @@
+# B05 progress — 26 October 2026
+
+Status: IN_PROGRESS. This is a verified foundation increment, not a milestone closeout or acceptance request. B04 is accepted and B05 is authorised on feature/B05-baskets-delivery. No merge/deployment/B06 is authorised.
+
+Completed: empty customer/guest basket identity and ownership, hashed random guest credentials, strict credential separation, session/role rechecks, concurrent single-customer-basket creation, generic exact minor-unit arithmetic and safe-integer overflow checks. Public contracts and a foundation-only Postman folder are maintained. [Pending decisions](../decisions/2026-10-26-B05-scope.md) prevent dependent merge, basket-item limits, delivery allocation and quotation implementation. No proposed business default is treated as accepted.
+
+Changed files: src/baskets/{schema,repository,service,router,money}.ts; app.ts; db/migrations.ts; unit/integration basket tests; prior integration cleanup ordering; contract generator and generated actual OpenAPI/Postman/placeholder environment; fixture runner/start script; API/decision/progress/evidence/tracker/instructions documentation. Unrelated user .postman/ and generated workspace directories and untracked B04 rerun log are preserved.
+
+Migration 005_baskets creates baskets with unique customer owner, unique hashed guest credential, owner-kind CHECK and user foreign key. Real MySQL migration and interrupted-record recovery were executed. Migrations 001–004 and their SQL/checksums are unchanged. This increment has not been applied to local MariaDB or production. DDL implicitly commits: back up retained schemas before applying. Rerun unchanged migration after interruption; do not edit its applied checksum or drop retained baskets for rollback. Keep additive tables when reverting application code, or use a reviewed forward correction. Production restore was not performed.
+
+Executed foundation verification: lint/typecheck/build pass; 97 automated tests (26 unit, 7 API, 64 real MySQL), zero failures/pending. Includes three money cases and nine basket security/concurrency/recovery cases. Foundation Newman: 15 requests/40 assertions, zero failures, final Node exit 0. No full B05 quote/merge/delivery evidence exists. Details and exact commands are in [actual results](B05-test-results.md); usage and exact bodies/auth/statuses in [API guide](../api/B05.md).
+
+Next: owner answers policy questions, then implement remaining B05 scope, execute the full relevant checks and Postman quote/merge/delivery coverage, update reports and B06 prompt, and push the completed feature branch. B05 remains IN_PROGRESS until then.

@@ -1,3 +1,4 @@
+import { basketCleanup } from '../../src/baskets/schema.js';
 import 'dotenv/config';
 import { strict as assert } from 'node:assert';
 import { randomUUID } from 'node:crypto';
@@ -29,7 +30,7 @@ describe('B03 real MySQL seller onboarding and administrative decisions', functi
     app = createApp({ auth, ready: () => checkReady(pool), logger: createLogger('info', { write: chunk => { logs += chunk; } }) });
   });
   beforeEach(async () => {
-    for (const table of [...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DELETE FROM ${table}`);
+    for (const table of [...basketCleanup, ...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DELETE FROM ${table}`);
     tokens.clear(); logs = '';
     customer = await user('customer'); admin = await user('administrator'); other = await user('customer');
   });

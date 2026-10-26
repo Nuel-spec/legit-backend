@@ -1,3 +1,4 @@
+import { basketCleanup } from '../../src/baskets/schema.js';
 import 'dotenv/config';
 import { strict as assert } from 'node:assert';
 import { randomUUID } from 'node:crypto';
@@ -29,7 +30,7 @@ describe('B04 real MySQL catalogue, uploads and stock invariants',function(){
     png=await sharp({create:{width:4,height:4,channels:3,background:'red'}}).png().toBuffer();
   });
   beforeEach(async()=>{
-    for(const table of [...catalogueCleanup,'seller_decisions','sellers','session_tokens','auth_sessions','account_tokens','addresses','email_jobs','auth_rate_limits','users']) await pool.query(`DELETE FROM ${table}`);
+    for(const table of [...basketCleanup, ...catalogueCleanup,'seller_decisions','sellers','session_tokens','auth_sessions','account_tokens','addresses','email_jobs','auth_rate_limits','users']) await pool.query(`DELETE FROM ${table}`);
     await seedCatalogueFixtures(pool);tokens.clear();logs='';
     for(const id of [ids.seller,ids.other,ids.admin]){
       const sessionId=randomUUID(),token=newToken();tokens.set(id,token);
