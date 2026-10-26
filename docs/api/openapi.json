@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Legit Hair Backend",
-    "version": "0.3.0",
-    "description": "B01 operational endpoints, B02 accounts and B03 seller onboarding with manual admin approval. Gmail adapter available; live delivery evidence pending. Dojah and identity collection deferred by owner. See B02.md and B03.md."
+    "version": "0.4.0",
+    "description": "B01 operational endpoints, B02 accounts and B03 seller onboarding with manual admin approval. Gmail adapter available; live delivery evidence pending. Dojah and identity collection deferred by owner. See B02.md and B03.md. B04 catalogue: admin publication, integer NGN, descriptive attributes and transactional stock. See B04.md."
   },
   "servers": [
     {
@@ -4051,6 +4051,3429 @@
           }
         ]
       }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "summary": "Active categories",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "name": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "slug": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "version": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 4294967294
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "slug",
+                          "version"
+                        ]
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/v1/admin/categories": {
+      "post": {
+        "summary": "Create category",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "slug": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "active": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "slug",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "maxLength": 100
+                  }
+                },
+                "required": [
+                  "name",
+                  "slug"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/categories/{id}": {
+      "patch": {
+        "summary": "Update or deactivate category",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "slug": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "active": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "slug",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+                    "maxLength": 100
+                  },
+                  "active": {
+                    "type": "boolean"
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                },
+                "required": [
+                  "name",
+                  "slug",
+                  "active",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "summary": "Published catalogue; deterministic tie-breaks on unchanged data",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogueProduct"
+                          }
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "page",
+                        "limit",
+                        "hasMore"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          {
+            "name": "brand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "colour",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "minPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            }
+          },
+          {
+            "name": "maxPrice",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "price_asc",
+                "price_desc",
+                "popularity"
+              ],
+              "default": "newest"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}": {
+      "get": {
+        "summary": "Published product and image metadata",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueDetail"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}/related": {
+      "get": {
+        "summary": "Same-category visible products excluding source",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogueProduct"
+                          }
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "hasMore": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "page",
+                        "limit",
+                        "hasMore"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 8
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/{id}/images/{imageId}": {
+      "get": {
+        "summary": "Visibility-controlled normalized image bytes",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "WebP bytes; no-store, nosniff",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/products": {
+      "post": {
+        "summary": "Create idempotent draft; admin endpoint creates company product",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueProduct"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "categoryId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "priceMinor": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000000000
+                  },
+                  "brand": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "colour": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "sizeMetadata": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "lowStockThreshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "categoryId",
+                  "name",
+                  "description",
+                  "priceMinor",
+                  "brand",
+                  "colour",
+                  "sizeMetadata"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Owned/admin products, including drafts and low-stock filter",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogueProduct"
+                          }
+                        },
+                        "nextCursor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "nextCursor"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lowStock",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "default": "false"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/seller/products/{id}": {
+      "get": {
+        "summary": "Inspect owned/admin product",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueDetail"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Replace content and return to draft",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueProduct"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "categoryId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "priceMinor": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000000000
+                  },
+                  "brand": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "colour": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "sizeMetadata": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "lowStockThreshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "default": 0
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                },
+                "required": [
+                  "categoryId",
+                  "name",
+                  "description",
+                  "priceMinor",
+                  "brand",
+                  "colour",
+                  "sizeMetadata",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/seller/products/{id}/stock": {
+      "patch": {
+        "summary": "Idempotent signed stock adjustment",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "productId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "stock": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "stock",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "delta": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000,
+                    "description": "Nonzero"
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "restock",
+                      "correction",
+                      "damage"
+                    ]
+                  }
+                },
+                "required": [
+                  "delta",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/seller/products/{id}/images": {
+      "post": {
+        "summary": "Decode bounded image and return product to draft",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "productId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "alt": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 150
+                        },
+                        "mime": {
+                          "type": "string",
+                          "enum": [
+                            "image/webp"
+                          ]
+                        },
+                        "byteSize": {
+                          "type": "integer"
+                        },
+                        "width": {
+                          "type": "integer"
+                        },
+                        "height": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "productId",
+                        "alt",
+                        "mime",
+                        "byteSize",
+                        "width",
+                        "height",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "alt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "expectedVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967294
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/seller/products/{id}/images/{imageId}": {
+      "get": {
+        "summary": "Visibility-controlled normalized image bytes",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "WebP bytes; no-store, nosniff",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete image and return product to draft",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                },
+                "required": [
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products": {
+      "post": {
+        "summary": "Create idempotent draft; admin endpoint creates company product",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueProduct"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "categoryId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "priceMinor": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000000000
+                  },
+                  "brand": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "colour": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "sizeMetadata": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "lowStockThreshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "default": 0
+                  }
+                },
+                "required": [
+                  "categoryId",
+                  "name",
+                  "description",
+                  "priceMinor",
+                  "brand",
+                  "colour",
+                  "sizeMetadata"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "Owned/admin products, including drafts and low-stock filter",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/CatalogueProduct"
+                          }
+                        },
+                        "nextCursor": {
+                          "type": "string",
+                          "format": "uuid",
+                          "nullable": true
+                        }
+                      },
+                      "required": [
+                        "items",
+                        "nextCursor"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lowStock",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "default": "false"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/admin/products/{id}": {
+      "get": {
+        "summary": "Inspect owned/admin product",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueDetail"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "Replace content and return to draft",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/CatalogueProduct"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "categoryId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5000
+                  },
+                  "priceMinor": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000000000
+                  },
+                  "brand": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "colour": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "sizeMetadata": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "lowStockThreshold": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000000,
+                    "default": 0
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                },
+                "required": [
+                  "categoryId",
+                  "name",
+                  "description",
+                  "priceMinor",
+                  "brand",
+                  "colour",
+                  "sizeMetadata",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products/{id}/stock": {
+      "patch": {
+        "summary": "Idempotent signed stock adjustment",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "productId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "stock": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000000
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "stock",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "delta": {
+                    "type": "integer",
+                    "minimum": -1000000000,
+                    "maximum": 1000000000,
+                    "description": "Nonzero"
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "restock",
+                      "correction",
+                      "damage"
+                    ]
+                  }
+                },
+                "required": [
+                  "delta",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products/{id}/images": {
+      "post": {
+        "summary": "Decode bounded image and return product to draft",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "productId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "alt": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 150
+                        },
+                        "mime": {
+                          "type": "string",
+                          "enum": [
+                            "image/webp"
+                          ]
+                        },
+                        "byteSize": {
+                          "type": "integer"
+                        },
+                        "width": {
+                          "type": "integer"
+                        },
+                        "height": {
+                          "type": "integer"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "productId",
+                        "alt",
+                        "mime",
+                        "byteSize",
+                        "width",
+                        "height",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "alt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 150
+            }
+          },
+          {
+            "name": "expectedVersion",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967294
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "image/png": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/jpeg": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "image/webp": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products/{id}/images/{imageId}": {
+      "get": {
+        "summary": "Visibility-controlled normalized image bytes",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "WebP bytes; no-store, nosniff",
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Delete image and return product to draft",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                },
+                "required": [
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/products/{id}/publication": {
+      "patch": {
+        "summary": "Administrator-only publish/unpublish; image required to publish",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "published": {
+                          "type": "boolean"
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "published",
+                        "version"
+                      ]
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  },
+                  "required": [
+                    "data",
+                    "meta"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "See docs/api/B04.md for exact errors, versioning and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "published": {
+                    "type": "boolean"
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                },
+                "required": [
+                  "published",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4152,6 +7575,303 @@
                   "INVALID_JSON",
                   "BODY_TOO_LARGE"
                 ]
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "required": [
+          "error",
+          "meta"
+        ]
+      },
+      "CatalogueProduct": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sellerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "categoryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000000
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "colour": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "sizeMetadata": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "lowStockThreshold": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "paidUnitsSold": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967294
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "NGN"
+            ]
+          },
+          "ownerType": {
+            "type": "string",
+            "enum": [
+              "seller",
+              "company"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "sellerId",
+          "categoryId",
+          "name",
+          "description",
+          "priceMinor",
+          "brand",
+          "colour",
+          "sizeMetadata",
+          "stock",
+          "lowStockThreshold",
+          "published",
+          "paidUnitsSold",
+          "version",
+          "currency",
+          "ownerType",
+          "createdAt"
+        ]
+      },
+      "CatalogueImage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "alt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "mime": {
+            "type": "string",
+            "enum": [
+              "image/webp"
+            ]
+          },
+          "byteSize": {
+            "type": "integer",
+            "maximum": 5242880
+          },
+          "width": {
+            "type": "integer",
+            "maximum": 2048
+          },
+          "height": {
+            "type": "integer",
+            "maximum": 2048
+          },
+          "contentHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "alt",
+          "mime",
+          "byteSize",
+          "width",
+          "height",
+          "contentHash"
+        ]
+      },
+      "CatalogueDetail": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sellerId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "categoryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5000
+          },
+          "priceMinor": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000000
+          },
+          "brand": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "colour": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "sizeMetadata": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "lowStockThreshold": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "paidUnitsSold": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967294
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "NGN"
+            ]
+          },
+          "ownerType": {
+            "type": "string",
+            "enum": [
+              "seller",
+              "company"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogueImage"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "sellerId",
+          "categoryId",
+          "name",
+          "description",
+          "priceMinor",
+          "brand",
+          "colour",
+          "sizeMetadata",
+          "stock",
+          "lowStockThreshold",
+          "published",
+          "paidUnitsSold",
+          "version",
+          "currency",
+          "ownerType",
+          "createdAt",
+          "images"
+        ]
+      },
+      "CatalogueError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string"
               },
               "message": {
                 "type": "string"

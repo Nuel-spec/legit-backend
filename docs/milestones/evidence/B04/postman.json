@@ -1,0 +1,720 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "images": "Real synthetic PNG upload and Sharp decode; transactional MySQL BLOB",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 41,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 41,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 41,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 41,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 41,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 105,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 41,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Missing catalogue authentication",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login catalogue seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login catalogue other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login catalogue admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "List categories",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create category",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Duplicate category",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Category admin denial",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Deactivate category",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject variants",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create seller draft",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Draft NGN product",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Safe create retry",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Same product",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Reject changed create retry",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Public draft hidden",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Owned draft",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other seller detail denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other seller stock denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Restock five units",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Stock five",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Safe stock retry",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Still five",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Negative stock denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Owned low-stock list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Upload PNG binary",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Normalized image",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Draft image hidden",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Seller publication denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin publish",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Public product",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Published with image",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Filtered catalogue",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "One matching product",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Popularity placeholder",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Invalid pagination",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create company draft",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Company ownership",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Upload company image",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Publish company product",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Related products",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Company product related",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin unpublish",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unpublished product hidden",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Edit product draft",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Republish reviewed edit",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Delete image",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Image removal unpublishes",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Suspend catalogue seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Suspended seller write denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

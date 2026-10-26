@@ -1,0 +1,9 @@
+# feat: implement catalogue, secure images and transactional stock
+
+Approved sellers can create and manage their own product drafts; administrators review and publish listings. Public browse/details/images show only published products in active categories from approved sellers or the company. Content/photo edits require renewed publication; suspension hides seller products and denies later seller writes.
+
+Adds categories, NGN prices/descriptive metadata, bounded search/filter/sort/pagination, related products, low-stock queries, versioned/idempotent stock adjustments with audit and normalized image upload/delivery. Company products are admin-managed. Popularity is paid units sold, initialized at zero pending later payment integration. Additive migration 004 creates five InnoDB tables; applied SQL/checksums remain unchanged.
+
+Validation: lint/typecheck/build passed; 85 tests (23 unit, 7 API, 55 real MySQL); 41 Newman requests/105 assertions including real PNG uploads; local XAMPP migration completed; final live audit zero vulnerabilities after compatible transitive patches. Covers ownership/role denial, suspension race, duplicate/concurrent stock operations, rollback/restart, private media, corrupt/oversized uploads and category/publication visibility.
+
+Risks/gates: local BLOB image storage is bounded and transactional; production object storage/capacity/backup acceptance remains open. Back up retained schemas before implicit-commit DDL; recover by rerunning unchanged migration or a reviewed forward correction. Public offset pages are not snapshots under concurrent edits. No product variants, orders, reservations or payment integration. Dojah remains deferred. Owner accepted B04 and reported manual Postman completion on 26 October 2026. No deployment or new remote-CI evidence is claimed. Preserve user Postman workspace files; do not merge or start B05 automatically. This feature branch inherits accepted, unmerged B01–B03 history.

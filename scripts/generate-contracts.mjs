@@ -34,3 +34,4 @@ const operation = (summary, ready) => ({ summary, security: [], parameters: [{ n
 save('docs/api/openapi.json', { openapi: '3.0.3', info: { title: 'Legit Hair B01', version: '0.1.0', description: 'Operational endpoints only. Business routes will use /api/v1. Unknown routes return 404 NOT_FOUND; malformed JSON 400 INVALID_JSON; oversized bodies 413 BODY_TOO_LARGE.' }, servers: [{ url: 'http://localhost:4000' }], paths: { '/health': { get: operation('Process liveness', false) }, '/ready': { get: operation('Migrated database readiness', true) } }, components: { schemas } });
 await import('./generate-auth-contracts.mjs');
 await import('./generate-seller-contracts.mjs');
+await import('./generate-catalogue-contracts.mjs');

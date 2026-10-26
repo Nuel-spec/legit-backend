@@ -2444,6 +2444,1567 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B04",
+      "item": [
+        {
+          "name": "Missing catalogue authentication",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-create-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login catalogue seller",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.seller@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('catalogueToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login catalogue other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('catalogueOtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login catalogue admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('catalogueAdminToken',pm.response.json().data.accessToken);",
+                  "pm.environment.set('catalogueSlug','b04-'+Date.now());"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/categories",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create category",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/categories",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic New Category\",\n  \"slug\": \"{{catalogueSlug}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('newCategoryId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate category",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/categories",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate\",\n  \"slug\": \"{{catalogueSlug}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('CATEGORY_EXISTS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Category admin denial",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/categories",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Denied\",\n  \"slug\": \"denied\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deactivate category",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/categories/{{newCategoryId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Synthetic New Category\",\n  \"slug\": \"{{catalogueSlug}}\",\n  \"active\": false,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject variants",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-invalid-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2,\n  \"variants\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create seller draft",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-create-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('productId',pm.response.json().data.id);",
+                  "pm.test('Draft NGN product',()=>{const d=pm.response.json().data;pm.expect(d.published).to.eql(false);pm.expect(d.stock).to.eql(0);pm.expect(d.currency).to.eql('NGN');pm.expect(d.priceMinor).to.eql(2500000);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Safe create retry",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-create-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same product',()=>pm.expect(pm.response.json().data.id).to.eql(pm.environment.get('productId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reject changed create retry",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-create-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Changed\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public draft hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned draft",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other seller detail denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueOtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other seller stock denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}/stock",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueOtherToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-other-stock"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 5,\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"restock\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Restock five units",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}/stock",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-stock-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 5,\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"restock\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Stock five',()=>pm.expect(pm.response.json().data.stock).to.eql(5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Safe stock retry",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}/stock",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-stock-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": 5,\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"restock\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Still five',()=>pm.expect(pm.response.json().data.stock).to.eql(5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Negative stock denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}/stock",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-stock-negative"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"delta\": -10,\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"damage\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STOCK_OUT_OF_RANGE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned low-stock list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/products?lowStock=true",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload PNG binary",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}/images?alt=Synthetic&expectedVersion=2",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/png"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "postman/fixtures/synthetic.png"
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('imageId',pm.response.json().data.id);",
+                  "pm.test('Normalized image',()=>pm.expect(pm.response.json().data.mime).to.eql('image/webp'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Draft image hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/images/{{imageId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Seller publication denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/products/{{productId}}/publication",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true,\n  \"expectedVersion\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin publish",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/products/{{productId}}/publication",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true,\n  \"expectedVersion\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public product",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Published with image',()=>{const d=pm.response.json().data;pm.expect(d.published).to.eql(true);pm.expect(d.images.length).to.eql(1);pm.expect(d.paidUnitsSold).to.eql(0);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Filtered catalogue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?search=Synthetic&brand=Test&colour=Black&size=Long&minPrice=2500000&maxPrice=2500000&sort=price_asc&limit=1",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('One matching product',()=>pm.expect(pm.response.json().data.items.length).to.eql(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Popularity placeholder",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?sort=popularity",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid pagination",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?limit=51",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create company draft",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-company-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('companyProductId',pm.response.json().data.id);",
+                  "pm.test('Company ownership',()=>pm.expect(pm.response.json().data.ownerType).to.eql('company'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Upload company image",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/products/{{companyProductId}}/images?alt=Company&expectedVersion=1",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "image/png"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "file",
+              "file": {
+                "src": "postman/fixtures/synthetic.png"
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Publish company product",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/products/{{companyProductId}}/publication",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true,\n  \"expectedVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Related products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}/related",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Company product related',()=>pm.expect(pm.response.json().data.items.map(p=>p.id)).to.include(pm.environment.get('companyProductId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin unpublish",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/products/{{productId}}/publication",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": false,\n  \"expectedVersion\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unpublished product hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit product draft",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Edited Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2,\n  \"expectedVersion\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Republish reviewed edit",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/products/{{productId}}/publication",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"published\": true,\n  \"expectedVersion\": 6\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete image",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/seller/products/{{productId}}/images/{{imageId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 7\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204',()=>pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Image removal unpublishes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{productId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspend catalogue seller",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/sellers/88888888-8888-4888-8888-888888888888/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueAdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"suspended\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"policy_violation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Suspended seller write denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/products",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B04. Build, seed:test, then node scripts/serve-b04-test.mjs. Run B04 in order. For binary upload choose postman/fixtures/synthetic.png. See docs/api/B04.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{catalogueToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b04-suspended-001"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": \"{{catalogueCategoryId}}\",\n  \"name\": \"Synthetic Wig\",\n  \"description\": \"Synthetic catalogue fixture\",\n  \"priceMinor\": 2500000,\n  \"brand\": \"Test\",\n  \"colour\": \"Black\",\n  \"sizeMetadata\": \"Long\",\n  \"lowStockThreshold\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('SELLER_NOT_APPROVED'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
