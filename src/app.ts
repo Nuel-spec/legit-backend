@@ -18,8 +18,13 @@ import { CheckoutService } from './baskets/checkout-service.js';
 import { orderRouter } from './orders/router.js';
 import { OrderService } from './orders/service.js';
 import { OrderRepository } from './orders/repository.js';
+import {PaymentService} from './payments/service.js';
+import {paymentRouter} from './payments/router.js';
+import {createPaymentProvider} from './payments/config.js';
+import type {PaymentProvider} from './payments/provider.js';
+import {AuthError} from './auth/service.js';
 
-export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService }) {
+export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService; payments?:PaymentProvider|false }) {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
@@ -30,6 +35,15 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     res.on('finish', () => dependencies.logger.info({ requestId: res.locals.requestId, method: req.method,
       status: res.statusCode }, 'request completed')); // No URL/query/body/header/exception logging.
     next();
+  });
+  const provider=dependencies.auth&&dependencies.payments!==false
+    ?dependencies.payments??createPaymentProvider(process.env,dependencies.auth.repository.pool,dependencies.auth.emailKey):undefined;
+  const payments=dependencies.auth&&provider?new PaymentService(new OrderRepository(dependencies.auth.repository.pool),provider,dependencies.auth.emailKey):undefined;
+  app.post('/api/v1/payments/webhooks/paystack',express.raw({type:'application/json',limit:'256kb',inflate:false}),async(req,res)=>{
+    res.set('Cache-Control','no-store');
+    if(!payments)throw new AuthError(503,'PAYMENTS_NOT_CONFIGURED');
+    if(!Buffer.isBuffer(req.body))throw new AuthError(400,'INVALID_INPUT');
+    res.json({data:await payments.webhook(req.body,req.get('x-paystack-signature')),meta:{requestId:res.locals.requestId}});
   });
   app.use(express.json({ limit: '32kb' }));
   app.get('/health', (_req, res) => res.json({ data: { status: 'ok' }, meta: { requestId: res.locals.requestId } }));
@@ -45,6 +59,7 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     const baskets = new BasketRepository(dependencies.auth.repository.pool);
     app.use('/api/v1', basketRouter(dependencies.auth, new BasketService(baskets), new CheckoutService(baskets)));
     app.use('/api/v1', orderRouter(dependencies.auth, new OrderService(new OrderRepository(dependencies.auth.repository.pool))));
+    app.use('/api/v1', paymentRouter(dependencies.auth,payments));
   }
   app.use((_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' }, meta: { requestId: res.locals.requestId } }));
   app.use(createErrorHandler(dependencies.logger));

@@ -5,7 +5,11 @@ import { z } from 'zod';
 import { AuthRepository, rows } from '../auth/repository.js';
 import { unseal } from '../auth/crypto.js';
 
-const messageSchema = z.object({ to: z.email(), purpose: z.enum(['verify', 'reset']), token: z.string() });
+const messageSchema = z.union([
+  z.object({ to:z.email(),purpose:z.enum(['verify','reset']),token:z.string() }),
+  z.object({ to:z.email(),purpose:z.literal('receipt'),orderId:z.uuid(),receiptId:z.uuid(),reference:z.string(),
+    totalMinor:z.number().int().positive().max(Number.MAX_SAFE_INTEGER),provider:z.enum(['fake','paystack_test','paystack_live']) })
+]);
 export type EmailMessage = z.infer<typeof messageSchema>;
 export interface EmailTransport { send(id: string, message: EmailMessage): Promise<void> }
 export class FakeEmailTransport implements EmailTransport {

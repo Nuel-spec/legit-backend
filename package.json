@@ -23,7 +23,10 @@
     "test:provider": "tsx src/email/check.ts",
     "email:work": "tsx src/email/cli.ts --watch",
     "orders:drain": "tsx src/orders/cli.ts",
-    "orders:work": "tsx src/orders/cli.ts --watch"
+    "orders:work": "tsx src/orders/cli.ts --watch",
+    "payments:drain": "tsx src/payments/cli.ts",
+    "payments:work": "tsx src/payments/cli.ts --watch",
+    "test:paystack": "node scripts/verify-paystack-provider.mjs"
   },
   "dependencies": {
     "dotenv": "18.0.7",

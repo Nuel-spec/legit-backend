@@ -25,7 +25,7 @@ describe('B02 real MySQL authentication, ownership and recovery', function () {
     pool = createPool(loadTestDatabase(process.env)); await assertMySQL(pool);
     for (const table of [...basketCleanup, ...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DROP TABLE IF EXISTS ${table}`);
     // Also exercises recovery when the first CREATE committed before 002 was recorded.
-    if ((await rows(pool, "SHOW TABLES LIKE 'schema_migrations'")).length) await pool.query("DELETE FROM schema_migrations WHERE id IN ('002_authentication','003_sellers','004_catalogue','005_baskets','006_basket_checkout','007_orders_reservations')");
+    if ((await rows(pool, "SHOW TABLES LIKE 'schema_migrations'")).length) await pool.query("DELETE FROM schema_migrations WHERE id IN ('002_authentication','003_sellers','004_catalogue','005_baskets','006_basket_checkout','007_orders_reservations','008_payments_receipts','009_payment_observations')");
     await pool.query(authTables[0]!);
     await migrate(pool); await checkReady(pool);
     repo = new AuthRepository(pool); service = new AuthService(repo, key);
@@ -38,7 +38,8 @@ describe('B02 real MySQL authentication, ownership and recovery', function () {
   after(async () => { if (pool) await pool.end(); });
   async function latestMail(email: string, purpose: string) {
     const jobs = await rows(pool, 'SELECT payload FROM email_jobs WHERE payload IS NOT NULL');
-    const messages = jobs.map(job => unseal(job.payload, key) as EmailMessage).filter(mail => mail.to === email && mail.purpose === purpose);
+    const messages = jobs.map(job => unseal(job.payload, key) as EmailMessage)
+      .filter((mail):mail is Extract<EmailMessage,{token:string}> => mail.purpose !== 'receipt' && mail.to === email && mail.purpose === purpose);
     assert.equal(messages.length, 1); return messages[0]!;
   }
   async function customer(email = 'customer@example.test') {
