@@ -70,7 +70,9 @@ export class CatalogueService {
       }
       checkVersion(product.version, input.expectedVersion);
       const stock = Number(product.stock)+input.delta;
-      if (stock < 0 || stock > MAX_STOCK) throw new AuthError(409, 'STOCK_OUT_OF_RANGE');
+      const held = await rows(db,"SELECT quantity FROM inventory_reservations WHERE product_id=? AND state='active' LOCK IN SHARE MODE",[id]);
+      const reserved = held.reduce((sum,row)=>sum+Number(row.quantity),0);
+      if (stock < 0 || stock+reserved > MAX_STOCK) throw new AuthError(409, 'STOCK_OUT_OF_RANGE');
       const version = Number(product.version)+1;
       await db.execute('UPDATE products SET stock=?,version=?,updated_at=NOW(6) WHERE id=?', [stock,version,id]);
       await db.execute(`INSERT INTO stock_adjustments(id,product_id,actor_id,idempotency_key,request_hash,delta,stock_before,stock_after,resulting_version,reason_code)

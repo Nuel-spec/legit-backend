@@ -21,7 +21,9 @@
     "seed:test": "tsx src/db/cli.ts seed:test",
     "email:drain": "tsx src/email/cli.ts",
     "test:provider": "tsx src/email/check.ts",
-    "email:work": "tsx src/email/cli.ts --watch"
+    "email:work": "tsx src/email/cli.ts --watch",
+    "orders:drain": "tsx src/orders/cli.ts",
+    "orders:work": "tsx src/orders/cli.ts --watch"
   },
   "dependencies": {
     "dotenv": "18.0.7",

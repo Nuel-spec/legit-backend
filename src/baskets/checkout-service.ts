@@ -14,7 +14,7 @@ function option(row: Record<string, unknown>): Option {
     estimate:String(row.estimate),active:Boolean(row.active),version:Number(row.version)};
 }
 type QuoteLine = {productId:string;name:string;sellerId:string|null;quantity:number;unitPriceMinor:number;lineTotalMinor:number;productVersion:number};
-type QuoteSnapshot = {id:string;basketId:string;basketVersion:number;currency:'NGN';items:QuoteLine[];itemsSubtotalMinor:number;deliveryFeeMinor:number;totalMinor:number;
+export type QuoteSnapshot = {id:string;basketId:string;basketVersion:number;currency:'NGN';items:QuoteLine[];itemsSubtotalMinor:number;deliveryFeeMinor:number;totalMinor:number;
   allocations:{sellerId:string|null;itemsSubtotalMinor:number;deliveryFeeMinor:number}[];allocationPolicy:string;
   fulfilment: {optionId:string;kind:'delivery'|'pickup';name:string;city:string;estimate:string;address:QuoteInput['address']|string|null};
   optionVersion:number;settingsVersion:number;expiresAt:string;createdAt:string;

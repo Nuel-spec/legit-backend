@@ -30,7 +30,7 @@ export class BasketRepository extends SellerRepository {
     return rows(db, 'SELECT product_id AS productId,quantity,price_minor AS priceMinor FROM basket_items WHERE basket_id=? ORDER BY product_id', [basketId]);
   }
 
-  async products(db: Connection, ids: string[]) {
+  async products(db: Connection, ids: string[], exclusive = false) {
     const products = new Map<string, Record<string, unknown>>();
     if (!ids.length) return products;
     const ordered = [...new Set(ids)].sort();
@@ -48,7 +48,7 @@ export class BasketRepository extends SellerRepository {
     }
     for (const id of ordered) {
       const product = (await rows(db, `SELECT id,seller_id AS sellerId,category_id AS categoryId,name,price_minor AS priceMinor,stock,published,version
-        FROM products WHERE id=? LOCK IN SHARE MODE`, [id]))[0];
+        FROM products WHERE id=? ${exclusive ? 'FOR UPDATE' : 'LOCK IN SHARE MODE'}`, [id]))[0];
       if (!product) continue;
       const prior = metadata.find(p => p.id === id);
       if (!prior || prior.category_id !== product.categoryId) throw new AuthError(409, 'CATALOGUE_CHANGED');
