@@ -24,3 +24,5 @@ Catalogue, stock, administrator publication and bounded binary image uploads are
 # B05 baskets and quotations
 
 Customer/guest baskets, explicit atomic login merge, Lagos delivery/pickup administration and 15-minute server-calculated quotes are documented in [B05.md](B05.md). Readiness requires migrations 001–006. Sample zones charge NGN 5,000 once per basket; sample pickup remains inactive and USD is initially unset. Run the maintained B05 Postman folder for all 59 deterministic requests; the manual-expiry folder is separate. Quotes are not inventory reservations or orders.
+
+B06 online orders, immutable commission/price snapshots, protected guest order credentials and 15-minute inventory reservations are documented in [B06.md](B06.md). Readiness now requires migrations 001-007. COD is disabled. Run the reservation worker alongside the application; expiry is persistent and restart-safe. See the maintained B06 Postman folder for 32 synthetic requests and the API guide for retained MariaDB substitutions.

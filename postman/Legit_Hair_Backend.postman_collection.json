@@ -6439,6 +6439,1269 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B06",
+      "item": [
+        {
+          "name": "Login seller",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.seller@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06CustomerToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06OtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06AdminToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public delivery configuration",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/options",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create customer basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06BasketId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set seller line",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-set-seller"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 1,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set company line",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-set-company"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"productId\": \"ffffffff-ffff-4fff-8fff-ffffffffffff\",\n  \"quantity\": 1,\n  \"expectedVersion\": 2,\n  \"expectedPriceMinor\": 750000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote mixed basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"expectedVersion\": 3,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06QuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "COD disabled",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-cod-disabled"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"quoteId\": \"{{b06QuoteId}}\",\n  \"paymentMethod\": \"cod\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('COD_DISABLED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create reserved mixed order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-create"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"quoteId\": \"{{b06QuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06OrderId',pm.response.json().data.id);",
+                  "pm.test('Snapshots and commissions',()=>{const d=pm.response.json().data;pm.expect(d.totalMinor).to.eql(3750000);pm.expect(d.status).to.eql('pending_payment');pm.expect(d.suborders.length).to.eql(2);pm.expect(d.suborders.find(s=>s.sellerId!==null).commissionMinor).to.eql(250000);pm.expect(d.suborders.find(s=>s.sellerId===null).commissionMinor).to.eql(0);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay checkout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-create"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"quoteId\": \"{{b06QuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same order',()=>pm.expect(pm.response.json().data.id).to.eql(pm.environment.get('b06OrderId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Changed checkout retry denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-create"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06BasketId}}\",\n  \"quoteId\": \"11111111-1111-4111-8111-111111111111\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read customer order",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06OrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other customer denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06OrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin inspection",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/orders/{{b06OrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paid transition denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/orders/{{b06OrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paid\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"administrative\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customer failure transition denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06OrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"failed\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"checkout_failure\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancel customer order",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06OrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"customer_request\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Repeated stale cancellation denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06OrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"customer_request\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_ORDER_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cancelled order retained",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06OrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Cancelled',()=>pm.expect(pm.response.json().data.status).to.eql('cancelled'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create guest basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06GuestBasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b06GuestToken',pm.response.json().data.guestToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set guest line",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b06GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-guest-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06GuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 1,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote guest basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b06GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-guest-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06GuestBasketId}}\",\n  \"expectedVersion\": 2,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06GuestQuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create guest order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b06GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-guest-order"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06GuestBasketId}}\",\n  \"quoteId\": \"{{b06GuestQuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b06GuestOrderId',pm.response.json().data.id);",
+                  "pm.environment.set('b06OrderToken',pm.response.json().data.orderToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay guest order credential",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b06GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b06-guest-order"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b06GuestBasketId}}\",\n  \"quoteId\": \"{{b06GuestQuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same credential and order',()=>{const d=pm.response.json().data;pm.expect(d.id).to.eql(pm.environment.get('b06GuestOrderId'));pm.expect(d.orderToken).to.eql(pm.environment.get('b06OrderToken'));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Track guest order",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06GuestOrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "X-Order-Token",
+                "value": "{{b06OrderToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Guest basket secret cannot track order",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06GuestOrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b06GuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unauthenticated tracking denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06GuestOrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customer cannot read guest order",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06GuestOrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin failure releases guest order",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/orders/{{b06GuestOrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b06AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"failed\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"checkout_failure\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Failed order retained",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06GuestOrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "X-Order-Token",
+                "value": "{{b06OrderToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Failed',()=>pm.expect(pm.response.json().data.status).to.eql('failed'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Terminal order cannot cancel",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/orders/{{b06GuestOrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B06 synthetic disposable MySQL flow. For XAMPP use existing verified accounts, published stocked product IDs and current basket versions; never seed:test your development data. See docs/api/B06.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b06OrderToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\",\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"customer_request\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_ORDER_TRANSITION'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

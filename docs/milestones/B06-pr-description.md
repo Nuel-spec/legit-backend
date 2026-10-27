@@ -1,0 +1,9 @@
+# feat: reserve inventory atomically for online orders
+
+Checkout now creates one customer/guest order with seller/company suborders and immutable NGN, delivery, price and commission snapshots. Concurrent attempts to reserve the last unit yield one order; exact checkout retries return the original receipt and guest tracking credential. Owner disabled COD; requests reject it explicitly. Development commission is 10% on seller item value excluding delivery, company items zero.
+
+Adds forward migration 007, protected order inspection/cancellation and administrator failure/cancellation, persisted 15-minute expiry work and a restart-safe reservation worker. Terminal transitions and stock release commit together once; stock corrections preserve held-stock capacity. Guest tracking uses a separate hashed order credential. No Paystack confirmation, paid receipts, fulfilment or earnings is included.
+
+Validation: lint/typecheck/build passed; 141 tests (35 unit, 7 API, 99 real MySQL), 32 Postman requests/79 assertions and five compiled worker-process checks passed. Includes last-unit concurrency, retries, immutable snapshots, owner/role/guest isolation, invalid transitions, rollback/release recovery, expiry races and migration recovery. Local MariaDB migration/readiness passed after a private backup; prior SQL/checksums unchanged.
+
+Risks: worker deployment/supervision, commercial commission/fee approval, late-payment reconciliation and inherited provider/hosting/storage/delivery gates remain. DDL implicitly commits; retain/reconcile active reservations during rollback and prefer forward recovery. No remote CI/provider/manual GUI pass is claimed. B06 owner acceptance, merge/deployment and B07 authorisation remain pending. Branch includes accepted, unmerged B01–B05 history; review its base accordingly.
