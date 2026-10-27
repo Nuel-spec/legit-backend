@@ -20,3 +20,7 @@ Seller onboarding, manual administrator review/decisions, capabilities and audit
 # B04 addition
 
 Catalogue, stock, administrator publication and bounded binary image uploads are documented in [B04.md](B04.md), including a detailed Postman walkthrough. Readiness requires migrations 001–004. Public reads expose only published products in active categories from approved sellers or the company; image bytes follow the same visibility rules. Regenerate actual OpenAPI/Postman contracts with `node scripts/generate-contracts.mjs`.
+
+# B05 baskets and quotations
+
+Customer/guest baskets, explicit atomic login merge, Lagos delivery/pickup administration and 15-minute server-calculated quotes are documented in [B05.md](B05.md). Readiness requires migrations 001–006. Sample zones charge NGN 5,000 once per basket; sample pickup remains inactive and USD is initially unset. Run the maintained B05 Postman folder for all 59 deterministic requests; the manual-expiry folder is separate. Quotes are not inventory reservations or orders.

@@ -4005,6 +4005,2440 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B05",
+      "item": [
+        {
+          "name": "Login seller",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.seller@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05CustomerToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05OtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05AdminToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Public delivery options and unset USD",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/options",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Four sample zones; pickup inactive',()=>{const d=pm.response.json().data;pm.expect(d.options.length).to.eql(4);pm.expect(d.options.every(o=>o.kind==='delivery'&&o.feeMinor===500000)).to.eql(true);pm.expect(d.settings.ngnMinorPerUsd).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing basket authentication",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-no-auth"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05GuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 1,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create guest basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05GuestBasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b05GuestToken',pm.response.json().data.guestToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create isolated second guest",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05OtherGuestBasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b05OtherGuestToken',pm.response.json().data.guestToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Owned guest basket",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05GuestBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Secret omitted',()=>pm.expect(pm.response.json().data).not.to.have.property('guestToken'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other guest denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05GuestBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05OtherGuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed quantity denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-invalid-qty"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05GuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 100,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set guest quantity two",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-guest-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05GuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 2,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Quantity/version',()=>{const d=pm.response.json().data;pm.expect(d.quantity).to.eql(2);pm.expect(d.version).to.eql(2);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay guest item safely",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-guest-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05GuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 2,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Still version two',()=>pm.expect(pm.response.json().data.version).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Changed item retry denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-guest-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05GuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 3,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create customer basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05CustomerBasketId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Empty basket quote denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-empty-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 1,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('EMPTY_BASKET'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set customer seller product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-customer-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 1,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set customer company product",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-company-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"productId\": \"ffffffff-ffff-4fff-8fff-ffffffffffff\",\n  \"quantity\": 1,\n  \"expectedVersion\": 2,\n  \"expectedPriceMinor\": 750000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other customer basket denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Incorrect expected price denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-wrong-price"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 1,\n  \"expectedVersion\": 3,\n  \"expectedPriceMinor\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('PRICE_CHANGED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unsupported state denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-outside-lagos"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 3,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Ogun\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNSUPPORTED_ADDRESS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unconfigured pickup denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-inactive-pickup"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 3,\n  \"optionId\": \"16161616-1616-4616-8616-161616161616\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('DELIVERY_OPTION_UNAVAILABLE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote guest delivery",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-guest-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05GuestBasketId}}\",\n  \"expectedVersion\": 2,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05GuestQuoteId',pm.response.json().data.id);",
+                  "pm.test('Guest NGN total',()=>pm.expect(pm.response.json().data.totalMinor).to.eql(5500000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other guest quote denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05GuestQuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05OtherGuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Merge guest after login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/merge",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-merge"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"guestBasketId\": \"{{b05GuestBasketId}}\",\n  \"guestToken\": \"{{b05GuestToken}}\",\n  \"expectedVersion\": 3,\n  \"expectedGuestVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Merged once',()=>pm.expect(pm.response.json().data.version).to.eql(4));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay merge safely",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/merge",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-merge"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"guestBasketId\": \"{{b05GuestBasketId}}\",\n  \"guestToken\": \"{{b05GuestToken}}\",\n  \"expectedVersion\": 3,\n  \"expectedGuestVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same merged version',()=>pm.expect(pm.response.json().data.version).to.eql(4));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Consumed guest denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05GuestBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05GuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 410',()=>pm.response.to.have.status(410));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('BASKET_MERGED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read merged quantities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No duplicate quantity',()=>{const d=pm.response.json().data;pm.expect(d.items.length).to.eql(2);pm.expect(d.items.find(i=>i.productId==='dddddddd-dddd-4ddd-8ddd-dddddddddddd').quantity).to.eql(3);pm.expect(d.itemsSubtotalMinor).to.eql(8250000);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote mixed seller basket once",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-mixed-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 4,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05QuoteId',pm.response.json().data.id);",
+                  "pm.test('One fee and exact allocation',()=>{const d=pm.response.json().data;pm.expect(d.deliveryFeeMinor).to.eql(500000);pm.expect(d.totalMinor).to.eql(8750000);pm.expect(d.allocations.reduce((s,p)=>s+p.deliveryFeeMinor,0)).to.eql(500000);pm.expect(d).not.to.have.property('indicativeUsd');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay quote safely",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-mixed-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 4,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same quote ID',()=>pm.expect(pm.response.json().data.id).to.eql(pm.environment.get('b05QuoteId')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Changed quote retry denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-mixed-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 4,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"Different synthetic street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inspect valid quote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05QuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Other customer quote denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05QuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customer rate administration denied",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/checkout-settings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ngnMinorPerUsd\": 160000,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Inspect admin rate settings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/checkout-settings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set synthetic indicative rate",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/checkout-settings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ngnMinorPerUsd\": 160000,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Rate version',()=>pm.expect(pm.response.json().data.version).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rate change invalidates old quote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05QuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('QUOTE_STALE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote indicative USD only",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-usd-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 4,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05UsdQuoteId',pm.response.json().data.id);",
+                  "pm.test('NGN charge with indicative USD cents',()=>{const d=pm.response.json().data;pm.expect(d.currency).to.eql('NGN');pm.expect(d.totalMinor).to.eql(8750000);pm.expect(d.indicativeUsd.totalMinor).to.eql(5469);pm.expect(d.indicativeUsd.indicative).to.eql(true);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stale rate edit denied",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/checkout-settings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ngnMinorPerUsd\": 170000,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_CONFIGURATION_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Zero quantity denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-zero-quantity"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 0,\n  \"expectedVersion\": 4,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove company item",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}/items/ffffffff-ffff-4fff-8fff-ffffffffffff",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-remove-company"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Replay removal safely",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}/items/ffffffff-ffff-4fff-8fff-ffffffffffff",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-remove-company"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Removal version unchanged',()=>pm.expect(pm.response.json().data.version).to.eql(5));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Basket edit invalidates quote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05UsdQuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('QUOTE_STALE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Admin inspect inactive sample pickup",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/delivery-options",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Owner sample remains inactive',()=>pm.expect(pm.response.json().data.find(o=>o.id==='16161616-1616-4616-8616-161616161616').active).to.eql(false));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create synthetic pickup for testing",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/delivery-options",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"b05-test-pickup\",\n  \"kind\": \"pickup\",\n  \"name\": \"Synthetic test pickup\",\n  \"city\": \"Ikeja\",\n  \"address\": \"2 Synthetic Street\",\n  \"feeMinor\": 25000,\n  \"estimate\": \"Synthetic test only\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05TestPickupId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote configured synthetic pickup",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-test-pickup-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 5,\n  \"optionId\": \"{{b05TestPickupId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05PickupQuoteId',pm.response.json().data.id);",
+                  "pm.test('Pickup fee',()=>pm.expect(pm.response.json().data.totalMinor).to.eql(7525000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pickup delivery-address injection denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-pickup-address"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 5,\n  \"optionId\": \"{{b05TestPickupId}}\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disable synthetic test pickup",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/delivery-options/{{b05TestPickupId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"b05-test-pickup\",\n  \"kind\": \"pickup\",\n  \"name\": \"Synthetic test pickup\",\n  \"city\": \"Ikeja\",\n  \"address\": \"2 Synthetic Street\",\n  \"feeMinor\": 25000,\n  \"estimate\": \"Synthetic test only\",\n  \"active\": false,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disabled pickup quote stale",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05PickupQuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('QUOTE_STALE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Pickup activation without address denied",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/delivery-options/16161616-1616-4616-8616-161616161616",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"sample-pickup\",\n  \"kind\": \"pickup\",\n  \"name\": \"Synthetic test pickup\",\n  \"city\": \"Ikeja\",\n  \"address\": null,\n  \"feeMinor\": null,\n  \"estimate\": \"Synthetic test only\",\n  \"active\": true,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Duplicate zone code denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/delivery-options",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"ikeja\",\n  \"kind\": \"pickup\",\n  \"name\": \"Synthetic test pickup\",\n  \"city\": \"Ikeja\",\n  \"address\": \"2 Synthetic Street\",\n  \"feeMinor\": 25000,\n  \"estimate\": \"Synthetic test only\",\n  \"active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('DELIVERY_CODE_EXISTS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unset indicative rate",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/checkout-settings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ngnMinorPerUsd\": null,\n  \"expectedVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Quote without USD after unset",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-no-usd-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 5,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('USD omitted',()=>pm.expect(pm.response.json().data).not.to.have.property('indicativeUsd'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Remove final customer item",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}/items/dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-remove-final"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Empty basket remains unquotable",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-empty-final"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05CustomerBasketId}}\",\n  \"expectedVersion\": 6,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('EMPTY_BASKET'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read empty customer basket",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Empty items',()=>pm.expect(pm.response.json().data.items.length).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Prepare isolated expiry basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05OtherGuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-expiry-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05OtherGuestBasketId}}\",\n  \"productId\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n  \"quantity\": 1,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": 2500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create quote for optional manual expiry check",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05OtherGuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b05-expiry-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b05OtherGuestBasketId}}\",\n  \"expectedVersion\": 2,\n  \"optionId\": \"12121212-1212-4212-8212-121212121212\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b05ExpiryQuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout customer session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/logout",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204',()=>pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Revoked customer session denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/baskets/{{b05CustomerBasketId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b05CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B05 manual expiry",
+      "item": [
+        {
+          "name": "After 15 minutes inspect untouched guest quote",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes/{{b05ExpiryQuoteId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B05 synthetic fixture flow. Run in order after seed:test. See docs/api/B05.md for exact auth, retry/version and expiry behavior.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b05OtherGuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request envelope',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('QUOTE_EXPIRED'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

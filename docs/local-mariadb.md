@@ -1,5 +1,9 @@
 # XAMPP MariaDB development
 
+## B05 additive migration — 26 October 2026
+
+Migrations 005_baskets and 006_basket_checkout applied locally with unchanged SQL/checksums after a narrowly scoped migration-account permission amendment. Recovery-safe initial configuration upserts require UPDATE in MariaDB, including inserted columns. The existing legit_dev_migrate account received UPDATE only on legit_hair_dev.checkout_settings and legit_hair_dev.delivery_options; an UPDATE(id)-only attempt was insufficient. Runtime grants, root password and production were unchanged. Rerunning the unchanged migration recovered its already-created tables and recorded completion. The application runtime account subsequently passed readiness and confirmed four active sample delivery zones at 500000 minor units, inactive sample pickup and unset USD rate. See docs/milestones/evidence/B05/migrate-mariadb-final.txt, mariadb-migration-permissions.json and mariadb-runtime.json. Real MySQL 8.4 has separate 122-test suite evidence; MariaDB results are not MySQL compatibility proof.
+
 ## Recovery and B02 permissions — 16 October 2026
 
 The backend repository is inside XAMPP htdocs. Its root `.htaccess` denies all Apache access, protecting environment files, backups and fake-mail tokens; Node serves the API independently on port 4000. The separate `/phpmyadmin` application remains available. This protection was verified with actual HTTP HEAD checks (403) for the repository, .env and .local/mail directory. Other hosting must keep repository secrets outside public static roots or enforce equivalent denial.

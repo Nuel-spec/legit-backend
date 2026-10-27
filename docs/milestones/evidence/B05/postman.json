@@ -1,0 +1,1040 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B05 baskets, merge, Lagos delivery/pickup and indicative USD; synthetic fixtures only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 59,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 59,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 59,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 59,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 59,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 158,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 59,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Login seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Public delivery options and unset USD",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Four sample zones; pickup inactive",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Missing basket authentication",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create guest basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create isolated second guest",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Owned guest basket",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Secret omitted",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other guest denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Malformed quantity denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set guest quantity two",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Quantity/version",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Replay guest item safely",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Still version two",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Changed item retry denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create customer basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Empty basket quote denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set customer seller product",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set customer company product",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other customer basket denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Incorrect expected price denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unsupported state denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unconfigured pickup denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote guest delivery",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Guest NGN total",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other guest quote denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Merge guest after login",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Merged once",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Replay merge safely",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Same merged version",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Consumed guest denied",
+      "status": 410,
+      "assertions": [
+        {
+          "name": "HTTP 410",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Read merged quantities",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "No duplicate quantity",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote mixed seller basket once",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "One fee and exact allocation",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Replay quote safely",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Same quote ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Changed quote retry denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Inspect valid quote",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other customer quote denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Customer rate administration denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Inspect admin rate settings",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set synthetic indicative rate",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Rate version",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Rate change invalidates old quote",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote indicative USD only",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "NGN charge with indicative USD cents",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Stale rate edit denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Zero quantity denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Remove company item",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Replay removal safely",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Removal version unchanged",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Basket edit invalidates quote",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin inspect inactive sample pickup",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Owner sample remains inactive",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create synthetic pickup for testing",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote configured synthetic pickup",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Pickup fee",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Pickup delivery-address injection denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Disable synthetic test pickup",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Disabled pickup quote stale",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Pickup activation without address denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Duplicate zone code denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unset indicative rate",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote without USD after unset",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "USD omitted",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Remove final customer item",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Empty basket remains unquotable",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Read empty customer basket",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Empty items",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Prepare isolated expiry basket",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create quote for optional manual expiry check",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Logout customer session",
+      "status": 204,
+      "assertions": [
+        {
+          "name": "HTTP 204",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Revoked customer session denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request envelope",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
