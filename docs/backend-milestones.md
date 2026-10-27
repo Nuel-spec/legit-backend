@@ -1,5 +1,7 @@
 # Backend milestone tracker
 
+27 October 2026: owner confirmed completion of the B05 manual Postman walkthrough against their running XAMPP MariaDB development server and explicitly accepted B05 in chat. Their confirmation also answered the optional manual quote-expiry question. This is owner-reported completion, not an independently captured GUI assertion or expiry report. B05 is ACCEPTED; production/provider gates remain. No merge, deployment or B06 implementation is authorised.
+
 26 October 2026 B05 closeout: owner-approved sample Lagos delivery at NGN 5,000 once per basket, 50-product/99-unit limits, atomic additive login merge, 15-minute quotes, inactive sample pickup and initially unset indicative USD implemented. Lint/typecheck/build passed; 122 automated tests (31 unit, 7 API, 84 real MySQL) and 59 Postman requests/158 assertions passed. Migrations 005/006 applied to local MariaDB; real coverage/pickup and inherited release gates remain. B05 is READY_FOR_REVIEW; acceptance, merge and B06 authorisation are pending. See docs/milestones/B05-summary.md.
 
 26 October 2026: B05 authorised by owner implementation prompt; IN_PROGRESS on feature/B05-baskets-delivery. Delivery/merge/limits/expiry/USD policy questions are pending; independent ownership and security foundations proceed. No merge authorised.
@@ -28,7 +30,7 @@ Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL com
 | B02 | Authentication and customer accounts | ACCEPTED | Explicit owner approval on 23 October 2026. Gmail amendment has 46 passing automated tests; live delivery and production integration evidence retain their documented limits. |
 | B03 | Seller onboarding and identity checks | ACCEPTED | Explicit owner acceptance received 24 October 2026. Both seller types/manual admin approval; 64 tests, 26 requests/97 assertions recorded. Dojah/identity collection remains deferred. No merge authorised. |
 | B04 | Catalogue and stock management | ACCEPTED | B03 accepted; B04 authorised. Admin-only publication; catalogue, bounded uploads, stock/ownership/recovery verified with 85 tests and 105 Postman assertions. Explicit owner acceptance received 26 October 2026; production storage/capacity gate remains documented. |
-| B05 | Baskets and delivery quotations | READY_FOR_REVIEW | B04 accepted; B05 policy choices approved. Full amended scope: 122 tests, 59 Postman requests/158 assertions and local MariaDB migrations passed. Owner acceptance pending; sample coverage/pickup and inherited release gates remain. See milestones/B05-summary.md. |
+| B05 | Baskets and delivery quotations | ACCEPTED | B04 accepted; B05 policy choices approved. Full amended scope: 122 tests, 59 Postman requests/158 assertions and local MariaDB migrations passed. Owner acceptance received 27 October 2026; sample coverage/pickup and inherited release gates remain. See milestones/B05-summary.md. |
 | B06 | Orders and inventory reservations | NOT_STARTED | B05 accepted; reservation and COD rules approved. |
 | B07 | Paystack payments and paid receipts | NOT_STARTED | B06 accepted; provider test account configured. |
 | B08 | Fulfilment returns and refunds | NOT_STARTED | B07 accepted; return and collection rules approved. |

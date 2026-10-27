@@ -1,6 +1,10 @@
 # B05 executed results — 26 October 2026
 
-Current status: READY_FOR_REVIEW, not accepted. Owner answered delivery/merge/limits/expiry/USD/pickup questions; the full amended B05 scope is implemented. All final required local checks below passed. The foundation section later in this document is historical evidence from before those answers.
+Current status: ACCEPTED on 27 October 2026.
+
+27 October 2026: owner confirmed completion of the B05 manual Postman walkthrough against their running XAMPP MariaDB development server and explicitly accepted B05 in chat. Their confirmation also answered the optional manual quote-expiry question. This is owner-reported completion, not an independently captured GUI assertion or expiry report. B05 is ACCEPTED; production/provider gates remain. No merge, deployment or B06 implementation is authorised.
+
+Historical automated verification: Owner answered delivery/merge/limits/expiry/USD/pickup questions; the full amended B05 scope is implemented. All final required local checks below passed. The foundation section later in this document is historical evidence from before those answers.
 
 | Final command/check | Actual result | evidence/B05/ |
 | --- | --- | --- |
