@@ -1,6 +1,10 @@
 # B06 executed results — 27 October 2026
 
-B06 is READY_FOR_REVIEW, not accepted. Owner-approved amendment disables COD; commission is a delegated development choice. No live provider contract or network operation was implemented.
+B06 is ACCEPTED on 27 October 2026.
+
+27 October 2026: owner explicitly stated "I accept B06" and authorised pushing to GitHub after reporting completion of the manual Postman walkthrough on XAMPP MariaDB and resolution of request 31 guest tracking. B06 is ACCEPTED. Manual completion is owner-reported, not a newly captured full GUI assertion report. Existing production/provider and commercial-policy gates remain. No merge, deployment or B07 implementation is authorised.
+
+Historical automated verification: Owner-approved amendment disables COD; commission is a delegated development choice. No live provider contract or network operation was implemented.
 
 | Executed command/check | Result | evidence/B06/ |
 | --- | --- | --- |
