@@ -1,3 +1,4 @@
+import { orderCleanup } from '../orders/schema.js';
 export const basketTables = [
   `CREATE TABLE IF NOT EXISTS baskets (
     id CHAR(36) PRIMARY KEY, user_id CHAR(36) NULL UNIQUE,
@@ -12,4 +13,4 @@ export const basketTables = [
 ];
 
 // Only used by guarded disposable-schema test/fixture cleanup.
-export const basketCleanup = ['basket_operations', 'checkout_quotes', 'basket_merges', 'basket_items', 'baskets', 'checkout_audit', 'delivery_options', 'checkout_settings'];
+export const basketCleanup = [...orderCleanup, 'basket_operations', 'checkout_quotes', 'basket_merges', 'basket_items', 'baskets', 'checkout_audit', 'delivery_options', 'checkout_settings'];

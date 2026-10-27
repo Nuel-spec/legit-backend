@@ -1,0 +1,562 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B06 online reservations; COD disabled; synthetic data only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 79,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 32,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Login seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Public delivery configuration",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create customer basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set seller line",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set company line",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote mixed basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "COD disabled",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create reserved mixed order",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Snapshots and commissions",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Replay checkout",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same order",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Changed checkout retry denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Read customer order",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Other customer denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin inspection",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Paid transition denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Customer failure transition denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cancel customer order",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Repeated stale cancellation denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Cancelled order retained",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Cancelled",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create guest basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Set guest line",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Quote guest basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Create guest order",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Replay guest order credential",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same credential and order",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Track guest order",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Guest basket secret cannot track order",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Unauthenticated tracking denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Customer cannot read guest order",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Admin failure releases guest order",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Failed order retained",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Failed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Terminal order cannot cancel",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

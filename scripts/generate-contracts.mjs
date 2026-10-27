@@ -36,3 +36,4 @@ await import('./generate-auth-contracts.mjs');
 await import('./generate-seller-contracts.mjs');
 await import('./generate-catalogue-contracts.mjs');
 await import('./generate-basket-contracts.mjs');
+await import('./generate-order-contracts.mjs');

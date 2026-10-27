@@ -11,6 +11,7 @@ import { basketTables } from '../baskets/schema.js';
 import { checkoutTables } from '../baskets/checkout-schema.js';
 import { basketCleanup } from '../baskets/schema.js';
 import { seedBasketFixtures } from '../baskets/fixtures.js';
+import { orderTables } from '../orders/schema.js';
 
 // Applied B01 SQL and checksum remain immutable.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
@@ -22,7 +23,8 @@ export const migrations = [
   { id: '003_sellers', checksum: createHash('sha256').update(sellerTables.join('\n')).digest('hex'), statements: sellerTables },
   { id: '004_catalogue', checksum: createHash('sha256').update(catalogueTables.join('\n')).digest('hex'), statements: catalogueTables },
   { id: '005_baskets', checksum: createHash('sha256').update(basketTables.join('\n')).digest('hex'), statements: basketTables },
-  { id: '006_basket_checkout', checksum: createHash('sha256').update(checkoutTables.join('\n')).digest('hex'), statements: checkoutTables }
+  { id: '006_basket_checkout', checksum: createHash('sha256').update(checkoutTables.join('\n')).digest('hex'), statements: checkoutTables },
+  { id: '007_orders_reservations', checksum: createHash('sha256').update(orderTables.join('\n')).digest('hex'), statements: orderTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);

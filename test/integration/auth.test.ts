@@ -25,7 +25,7 @@ describe('B02 real MySQL authentication, ownership and recovery', function () {
     pool = createPool(loadTestDatabase(process.env)); await assertMySQL(pool);
     for (const table of [...basketCleanup, ...catalogueCleanup, 'seller_decisions', 'sellers', 'session_tokens', 'auth_sessions', 'account_tokens', 'addresses', 'email_jobs', 'auth_rate_limits', 'users']) await pool.query(`DROP TABLE IF EXISTS ${table}`);
     // Also exercises recovery when the first CREATE committed before 002 was recorded.
-    if ((await rows(pool, "SHOW TABLES LIKE 'schema_migrations'")).length) await pool.query("DELETE FROM schema_migrations WHERE id IN ('002_authentication','003_sellers','004_catalogue','005_baskets','006_basket_checkout')");
+    if ((await rows(pool, "SHOW TABLES LIKE 'schema_migrations'")).length) await pool.query("DELETE FROM schema_migrations WHERE id IN ('002_authentication','003_sellers','004_catalogue','005_baskets','006_basket_checkout','007_orders_reservations')");
     await pool.query(authTables[0]!);
     await migrate(pool); await checkReady(pool);
     repo = new AuthRepository(pool); service = new AuthService(repo, key);

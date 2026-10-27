@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Legit Hair Backend",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "B01 operational endpoints, B02 accounts and B03 seller onboarding with manual admin approval. Gmail adapter available; live delivery evidence pending. Dojah and identity collection deferred by owner. See B02.md and B03.md. B04 catalogue: admin publication, integer NGN, descriptive attributes and transactional stock. See B04.md. B05 baskets, explicit login merge and 15-minute Lagos delivery quotes; USD is indicative only. See B05.md."
   },
   "servers": [
@@ -14362,6 +14362,725 @@
           }
         }
       }
+    },
+    "/api/v1/orders": {
+      "post": {
+        "tags": [
+          "B06"
+        ],
+        "summary": "Atomically reserve a validated quote and create one immutable order",
+        "description": "NGN only; COD disabled. Customers use Bearer; guest creation uses X-Guest-Token, tracking/cancellation uses X-Order-Token. Admin routes require administrator Bearer. No payment confirmation or fulfilment transitions.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "guestBasket": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "basketId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "quoteId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "paymentMethod": {
+                    "type": "string",
+                    "enum": [
+                      "online",
+                      "cod"
+                    ],
+                    "description": "cod always rejected with COD_DISABLED"
+                  }
+                },
+                "required": [
+                  "basketId",
+                  "quoteId",
+                  "paymentMethod"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Order snapshot with current lifecycle status and version. See B06.md for the complete snapshot and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "status",
+                        "version",
+                        "suborders",
+                        "policy",
+                        "totalMinor",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending_payment",
+                            "cancelled",
+                            "failed",
+                            "expired"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "suborders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "policy": {
+                          "type": "object"
+                        },
+                        "totalMinor": {
+                          "type": "integer"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "orderToken": {
+                          "type": "string",
+                          "description": "Only guest creation/replay; never reads",
+                          "pattern": "^[A-Za-z0-9_-]{43}$"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "401": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "403": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "404": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "409": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "429": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "500": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "tags": [
+          "B06"
+        ],
+        "summary": "Read an owned order; overdue pending reservations expire on read",
+        "description": "NGN only; COD disabled. Customers use Bearer; guest creation uses X-Guest-Token, tracking/cancellation uses X-Order-Token. Admin routes require administrator Bearer. No payment confirmation or fulfilment transitions.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order snapshot with current lifecycle status and version. See B06.md for the complete snapshot and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "status",
+                        "version",
+                        "suborders",
+                        "policy",
+                        "totalMinor",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending_payment",
+                            "cancelled",
+                            "failed",
+                            "expired"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "suborders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "policy": {
+                          "type": "object"
+                        },
+                        "totalMinor": {
+                          "type": "integer"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "orderToken": {
+                          "type": "string",
+                          "description": "Only guest creation/replay; never reads",
+                          "pattern": "^[A-Za-z0-9_-]{43}$"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "401": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "403": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "404": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "409": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "429": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "500": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/status": {
+      "patch": {
+        "tags": [
+          "B06"
+        ],
+        "summary": "Cancel an owned unpaid order; only customer_request/cancelled allowed",
+        "description": "NGN only; COD disabled. Customers use Bearer; guest creation uses X-Guest-Token, tracking/cancellation uses X-Order-Token. Admin routes require administrator Bearer. No payment confirmation or fulfilment transitions.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "cancelled",
+                      "failed"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "customer_request",
+                      "administrative",
+                      "checkout_failure"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Order snapshot with current lifecycle status and version. See B06.md for the complete snapshot and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "status",
+                        "version",
+                        "suborders",
+                        "policy",
+                        "totalMinor",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending_payment",
+                            "cancelled",
+                            "failed",
+                            "expired"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "suborders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "policy": {
+                          "type": "object"
+                        },
+                        "totalMinor": {
+                          "type": "integer"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "orderToken": {
+                          "type": "string",
+                          "description": "Only guest creation/replay; never reads",
+                          "pattern": "^[A-Za-z0-9_-]{43}$"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "401": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "403": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "404": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "409": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "429": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "500": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/{id}": {
+      "get": {
+        "tags": [
+          "B06"
+        ],
+        "summary": "Administrator order inspection",
+        "description": "NGN only; COD disabled. Customers use Bearer; guest creation uses X-Guest-Token, tracking/cancellation uses X-Order-Token. Admin routes require administrator Bearer. No payment confirmation or fulfilment transitions.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Order snapshot with current lifecycle status and version. See B06.md for the complete snapshot and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "status",
+                        "version",
+                        "suborders",
+                        "policy",
+                        "totalMinor",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending_payment",
+                            "cancelled",
+                            "failed",
+                            "expired"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "suborders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "policy": {
+                          "type": "object"
+                        },
+                        "totalMinor": {
+                          "type": "integer"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "orderToken": {
+                          "type": "string",
+                          "description": "Only guest creation/replay; never reads",
+                          "pattern": "^[A-Za-z0-9_-]{43}$"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "401": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "403": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "404": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "409": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "429": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "500": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/orders/{id}/status": {
+      "patch": {
+        "tags": [
+          "B06"
+        ],
+        "summary": "Administrator unpaid cancellation or failure with stock release",
+        "description": "NGN only; COD disabled. Customers use Bearer; guest creation uses X-Guest-Token, tracking/cancellation uses X-Order-Token. Admin routes require administrator Bearer. No payment confirmation or fulfilment transitions.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "cancelled",
+                      "failed"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "customer_request",
+                      "administrative",
+                      "checkout_failure"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Order snapshot with current lifecycle status and version. See B06.md for the complete snapshot and retry semantics.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "status",
+                        "version",
+                        "suborders",
+                        "policy",
+                        "totalMinor",
+                        "expiresAt"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending_payment",
+                            "cancelled",
+                            "failed",
+                            "expired"
+                          ]
+                        },
+                        "version": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 4294967294
+                        },
+                        "suborders": {
+                          "type": "array",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "policy": {
+                          "type": "object"
+                        },
+                        "totalMinor": {
+                          "type": "integer"
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "orderToken": {
+                          "type": "string",
+                          "description": "Only guest creation/replay; never reads",
+                          "pattern": "^[A-Za-z0-9_-]{43}$"
+                        }
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/Meta"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "401": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "403": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "404": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "409": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "429": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "500": {
+            "description": "Safe error envelope; exact codes and meaning in B06.md"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -15177,6 +15896,11 @@
         "in": "header",
         "name": "X-Guest-Token",
         "description": "Owning guest credential. Cannot combine with Bearer; merge carries its guest credential in the body instead."
+      },
+      "OrderToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Order-Token"
       }
     }
   }
