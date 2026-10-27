@@ -1,0 +1,7 @@
+{
+  "mode": "Paystack test",
+  "status": "SKIPPED",
+  "networkCalls": 0,
+  "reason": "No Paystack test secret configured",
+  "liveAttempted": false
+}

@@ -1,0 +1,10 @@
+{
+  "engine": "XAMPP MariaDB 10.4",
+  "backupCreated": true,
+  "backupPrivate": true,
+  "backupPath": ".local/b07-backups/before-008-1793124234880.sql",
+  "migration": "008_payments_receipts and 009_payment_observations",
+  "migrationPassed": true,
+  "runtimeReadinessPassed": true,
+  "productionTouched": false
+}

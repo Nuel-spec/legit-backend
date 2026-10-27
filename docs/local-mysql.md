@@ -27,7 +27,7 @@ Database accounts:
 | --- | --- | --- |
 | legit_app | legit_hair_dev | SELECT only for B01 readiness |
 | legit_migrate | legit_hair_dev | CREATE, SELECT, INSERT |
-| legit_test | legit_hair_b01_test | CREATE, DROP, SELECT, INSERT, UPDATE, DELETE |
+| legit_test | legit_hair_b01_test | CREATE, DROP, SELECT, INSERT, UPDATE, DELETE, REFERENCES; ALTER only on orders and inventory_reservations for B07 migration 008 |
 
 The test account has no privileges on the development schema. Integration tests reset their two tables only in the disposable test schema. Local root credentials are solely for administrator operations and graceful shutdown; never use root in the Node service. More runtime/migration grants must be explicitly added when later milestones require them.
 

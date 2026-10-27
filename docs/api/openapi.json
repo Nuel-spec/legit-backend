@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Legit Hair Backend",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "B01 operational endpoints, B02 accounts and B03 seller onboarding with manual admin approval. Gmail adapter available; live delivery evidence pending. Dojah and identity collection deferred by owner. See B02.md and B03.md. B04 catalogue: admin publication, integer NGN, descriptive attributes and transactional stock. See B04.md. B05 baskets, explicit login merge and 15-minute Lagos delivery quotes; USD is indicative only. See B05.md."
   },
   "servers": [
@@ -15078,6 +15078,357 @@
           },
           "500": {
             "description": "Safe error envelope; exact codes and meaning in B06.md"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/initialize": {
+      "post": {
+        "tags": [
+          "B07"
+        ],
+        "summary": "Persist one order payment reference and initialize hosted NGN checkout",
+        "description": "NGN only. Fake mode is synthetic, never payment evidence. Real verification occurs on the server outside transactions. See B07.md for exact status, idempotency, review and receipt behavior.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  }
+                },
+                "required": [
+                  "orderId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Safe success envelope; exact fields in B07.md"
+          },
+          "400": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "401": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "403": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "404": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "409": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "413": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "429": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "500": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "503": {
+            "description": "Safe error envelope; codes in B07.md"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/verify": {
+      "post": {
+        "tags": [
+          "B07"
+        ],
+        "summary": "Verify owned reference on the server; callback status is never proof",
+        "description": "NGN only. Fake mode is synthetic, never payment evidence. Real verification occurs on the server outside transactions. See B07.md for exact status, idempotency, review and receipt behavior.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "orderId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9.=-]{8,80}$"
+                  }
+                },
+                "required": [
+                  "orderId",
+                  "reference"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Safe success envelope; exact fields in B07.md"
+          },
+          "400": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "401": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "403": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "404": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "409": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "413": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "429": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "500": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "503": {
+            "description": "Safe error envelope; codes in B07.md"
+          }
+        }
+      }
+    },
+    "/api/v1/payments/webhooks/paystack": {
+      "post": {
+        "tags": [
+          "B07"
+        ],
+        "summary": "Authenticate exact raw SHA512 payload; persist and acknowledge reconciliation work",
+        "description": "NGN only. Fake mode is synthetic, never payment evidence. Real verification occurs on the server outside transactions. See B07.md for exact status, idempotency, review and receipt behavior.",
+        "security": [],
+        "parameters": [
+          {
+            "name": "x-paystack-signature",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-fA-F0-9]{128}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "event",
+                  "data"
+                ],
+                "properties": {
+                  "event": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Safe success envelope; exact fields in B07.md"
+          },
+          "400": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "401": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "403": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "404": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "409": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "413": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "429": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "500": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "503": {
+            "description": "Safe error envelope; codes in B07.md"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/receipt": {
+      "get": {
+        "tags": [
+          "B07"
+        ],
+        "summary": "Download an owned immutable paid JSON receipt",
+        "description": "NGN only. Fake mode is synthetic, never payment evidence. Real verification occurs on the server outside transactions. See B07.md for exact status, idempotency, review and receipt behavior.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Safe success envelope; exact fields in B07.md"
+          },
+          "400": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "401": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "403": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "404": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "409": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "413": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "429": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "500": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "503": {
+            "description": "Safe error envelope; codes in B07.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/payments/review": {
+      "get": {
+        "tags": [
+          "B07"
+        ],
+        "summary": "Bounded administrator manual-review list with sanitized provider observations",
+        "description": "NGN only. Fake mode is synthetic, never payment evidence. Real verification occurs on the server outside transactions. See B07.md for exact status, idempotency, review and receipt behavior.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Safe success envelope; exact fields in B07.md"
+          },
+          "400": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "401": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "403": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "404": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "409": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "413": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "429": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "500": {
+            "description": "Safe error envelope; codes in B07.md"
+          },
+          "503": {
+            "description": "Safe error envelope; codes in B07.md"
           }
         }
       }

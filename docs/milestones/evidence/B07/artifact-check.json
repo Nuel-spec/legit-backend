@@ -1,0 +1,10 @@
+{
+  "checkedFiles": 62,
+  "privateValueLeaks": 0,
+  "populatedRuntimeExports": 0,
+  "brokenOpenapiReferences": 0,
+  "brokenSecurityReferences": 0,
+  "applied001Through007SchemaUnchanged": true,
+  "userPostmanWorkspaceExcluded": true,
+  "openapiVersion": "0.7.0"
+}

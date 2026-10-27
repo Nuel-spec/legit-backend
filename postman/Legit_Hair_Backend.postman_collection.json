@@ -7702,6 +7702,1372 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B07",
+      "item": [
+        {
+          "name": "Setup: login seller",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.seller@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07CustomerToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07OtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07AdminToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: customer basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP success',()=>pm.expect([200,201]).to.include(pm.response.code));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07BasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b07BasketVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: seller item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-setup-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b07BasketId}}\",\n  \"productId\": \"{{b07ProductId}}\",\n  \"quantity\": 1,\n  \"expectedVersion\": {{b07BasketVersion}},\n  \"expectedPriceMinor\": {{b07PriceMinor}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07BasketVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: fresh quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-setup-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b07BasketId}}\",\n  \"expectedVersion\": {{b07BasketVersion}},\n  \"optionId\": \"{{b07DeliveryOptionId}}\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07QuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: reserved order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-setup-order"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b07BasketId}}\",\n  \"quoteId\": \"{{b07QuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07OrderId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: unpaid receipt denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07OrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('RECEIPT_NOT_READY'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: initialize payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/initialize",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-payment-init"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07Reference',pm.response.json().data.reference);",
+                  "pm.test('Fake mode only',()=>pm.expect(pm.response.json().data.provider).to.eql('fake'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: replay initialization",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/initialize",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-payment-init"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same reference',()=>pm.expect(pm.response.json().data.reference).to.eql(pm.environment.get('b07Reference')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: changed initialization key denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/initialize",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-different-key"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other customer cannot verify",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07OtherToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\",\n  \"reference\": \"{{b07Reference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: callback tampering denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\",\n  \"reference\": \"{{b07Reference}}\",\n  \"status\": \"success\",\n  \"amountMinor\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: forged webhook denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhooks/paystack",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"charge.success\",\n  \"data\": {\n    \"reference\": \"{{b07Reference}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_WEBHOOK_SIGNATURE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: signed webhook schedules verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhooks/paystack",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"charge.success\",\n  \"data\": {\n    \"reference\": \"{{b07Reference}}\",\n    \"amount\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b07Crypto=require('crypto-js');",
+                  "const raw=pm.variables.replaceIn(pm.request.body.raw);",
+                  "pm.request.headers.upsert({key:'x-paystack-signature',value:b07Crypto.HmacSHA512(raw,'b07-public-synthetic-webhook-secret').toString()});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: duplicate webhook acknowledged",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhooks/paystack",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"charge.success\",\n  \"data\": {\n    \"reference\": \"{{b07Reference}}\",\n    \"amount\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b07Crypto=require('crypto-js');",
+                  "const raw=pm.variables.replaceIn(pm.request.body.raw);",
+                  "pm.request.headers.upsert({key:'x-paystack-signature',value:b07Crypto.HmacSHA512(raw,'b07-public-synthetic-webhook-secret').toString()});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: verify payment server-side",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\",\n  \"reference\": \"{{b07Reference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Paid',()=>pm.expect(pm.response.json().data.status).to.eql('paid'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: replay paid verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07OrderId}}\",\n  \"reference\": \"{{b07Reference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Still paid',()=>pm.expect(pm.response.json().data.status).to.eql('paid'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: download paid receipt",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07OrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Receipt attachment',()=>pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment'));",
+                  "pm.test('NGN receipt',()=>pm.expect(pm.response.json().data.currency).to.eql('NGN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other customer receipt denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07OrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: staff receipt override denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07OrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: paid cancellation denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07OrderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\",\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"customer_request\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_ORDER_TRANSITION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: guest basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07GuestBasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b07GuestToken',pm.response.json().data.guestToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: guest item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b07GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-guest-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b07GuestBasketId}}\",\n  \"productId\": \"{{b07ProductId}}\",\n  \"quantity\": 1,\n  \"expectedVersion\": 1,\n  \"expectedPriceMinor\": {{b07PriceMinor}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: guest quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b07GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-guest-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b07GuestBasketId}}\",\n  \"expectedVersion\": 2,\n  \"optionId\": \"{{b07DeliveryOptionId}}\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07GuestQuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: guest order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b07GuestToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-guest-order"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b07GuestBasketId}}\",\n  \"quoteId\": \"{{b07GuestQuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07GuestOrderId',pm.response.json().data.id);",
+                  "pm.environment.set('b07OrderToken',pm.response.json().data.orderToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: initialize guest payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/initialize",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b07OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b07-guest-init"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07GuestOrderId}}\",\n  \"email\": \"guest@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b07GuestReference',pm.response.json().data.reference);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: verify guest payment",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b07OrderToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b07GuestOrderId}}\",\n  \"reference\": \"{{b07GuestReference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Paid',()=>pm.expect(pm.response.json().data.status).to.eql('paid'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: guest receipt",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07GuestOrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "X-Order-Token",
+                "value": "{{b07OrderToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: customer cannot download guest receipt",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07GuestOrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: basket secret cannot download guest receipt",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07GuestOrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b07GuestToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: unauthenticated receipt denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b07GuestOrderId}}/receipt",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator review list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/payments/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: customer review list denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/payments/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B07 fake-provider flow; no real payment. Reuse valid logins and existing B05/B06 setup when manually testing retained MariaDB. Use current basket versions and stocked product/price variables. Tests and endpoints new to B07 are labelled. See docs/api/B07.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b07CustomerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

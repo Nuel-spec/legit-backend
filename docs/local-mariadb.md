@@ -35,3 +35,7 @@ During setup, MariaDB reported corrupt mysql.db data/index pages and could not g
 ## B06 additive migration - 27 October 2026
 
 A private logical backup was created under .local/b06-backups/ before migration 007_orders_reservations. Migration and runtime readiness passed using existing accounts, with no permission or root-password change. See docs/milestones/evidence/B06/mariadb-runtime.json. Run npm run orders:work beside the original development server to release persisted 15-minute unpaid reservations. Do not seed retained development data or drop active reservation tables; reconcile holds before code rollback. Separate MySQL 8.4 tests remain the compatibility evidence.
+
+## B07 additive migrations - 27 October 2026
+
+Private logical backup preceded migrations 008_payments_receipts and 009_payment_observations; migration/runtime readiness passed. The migration account needed ALTER only on orders and inventory_reservations; those two grants were added to the existing loopback migration account, with runtime grants and root password unchanged. Applied 001-007 SQL/checksums remain unchanged. See docs/milestones/evidence/B07/mariadb-runtime.json. ALTER may lock tables; stop writers and reconcile paid/provider/reservation state before rollback. Run payments:work with orders:work and email:work. Development fake mode is synthetic; real test/live keys are separate private configuration and not evidence of acceptance.
