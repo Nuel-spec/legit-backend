@@ -1,0 +1,169 @@
+
+
+  B08 refund contracts and exact reversals
+    √ reconciles cumulative integer allocation without floating point or over-allocation
+    √ normalizes uint64 refund IDs and validates provider fields
+    √ uses exact Paystack refund contract and reconciles merchant note rather than blindly posting twice
+    √ redacts provider failure and marks lifecycle email test mode without access secrets
+
+  B08 real MySQL fulfilment, returns and refund recovery
+    √ rejects unpaid fulfilment, delivery jumps and stale versions; derives coherent progress (152ms)
+    √ isolates owner, guest basket secret, staff and cross-seller operations through HTTP (193ms)
+    1) follows pickup states and prevents using shipment states for pickup
+    √ rejects premature/out-of-window returns and permits audited administrator exception (117ms)
+    √ deduplicates concurrent return requests and caps quantities across different keys (108ms)
+    2) approves partial then full fault refunds with exact delivery and commission reversals
+    3) does not refund outbound delivery on change of mind and restocks once after inspection
+    √ requires receipt inspection and refuses missing goods as a refund-ready return (91ms)
+    √ serializes cancellation with dispatch and restores consumed stock once on approval (92ms)
+    √ rejects cancellation after dispatch without restoring stock (71ms)
+    4) recovers lost provider response after service reconstruction without a second POST
+    5) leaves delayed/timeout refunds pending and reconciles once across concurrent workers
+    6) quarantines mismatched refund results without financial reversal
+    7) records provider failures without claiming success or retrying a new refund
+    8) makes network calls outside order locks and recovers expired submitting leases
+    9) refunds verified late payment once without a paid receipt or inventory resurrection
+    10) caps finance recovery at seller net reversal and records idempotent finance review
+    √ encrypts unique lifecycle notifications and sends them through the existing outbox (156ms)
+    √ retains additive migration recovery and disabled COD (135ms)
+
+
+  13 passing (13s)
+  10 failing
+
+  1) B08 real MySQL fulfilment, returns and refund recovery
+       follows pickup states and prevents using shipment states for pickup:
+     Error: Unknown column 'pickup_address' in 'field list'
+      at prepare (test\integration\fulfilment.test.ts:56:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (test\integration\fulfilment.test.ts:98:13)
+
+  2) B08 real MySQL fulfilment, returns and refund recovery
+       approves partial then full fault refunds with exact delivery and commission reversals:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+      + expected - actual
+
+      -false
+      +true
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:120:160)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  3) B08 real MySQL fulfilment, returns and refund recovery
+       does not refund outbound delivery on change of mind and restocks once after inspection:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:129:102)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  4) B08 real MySQL fulfilment, returns and refund recovery
+       recovers lost provider response after service reconstruction without a second POST:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:151:60)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  5) B08 real MySQL fulfilment, returns and refund recovery
+       leaves delayed/timeout refunds pending and reconciles once across concurrent workers:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:157:101)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  6) B08 real MySQL fulfilment, returns and refund recovery
+       quarantines mismatched refund results without financial reversal:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'approved'
+- 'review'
+
+      + expected - actual
+
+      -approved
+      +review
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:165:86)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  7) B08 real MySQL fulfilment, returns and refund recovery
+       records provider failures without claiming success or retrying a new refund:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'approved'
+- 'failed'
+
+      + expected - actual
+
+      -approved
+      +failed
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:170:60)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  8) B08 real MySQL fulfilment, returns and refund recovery
+       makes network calls outside order locks and recovers expired submitting leases:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:177:74)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  9) B08 real MySQL fulfilment, returns and refund recovery
+       refunds verified late payment once without a paid receipt or inventory resurrection:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:183:41)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  10) B08 real MySQL fulfilment, returns and refund recovery
+       caps finance recovery at seller net reversal and records idempotent finance review:
+     TypeError: Cannot read properties of undefined (reading 'refund_id')
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:187:82)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

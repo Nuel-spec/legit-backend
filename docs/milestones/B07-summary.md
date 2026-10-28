@@ -1,6 +1,6 @@
 # B07 Paystack payments and paid receipts closeout — 27 October 2026
 
-Status: READY_FOR_REVIEW; owner acceptance pending. B06 is ACCEPTED at 865001e and the owner supplied the B07 implementation prompt. Work is on feature/B07-paystack-payments, inheriting accepted unmerged B01–B06 history. No merge, deployment or B08 work is authorised.
+Status: ACCEPTED by explicit owner statement on 28 October 2026: "I accept B07; propose B08 policies for my approval". B06 is ACCEPTED at 865001e. B07 work is on feature/B07-paystack-payments, inheriting accepted unmerged B01–B06 history. Owner subsequently approved B08 policies; see B08-summary.md for that separately authorised milestone. No merge or deployment is authorised. Existing provider and production gates remain.
 
 28 October 2026 manual walkthrough update: owner stated "i am done with all 34 requests" after guided Postman testing. Recorded as owner-reported completion, not an independently captured full GUI assertion report or new automated assertion count. Explicit B07 acceptance remains pending. This does not establish Paystack provider, public webhook or Gmail delivery acceptance.
 

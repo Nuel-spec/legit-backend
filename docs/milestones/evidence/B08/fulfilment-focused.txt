@@ -1,0 +1,28 @@
+
+
+  B08 refund contracts and exact reversals
+    √ reconciles cumulative integer allocation without floating point or over-allocation
+    √ normalizes uint64 refund IDs and validates provider fields
+    √ uses exact Paystack refund contract and reconciles merchant note rather than blindly posting twice
+    √ redacts provider failure and marks lifecycle email test mode without access secrets
+
+  B08 real MySQL fulfilment, returns and refund recovery
+    1) "before all" hook for "rejects unpaid fulfilment, delivery jumps and stale versions; derives coherent progress"
+    2) "after all" hook for "retains additive migration recovery and disabled COD"
+
+
+  4 passing (62ms)
+  2 failing
+
+  1) B08 real MySQL fulfilment, returns and refund recovery
+       "before all" hook for "rejects unpaid fulfilment, delivery jumps and stale versions; derives coherent progress":
+     Error: connect ECONNREFUSED 127.0.0.1:3307
+      at assertMySQL (src\db\database.ts:13:29)
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:40:73)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  2) B08 real MySQL fulfilment, returns and refund recovery
+       "after all" hook for "retains additive migration recovery and disabled COD":
+     Error: connect ECONNREFUSED 127.0.0.1:3307
+      at Context.<anonymous> (test\integration\fulfilment.test.ts:50:68)
+      at process.processImmediate (node:internal/timers:534:21)

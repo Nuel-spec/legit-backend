@@ -9068,6 +9068,2283 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B08",
+      "item": [
+        {
+          "name": "Setup: login seller",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.seller@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08SellerToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08OtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b04.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08AdminToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08 guest basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08BasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b08BasketToken',pm.response.json().data.guestToken);",
+                  "pm.environment.set('b08BasketVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08 item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08BasketToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b08BasketId}}\",\n  \"productId\": \"{{b08ProductId}}\",\n  \"quantity\": 2,\n  \"expectedVersion\": {{b08BasketVersion}},\n  \"expectedPriceMinor\": {{b08PriceMinor}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08BasketVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08 quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08BasketToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b08BasketId}}\",\n  \"expectedVersion\": {{b08BasketVersion}},\n  \"optionId\": \"{{b08DeliveryOptionId}}\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08QuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08 order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08BasketToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-order"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b08BasketId}}\",\n  \"quoteId\": \"{{b08QuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08OrderId',pm.response.json().data.id);",
+                  "pm.environment.set('b08OrderToken',pm.response.json().data.orderToken);",
+                  "pm.environment.set('b08SuborderId',pm.response.json().data.suborders[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08 payment initialize",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/initialize",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-init"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b08OrderId}}\",\n  \"email\": \"guest@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08Reference',pm.response.json().data.reference);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08 payment verify",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b08OrderId}}\",\n  \"reference\": \"{{b08Reference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Paid',()=>pm.expect(pm.response.json().data.status==='paid').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: guest progress",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/fulfilment",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Paid progress',()=>pm.expect(pm.response.json().data.status==='paid').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other owner denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/fulfilment",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller list own portions",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: cross seller status denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/orders/{{b08SuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08OtherToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"processing\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"company_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: delivery jump denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/fulfilment/{{b08SuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"company_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_FULFILMENT_TRANSITION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: premature return denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-early-return"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('RETURN_NOT_DELIVERED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller processing",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/orders/{{b08SuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08SellerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"processing\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"seller_ready\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller shipment denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/seller/orders/{{b08SuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08SellerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\",\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"company_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: admin shipment",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/fulfilment/{{b08SuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shipped\",\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"company_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: shipped cancellation denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-late-cancel"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"cancellation\",\n  \"reason\": \"customer_request\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('CANCELLATION_CLOSED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: admin delivery",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/fulfilment/{{b08SuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"delivered\",\n  \"expectedVersion\": 3,\n  \"reasonCode\": \"company_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: partial return request",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-return-one"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08ReturnId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: identical return replay",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-return-one"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same request',()=>pm.expect(pm.response.json().data.id===pm.environment.get('b08ReturnId')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: excessive return denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-return-over"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('RETURN_QUANTITY_EXCEEDED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other customer return denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08OtherToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-other-return"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: customer approval denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08SellerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"eligible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: admin approves partial return",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"eligible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Approved',()=>pm.expect(pm.response.json().data.status==='approved').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: no refund before inspection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Awaiting inspection',()=>pm.expect(pm.response.json().data.status==='approved' && pm.response.json().data.refund===null).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: damaged inspection no restock",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/inspection",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 2,\n  \"disposition\": \"not_resellable\",\n  \"reasonCode\": \"damaged\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: repeated inspection denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/inspection",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 2,\n  \"disposition\": \"not_resellable\",\n  \"reasonCode\": \"damaged\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_RETURN_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: reconcile partial refund",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Refund succeeded',()=>pm.expect(pm.response.json().data.status==='succeeded').to.eql(true));",
+                  "pm.environment.set('b08RefundId',pm.response.json().data.refund.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: repeat refund reconciliation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same refund',()=>pm.expect(pm.response.json().data.refund.id===pm.environment.get('b08RefundId')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: remaining quantity return",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-return-two"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08SuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08ReturnTwoId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: approve remaining return",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnTwoId}}/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"eligible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: resellable inspection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnTwoId}}/inspection",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 2,\n  \"disposition\": \"resellable\",\n  \"reasonCode\": \"inspection_passed\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: remaining refund",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08ReturnTwoId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Succeeded',()=>pm.expect(pm.response.json().data.status==='succeeded').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: owner outcomes and audit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/fulfilment",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08OrderToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Both refunds complete',()=>pm.expect(pm.response.json().data.requests.length===2 && pm.response.json().data.requests.every(r=>r.status==='succeeded')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: admin return list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: unauthenticated progress denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/fulfilment",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: basket token progress denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08OrderId}}/fulfilment",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08BasketToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance recovery exceeds seller net denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/refunds/{{b08RefundId}}/recovery",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amountMinor\": 9007199254740991,\n  \"reason\": \"Synthetic prior payout finance review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('RECOVERY_LIMIT_EXCEEDED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance recovery recorded",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/refunds/{{b08RefundId}}/recovery",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amountMinor\": 1,\n  \"reason\": \"Synthetic prior payout finance review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance recovery replay",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/refunds/{{b08RefundId}}/recovery",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amountMinor\": 1,\n  \"reason\": \"Synthetic prior payout finance review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance recovery list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/refunds/recoveries",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Exact open recovery',()=>pm.expect(pm.response.json().data.totalOpenMinor==='1').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: customer recovery list denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/refunds/recoveries",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08Cancel guest basket",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08CancelBasketId',pm.response.json().data.id);",
+                  "pm.environment.set('b08CancelBasketToken',pm.response.json().data.guestToken);",
+                  "pm.environment.set('b08CancelBasketVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08Cancel item",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/baskets/items",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08CancelBasketToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08Cancel-item"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b08CancelBasketId}}\",\n  \"productId\": \"{{b08ProductId}}\",\n  \"quantity\": 1,\n  \"expectedVersion\": {{b08CancelBasketVersion}},\n  \"expectedPriceMinor\": {{b08PriceMinor}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08CancelBasketVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08Cancel quote",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/checkout/quotes",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08CancelBasketToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08Cancel-quote"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b08CancelBasketId}}\",\n  \"expectedVersion\": {{b08CancelBasketVersion}},\n  \"optionId\": \"{{b08DeliveryOptionId}}\",\n  \"address\": {\n    \"recipient\": \"Synthetic Buyer\",\n    \"phone\": \"+2348000000000\",\n    \"line1\": \"1 Synthetic Street\",\n    \"line2\": \"\",\n    \"city\": \"Ikeja\",\n    \"state\": \"Lagos\",\n    \"country\": \"NG\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08CancelQuoteId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08Cancel order",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Guest-Token",
+                "value": "{{b08CancelBasketToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08Cancel-order"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"basketId\": \"{{b08CancelBasketId}}\",\n  \"quoteId\": \"{{b08CancelQuoteId}}\",\n  \"paymentMethod\": \"online\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08CancelOrderId',pm.response.json().data.id);",
+                  "pm.environment.set('b08CancelOrderToken',pm.response.json().data.orderToken);",
+                  "pm.environment.set('b08CancelSuborderId',pm.response.json().data.suborders[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08Cancel payment initialize",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/initialize",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08CancelOrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08Cancel-init"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b08CancelOrderId}}\",\n  \"email\": \"guest@example.test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08CancelReference',pm.response.json().data.reference);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: b08Cancel payment verify",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/verify",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08CancelOrderToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b08CancelOrderId}}\",\n  \"reference\": \"{{b08CancelReference}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Paid',()=>pm.expect(pm.response.json().data.status==='paid').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: paid cancellation requested",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08CancelOrderId}}/returns",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08CancelOrderToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b08-cancel-request"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b08CancelSuborderId}}\",\n  \"kind\": \"cancellation\",\n  \"reason\": \"customer_request\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b08ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b08CancelReturnId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: approve cancellation",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08CancelReturnId}}/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"eligible\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: cancellation refund",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b08CancelReturnId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Cancellation refunded',()=>pm.expect(pm.response.json().data.status==='succeeded').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: cancelled portion cannot ship",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/fulfilment/{{b08CancelSuborderId}}/status",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b08AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"processing\",\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"company_update\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_FULFILMENT_TRANSITION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: cancelled owner progress",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/orders/{{b08CancelOrderId}}/fulfilment",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B08 approved seven-day returns; fake-only walkthrough. See docs/api/B08.md for retained MariaDB setup. IDs and credentials must come from the same order. Every request has its full route. No real refund/provider acceptance.",
+            "header": [
+              {
+                "key": "X-Order-Token",
+                "value": "{{b08CancelOrderToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Cancelled',()=>pm.expect(pm.response.json().data.status==='cancelled').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

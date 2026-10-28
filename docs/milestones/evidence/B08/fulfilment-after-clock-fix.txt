@@ -1,0 +1,31 @@
+
+
+  B08 refund contracts and exact reversals
+    √ reconciles cumulative integer allocation without floating point or over-allocation
+    √ normalizes uint64 refund IDs and validates provider fields
+    √ uses exact Paystack refund contract and reconciles merchant note rather than blindly posting twice
+    √ redacts provider failure and marks lifecycle email test mode without access secrets
+
+  B08 real MySQL fulfilment, returns and refund recovery
+    √ rejects unpaid fulfilment, delivery jumps and stale versions; derives coherent progress (122ms)
+    √ isolates owner, guest basket secret, staff and cross-seller operations through HTTP (199ms)
+    √ follows pickup states and prevents using shipment states for pickup (73ms)
+    √ rejects premature/out-of-window returns and permits audited administrator exception (132ms)
+    √ deduplicates concurrent return requests and caps quantities across different keys (139ms)
+    √ approves partial then full fault refunds with exact delivery and commission reversals (181ms)
+    √ does not refund outbound delivery on change of mind and restocks once after inspection (115ms)
+    √ requires receipt inspection and refuses missing goods as a refund-ready return (123ms)
+    √ serializes cancellation with dispatch and restores consumed stock once on approval (93ms)
+    √ rejects cancellation after dispatch without restoring stock (71ms)
+    √ recovers lost provider response after service reconstruction without a second POST (103ms)
+    √ leaves delayed/timeout refunds pending and reconciles once across concurrent workers (112ms)
+    √ quarantines mismatched refund results without financial reversal (100ms)
+    √ records provider failures without claiming success or retrying a new refund (88ms)
+    √ makes network calls outside order locks and recovers expired submitting leases (94ms)
+    √ refunds verified late payment once without a paid receipt or inventory resurrection (85ms)
+    √ caps finance recovery at seller net reversal and records idempotent finance review (89ms)
+    √ encrypts unique lifecycle notifications and sends them through the existing outbox (175ms)
+    √ retains additive migration recovery and disabled COD (118ms)
+
+
+  23 passing (13s)
