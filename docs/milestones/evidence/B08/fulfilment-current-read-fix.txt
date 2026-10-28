@@ -1,0 +1,39 @@
+
+
+  B08 refund contracts and exact reversals
+    √ reconciles cumulative integer allocation without floating point or over-allocation
+    √ normalizes uint64 refund IDs and validates provider fields
+    √ uses exact Paystack refund contract and reconciles merchant note rather than blindly posting twice
+    √ redacts provider failure and marks lifecycle email test mode without access secrets
+    √ preserves bare numeric uint64 transaction and refund IDs in Paystack JSON
+
+  B08 real MySQL fulfilment, returns and refund recovery
+    √ rejects unpaid fulfilment, delivery jumps and stale versions; derives coherent progress (137ms)
+    √ isolates owner, guest basket secret, staff and cross-seller operations through HTTP (191ms)
+    √ follows pickup states and prevents using shipment states for pickup (86ms)
+    √ rejects premature/out-of-window returns and permits audited administrator exception (115ms)
+    √ deduplicates concurrent return requests and caps quantities across different keys (104ms)
+    √ approves partial then full fault refunds with exact delivery and commission reversals (195ms)
+    √ does not refund outbound delivery on change of mind and restocks once after inspection (110ms)
+    √ requires receipt inspection and refuses missing goods as a refund-ready return (91ms)
+    √ serializes cancellation with dispatch and restores consumed stock once on approval (98ms)
+    √ rejects cancellation after dispatch without restoring stock (68ms)
+    √ recovers lost provider response after service reconstruction without a second POST (106ms)
+    √ leaves delayed/timeout refunds pending and reconciles once across concurrent workers (130ms)
+    √ quarantines mismatched refund results without financial reversal (83ms)
+    √ records provider failures without claiming success or retrying a new refund (85ms)
+    √ makes network calls outside order locks and recovers expired submitting leases (109ms)
+    √ refunds verified late payment once without a paid receipt or inventory resurrection (81ms)
+    √ caps finance recovery at seller net reversal and records idempotent finance review (91ms)
+    √ encrypts unique lifecycle notifications and sends them through the existing outbox (178ms)
+    √ retains additive migration recovery and disabled COD (122ms)
+    √ keeps approval valid after a timely request ages beyond the return window (87ms)
+    √ rolls back refund ledger/outbox persistence failure and recovers the same provider refund (101ms)
+    √ escalates unresolved refund after 72 hours with an audited owner-visible review state (101ms)
+    √ rejects amount injection, forged refund callbacks and revoked administrator sessions (93ms)
+    √ handles administrator failed delivery without falsely recording customer delivery or early restocking (102ms)
+    √ keeps mixed-seller progress incomplete until every portion completes and scopes seller lists (135ms)
+    √ serializes a real cancellation-request/dispatch race without both conflicting operations succeeding (64ms)
+
+
+  31 passing (16s)

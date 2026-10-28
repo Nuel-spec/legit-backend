@@ -1,6 +1,7 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
 import {z} from 'zod';
 import {AuthError} from '../auth/service.js';
+import {normalizeRefund,type RefundInput,type RefundProvider} from '../fulfilment/provider.js';
 
 export type ProviderMode='fake'|'paystack_test'|'paystack_live';
 export type InitializeInput={reference:string;orderId:string;amountMinor:number;email:string};
@@ -26,7 +27,7 @@ export function normalizeTransaction(input:unknown):VerifiedPayment{
   const orderId=metadata&&typeof metadata==='object'&&'orderId'in metadata&&typeof metadata.orderId==='string'?metadata.orderId:null;
   return {id:String(p.id),reference:p.reference,amountMinor:p.amount,currency:p.currency,status:p.status,domain:p.domain,orderId,email:p.customer.email.toLowerCase()};
 }
-export class PaystackProvider implements PaymentProvider {
+export class PaystackProvider implements PaymentProvider,RefundProvider {
   constructor(readonly mode:'paystack_test'|'paystack_live',private readonly secret:string,private readonly callbackUrl:string,
     private readonly request:typeof fetch=fetch){}
   authentic(raw:Buffer,signature:string|undefined){return verifySignature(this.secret,raw,signature);}
@@ -36,7 +37,7 @@ export class PaystackProvider implements PaymentProvider {
         ...(body?{body:JSON.stringify(body)}:{}),redirect:'error',signal:AbortSignal.timeout(10000)});
       const text=await response.text();if(text.length>262144)throw new Error('Oversized provider response');
       // Preserve unsigned 64-bit Paystack IDs without rounding through a JavaScript Number.
-      const value=JSON.parse(text.replace(/("id"\s*:\s*)(\d{16,})(?=\s*[,}])/g,'$1"$2"')) as {status?:boolean;data?:unknown};
+      const value=JSON.parse(text.replace(/("(?:id|transaction)"\s*:\s*)(\d{16,})(?=\s*[,}])/g,'$1"$2"')) as {status?:boolean;data?:unknown};
       if(!response.ok||value.status!==true)throw new Error('Provider unavailable');
       return value.data;
     }catch{throw new AuthError(503,'PAYMENT_PROVIDER_UNCERTAIN');}
@@ -51,4 +52,19 @@ export class PaystackProvider implements PaymentProvider {
     return {reference:value.reference,authorizationUrl:value.authorization_url};
   }
   async verify(reference:string){return normalizeTransaction(await this.call(`/transaction/verify/${encodeURIComponent(reference)}`));}
+  async createRefund(input:RefundInput){
+    return normalizeRefund(await this.call('/refund',{transaction:input.reference,amount:input.amountMinor,currency:'NGN',merchant_note:`LH-refund-${input.intentId}`}));
+  }
+  async findRefund(input:RefundInput,providerId:string|null){
+    if(providerId)return normalizeRefund(await this.call(`/refund/${encodeURIComponent(providerId)}`));
+    // No documented create idempotency key: reconcile a lost response by our merchant note, never repeat POST.
+    for(let page=1;page<=100;page++){
+      const list=z.array(z.unknown()).parse(await this.call(`/refund?transaction=${encodeURIComponent(input.transactionId)}&perPage=100&page=${page}`));
+      const matches=list.map(normalizeRefund).filter(r=>r.note===`LH-refund-${input.intentId}`);
+      if(matches.length>1)throw new AuthError(503,'REFUND_PROVIDER_UNCERTAIN');
+      if(matches[0])return matches[0];
+      if(list.length<100)return undefined;
+    }
+    throw new AuthError(503,'REFUND_PROVIDER_UNCERTAIN');
+  }
 }

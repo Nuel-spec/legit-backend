@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Legit Hair Backend",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "B01 operational endpoints, B02 accounts and B03 seller onboarding with manual admin approval. Gmail adapter available; live delivery evidence pending. Dojah and identity collection deferred by owner. See B02.md and B03.md. B04 catalogue: admin publication, integer NGN, descriptive attributes and transactional stock. See B04.md. B05 baskets, explicit login merge and 15-minute Lagos delivery quotes; USD is indicative only. See B05.md."
   },
   "servers": [
@@ -15429,6 +15429,1212 @@
           },
           "503": {
             "description": "Safe error envelope; codes in B07.md"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/fulfilment": {
+      "get": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Owner progress, return outcomes and audit",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/orders": {
+      "get": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Seller portions only",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/orders/{id}/status": {
+      "patch": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Seller processing/handoff only, id is suborderId",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "processing",
+                      "ready_for_handoff",
+                      "shipped",
+                      "delivered",
+                      "ready_for_pickup",
+                      "collected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "company_update",
+                      "seller_ready",
+                      "delivery_confirmed",
+                      "pickup_confirmed"
+                    ]
+                  },
+                  "estimate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "status",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/fulfilment/{id}/status": {
+      "patch": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Administrator fulfilment transition, id is suborderId",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "processing",
+                      "ready_for_handoff",
+                      "shipped",
+                      "delivered",
+                      "ready_for_pickup",
+                      "collected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "company_update",
+                      "seller_ready",
+                      "delivery_confirmed",
+                      "pickup_confirmed"
+                    ]
+                  },
+                  "estimate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "status",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/fulfilment/{id}": {
+      "get": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Administrator order progress",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/returns": {
+      "post": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Owner return or paid cancellation request",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          },
+          {
+            "OrderToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "suborderId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "return",
+                      "cancellation"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "change_of_mind",
+                      "wrong_item",
+                      "damaged",
+                      "defective",
+                      "misdescribed",
+                      "customer_request",
+                      "failed_delivery"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "productId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 99
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "exceptionReason": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "suborderId",
+                  "kind",
+                  "reason",
+                  "lines"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/returns/orders/{id}": {
+      "post": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Administrator exception request",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "suborderId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "return",
+                      "cancellation"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "change_of_mind",
+                      "wrong_item",
+                      "damaged",
+                      "defective",
+                      "misdescribed",
+                      "customer_request",
+                      "failed_delivery"
+                    ]
+                  },
+                  "lines": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "productId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 99
+                        }
+                      },
+                      "required": [
+                        "productId",
+                        "quantity"
+                      ]
+                    }
+                  },
+                  "exceptionReason": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "suborderId",
+                  "kind",
+                  "reason",
+                  "lines"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/returns": {
+      "get": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Administrator requests",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/returns/{id}/review": {
+      "patch": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Approve or reject request",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "eligible",
+                      "ineligible",
+                      "exception",
+                      "cancel_approved"
+                    ]
+                  }
+                },
+                "required": [
+                  "decision",
+                  "expectedVersion",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/returns/{id}/inspection": {
+      "post": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Record receipt inspection and inventory disposition",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "disposition": {
+                    "type": "string",
+                    "enum": [
+                      "resellable",
+                      "not_resellable"
+                    ]
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "inspection_passed",
+                      "damaged",
+                      "hygiene",
+                      "missing"
+                    ]
+                  }
+                },
+                "required": [
+                  "expectedVersion",
+                  "disposition",
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/returns/{id}/reconcile": {
+      "post": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Attempt one due refund reconciliation; does not override lease/backoff",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/refunds/orders/{id}/late": {
+      "post": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Approve verified late-payment refund without fulfilment",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "late_verified_payment"
+                    ]
+                  }
+                },
+                "required": [
+                  "reasonCode"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/refunds/{id}/recovery": {
+      "post": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Record already-paid seller net amount for finance review",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "amountMinor": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 5,
+                    "maxLength": 200
+                  }
+                },
+                "required": [
+                  "amountMinor",
+                  "reason"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/refunds/recoveries": {
+      "get": {
+        "tags": [
+          "B08"
+        ],
+        "summary": "Bounded administrator finance recovery review and exact total",
+        "description": "Approved B08 policy; seller status route id is a SUBORDER id. Order financial state stays paid; fulfilment is separate. See B08.md. Refund completion requires provider confirmation; no automatic resubmit after uncertainty.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; exact response in B08.md"
+          },
+          "400": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "401": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "403": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "404": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "409": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "413": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "429": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "500": {
+            "description": "Safe error envelope; error codes in B08.md"
+          },
+          "503": {
+            "description": "Safe error envelope; error codes in B08.md"
           }
         }
       }

@@ -1,0 +1,18 @@
+node : file:///C:/xampp/htdocs/legit-backend-development/.local/b08-local-migration.mjs:14
+At line:2 char:1
++ node .local/b08-local-migration.mjs *> docs/milestones/evidence/B08/m ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///C:/xamp...igration.mjs:14:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+if(dump.error||dump.status!==0||statSync(backup).size===0)throw new Error('Private backup failed; migration not
+attempted');
+                                                                ^
+
+Error: Private backup failed; migration not attempted
+    at file:///C:/xampp/htdocs/legit-backend-development/.local/b08-local-migration.mjs:14:65
+    at ModuleJob.run (node:internal/modules/esm/module_job:439:25)
+    at async node:internal/modules/esm/loader:643:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.19.0

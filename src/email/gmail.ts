@@ -9,6 +9,10 @@ export function gmailOptions(user: string, pass: string) {
     logger: false, debug: false, tls: { minVersion: 'TLSv1.2' as const } };
 }
 export function emailContent(message: EmailMessage) {
+  if(message.purpose==='order_update')return {
+    subject:`${message.provider==='paystack_live'?'':'[TEST] '}Legit Hair order update`,
+    text:`Order: ${message.orderId}\nUpdate: ${message.event}\nView details using your authenticated order access.`
+  };
   if(message.purpose==='receipt')return {
     subject:`${message.provider==='paystack_live'?'':'[TEST] '}Legit Hair payment receipt`,
     text:`Payment confirmed${message.provider==='fake'?' by the synthetic local adapter':message.provider==='paystack_test'?' in Paystack test mode':''}.\n`+

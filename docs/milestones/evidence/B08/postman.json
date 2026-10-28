@@ -1,0 +1,936 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B08 synthetic fake payments; no real provider acceptance; synthetic data only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 138,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 55,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Setup: login seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08 guest basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08 item",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08 quote",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08 order",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08 payment initialize",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08 payment verify",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Paid",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: guest progress",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Paid progress",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other owner denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller list own portions",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: cross seller status denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: delivery jump denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: premature return denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller processing",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller shipment denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: admin shipment",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: shipped cancellation denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: admin delivery",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: partial return request",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: identical return replay",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same request",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: excessive return denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other customer return denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer approval denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: admin approves partial return",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Approved",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: no refund before inspection",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Awaiting inspection",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: damaged inspection no restock",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: repeated inspection denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: reconcile partial refund",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Refund succeeded",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: repeat refund reconciliation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same refund",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: remaining quantity return",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: approve remaining return",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: resellable inspection",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: remaining refund",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Succeeded",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: owner outcomes and audit",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Both refunds complete",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: admin return list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: unauthenticated progress denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: basket token progress denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance recovery exceeds seller net denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance recovery recorded",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance recovery replay",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance recovery list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Exact open recovery",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer recovery list denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08Cancel guest basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08Cancel item",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08Cancel quote",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08Cancel order",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08Cancel payment initialize",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: b08Cancel payment verify",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Paid",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: paid cancellation requested",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: approve cancellation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: cancellation refund",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Cancellation refunded",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: cancelled portion cannot ship",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: cancelled owner progress",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Cancelled",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

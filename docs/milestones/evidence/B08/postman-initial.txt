@@ -1,0 +1,323 @@
+node : (node:20188) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At line:2 char:103
++ ... /index.js'; node scripts/verify-b08-postman.mjs *> docs/milestones/ev ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:20188) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Legit Hair Backend
+
+□ B08
+└ Setup: login seller
+  POST http://127.0.0.1:54490/api/v1/auth/login [200 OK, 1.18kB, 366ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login other
+  POST http://127.0.0.1:54490/api/v1/auth/login [200 OK, 1.18kB, 326ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login admin
+  POST http://127.0.0.1:54490/api/v1/auth/login [200 OK, 1.18kB, 329ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: b08 guest basket
+  POST http://127.0.0.1:54490/api/v1/baskets [201 Created, 1.18kB, 18ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08 item
+  POST http://127.0.0.1:54490/api/v1/baskets/items [200 OK, 1.21kB, 36ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: b08 quote
+  POST http://127.0.0.1:54490/api/v1/checkout/quotes [201 Created, 2.08kB, 37ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08 order
+  POST http://127.0.0.1:54490/api/v1/orders [201 Created, 3.61kB, 42ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08 payment initialize
+  POST http://127.0.0.1:54490/api/v1/payments/initialize [200 OK, 1.37kB, 32ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: b08 payment verify
+  POST http://127.0.0.1:54490/api/v1/payments/verify [200 OK, 1.36kB, 55ms]
+  √  HTTP 200
+  √  Request ID
+  √  Paid
+
+└ New: guest progress
+  GET http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/fulfilment [200 OK, 1.41kB, 26ms]
+  √  HTTP 200
+  √  Request ID
+  √  Paid progress
+
+└ New: other owner denied
+  GET http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/fulfilment [404 Not Found, 1.09kB, 22ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: seller list own portions
+  GET http://127.0.0.1:54490/api/v1/seller/orders [200 OK, 1.61kB, 29ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: cross seller status denied
+  PATCH http://127.0.0.1:54490/api/v1/seller/orders/e9d21b99-8e15-4791-acc1-b0ccd0979eef/status [404 Not Found, 1.09kB, 25ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: delivery jump denied
+  PATCH http://127.0.0.1:54490/api/v1/admin/fulfilment/e9d21b99-8e15-4791-acc1-b0ccd0979eef/status [409 Conflict, 1.11kB, 20ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: premature return denied
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [409 Conflict, 1.1kB, 25ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: seller processing
+  PATCH http://127.0.0.1:54490/api/v1/seller/orders/e9d21b99-8e15-4791-acc1-b0ccd0979eef/status [200 OK, 1.11kB, 20ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: seller shipment denied
+  PATCH http://127.0.0.1:54490/api/v1/seller/orders/e9d21b99-8e15-4791-acc1-b0ccd0979eef/status [403 Forbidden, 1.09kB, 21ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: admin shipment
+  PATCH http://127.0.0.1:54490/api/v1/admin/fulfilment/e9d21b99-8e15-4791-acc1-b0ccd0979eef/status [200 OK, 1.11kB, 22ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: shipped cancellation denied
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [409 Conflict, 1.1kB, 16ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: admin delivery
+  PATCH http://127.0.0.1:54490/api/v1/admin/fulfilment/e9d21b99-8e15-4791-acc1-b0ccd0979eef/status [200 OK, 1.11kB, 17ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: partial return request
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [201 Created, 1.32kB, 23ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: identical return replay
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [201 Created, 1.32kB, 16ms]
+  √  HTTP 201
+  √  Request ID
+  √  Same request
+
+└ New: excessive return denied
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [409 Conflict, 1.11kB, 16ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: other customer return denied
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [404 Not Found, 1.09kB, 19ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: customer approval denied
+  PATCH http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/review [403 Forbidden, 1.09kB, 11ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: admin approves partial return
+  PATCH http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/review [200 OK, 1.33kB, 28ms]
+  √  HTTP 200
+  √  Request ID
+  √  Approved
+
+└ New: no refund before inspection
+  POST http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/reconcile [200 OK, 1.35kB, 27ms]
+  √  HTTP 200
+  √  Request ID
+  √  Awaiting inspection
+
+└ New: damaged inspection no restock
+  POST http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/inspection [200 OK, 1.34kB, 27ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: repeated inspection denied
+  POST http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/inspection [409 Conflict, 1.1kB, 12ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: reconcile partial refund
+  POST http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/reconcile [200 OK, 1.43kB, 40ms]
+  √  HTTP 200
+  √  Request ID
+  √  Refund succeeded
+
+└ New: repeat refund reconciliation
+  POST http://127.0.0.1:54490/api/v1/admin/returns/5c295af1-8fac-40b1-a2fb-57b0920aba99/reconcile [200 OK, 1.43kB, 17ms]
+  √  HTTP 200
+  √  Request ID
+  √  Same refund
+
+└ New: remaining quantity return
+  POST http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/returns [201 Created, 1.32kB, 22ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: approve remaining return
+  PATCH http://127.0.0.1:54490/api/v1/admin/returns/2349bed6-2e0f-4d9e-8220-be39f5134480/review [200 OK, 1.33kB, 22ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: resellable inspection
+  POST http://127.0.0.1:54490/api/v1/admin/returns/2349bed6-2e0f-4d9e-8220-be39f5134480/inspection [200 OK, 1.34kB, 27ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: remaining refund
+  POST http://127.0.0.1:54490/api/v1/admin/returns/2349bed6-2e0f-4d9e-8220-be39f5134480/reconcile [200 OK, 1.43kB, 32ms]
+  √  HTTP 200
+  √  Request ID
+  √  Succeeded
+
+└ New: owner outcomes and audit
+  GET http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/fulfilment [200 OK, 4.51kB, 11ms]
+  √  HTTP 200
+  √  Request ID
+  √  Both refunds complete
+
+└ New: admin return list
+  GET http://127.0.0.1:54490/api/v1/admin/returns [200 OK, 1.68kB, 11ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: unauthenticated progress denied
+  GET http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/fulfilment [401 Unauthorized, 1.1kB, 3ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: basket token progress denied
+  GET http://127.0.0.1:54490/api/v1/orders/852c468d-06ac-48c3-b7f2-779d97ae0d49/fulfilment [401 Unauthorized, 1.1kB, 6ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: finance recovery exceeds seller net denied
+  POST http://127.0.0.1:54490/api/v1/admin/refunds/4297d118-9ff5-4d34-96ea-894fe31ad169/recovery [409 Conflict, 1.11kB, 28ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: finance recovery recorded
+  POST http://127.0.0.1:54490/api/v1/admin/refunds/4297d118-9ff5-4d34-96ea-894fe31ad169/recovery [201 Created, 1.11kB, 30ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: finance recovery replay
+  POST http://127.0.0.1:54490/api/v1/admin/refunds/4297d118-9ff5-4d34-96ea-894fe31ad169/recovery [201 Created, 1.11kB, 16ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08Cancel guest basket
+  POST http://127.0.0.1:54490/api/v1/baskets [201 Created, 1.18kB, 23ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08Cancel item
+  POST http://127.0.0.1:54490/api/v1/baskets/items [200 OK, 1.21kB, 22ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: b08Cancel quote
+  POST http://127.0.0.1:54490/api/v1/checkout/quotes [201 Created, 2.08kB, 31ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08Cancel order
+  POST http://127.0.0.1:54490/api/v1/orders [201 Created, 3.61kB, 29ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: b08Cancel payment initialize
+  POST http://127.0.0.1:54490/api/v1/payments/initialize [200 OK, 1.37kB, 33ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: b08Cancel payment verify
+  POST http://127.0.0.1:54490/api/v1/payments/verify [200 OK, 1.36kB, 33ms]
+  √  HTTP 200
+  √  Request ID
+  √  Paid
+
+└ New: paid cancellation requested
+  POST http://127.0.0.1:54490/api/v1/orders/9411246e-9916-4442-b81c-0704bb7872cd/returns [201 Created, 1.33kB, 34ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: approve cancellation
+  PATCH http://127.0.0.1:54490/api/v1/admin/returns/a81d621d-1bf4-429f-9adb-7f47dd0a356e/review [200 OK, 1.35kB, 46ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: cancellation refund
+  POST http://127.0.0.1:54490/api/v1/admin/returns/a81d621d-1bf4-429f-9adb-7f47dd0a356e/reconcile [200 OK, 1.44kB, 37ms]
+  √  HTTP 200
+  √  Request ID
+  √  Cancellation refunded
+
+└ New: cancelled portion cannot ship
+  PATCH http://127.0.0.1:54490/api/v1/admin/fulfilment/3c098833-43dc-498c-a13a-25d079e780c2/status [409 Conflict, 1.11kB, 18ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: cancelled owner progress
+  GET http://127.0.0.1:54490/api/v1/orders/9411246e-9916-4442-b81c-0704bb7872cd/fulfilment [200 OK, 2.43kB, 19ms]
+  √  HTTP 200
+  √  Request ID
+  √  Cancelled
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                53 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                53 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               132 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 6.9s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 26.08kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 42ms [min: 3ms, max: 366ms, s.d.: 73ms] │
+└────────────────────────────────────────────────────────────────┘

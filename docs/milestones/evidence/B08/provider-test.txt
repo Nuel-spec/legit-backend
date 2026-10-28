@@ -1,0 +1,5 @@
+
+> legit-hair-backend@0.1.0 test:paystack:refund
+> node scripts/verify-paystack-refund-provider.mjs
+
+{"mode":"Paystack refund test","status":"SKIPPED","networkCalls":0,"reason":"No Paystack test secret configured","liveAttempted":false}
