@@ -7,6 +7,10 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 ## Current milestone
 
+28 October 2026: owner reported completion of all 34 B07 manual Postman requests after the guided walkthrough. This is owner-reported completion, not an independently captured full GUI assertion report. B07 remains READY_FOR_REVIEW pending explicit owner acceptance. Paystack test/public webhook/Gmail/live/production gates remain; no merge, deployment or B08 implementation is authorised.
+
+27 October 2026 B07 closeout: owner-authorised online NGN initialization/server verification, signed raw webhooks, persistent reconciliation, paid reservation consumption, capture ledger, receipts, encrypted email outbox and manual-review observations implemented. COD remains disabled. Lint/typecheck/build passed; 166 automated tests (41 unit, 7 API, 118 real MySQL), 34 Postman requests/87 assertions and six worker-process checks passed. Local MariaDB backup/migrations 008/009/runtime readiness passed; ALTER grants limited to the two affected tables for existing migration/test accounts. No Paystack test key: provider acceptance SKIPPED, zero calls; public webhook/Gmail/live/production gates remain. B07 is READY_FOR_REVIEW; owner acceptance, merge/deployment and B08 authorisation pending. See docs/milestones/B07-summary.md.
+
 27 October 2026: owner explicitly stated "I accept B06" and authorised pushing to GitHub after reporting completion of the manual Postman walkthrough on XAMPP MariaDB and resolution of request 31 guest tracking. B06 is ACCEPTED. Manual completion is owner-reported, not a newly captured full GUI assertion report. Existing production/provider and commercial-policy gates remain. No merge, deployment or B07 implementation is authorised.
 
 27 October 2026 B06 closeout: owner-approved 15-minute unpaid reservations and no COD implemented; delegated development commission set to 10% seller item value excluding delivery, zero company commission. Atomic order/suborder/snapshot/idempotency and guest tracking, versioned unpaid cancellation/failure and restart-safe release worker complete. Lint/typecheck/build passed; 141 automated tests (35 unit, 7 API, 99 real MySQL), 32 Postman requests/79 assertions and five compiled worker-process checks passed. Private local MariaDB backup, migration 007 and runtime readiness passed. B06 is READY_FOR_REVIEW; acceptance, merge/deployment and B07 authorisation pending. Commercial commission/fee review and inherited gates remain. See docs/milestones/B06-summary.md.
@@ -21,8 +25,8 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 26 October 2026: owner reported completion of B04 manual Postman testing, accepted B04 by stating they are done with B04, and explicitly authorised pushing to GitHub. B04 is ACCEPTED. This is owner-reported GUI completion, not an independently captured manual assertion report. No merge, deployment or B05 implementation authorised; existing production/provider gates remain.
 Owner explicitly accepted B01 and authorised B02 in chat on 16 October 2026. B01 is ACCEPTED. Historical notes below retain their original context; no merge authorised.
-CURRENT_MILESTONE: B06
-STATUS: ACCEPTED
+CURRENT_MILESTONE: B07
+STATUS: READY_FOR_REVIEW
 24 October 2026 B04 closeout: catalogue/stock/admin-publication/upload scope locally verified. Lint/typecheck/build passed; 85 automated tests (23 unit, 7 API, 55 real MySQL), 41 Postman requests/105 assertions passed. Migration 004 applied locally to MariaDB; production object storage/capacity and existing live-provider gates remain. B04 acceptance/merge/B05 authorisation remain pending. See docs/milestones/B04-summary.md.
 24 October 2026: owner authorised B04 by supplying its implementation prompt and selected administrator-only product publication. B03 remains ACCEPTED, Dojah deferred. B04 proceeds only on its feature branch; no merge authorised.
 24 October 2026: owner explicitly stated "I accept B03". B03 is ACCEPTED with Dojah/identity collection still deferred. No merge or B04 authorisation was given; B04 remains NOT_STARTED. Acceptance does not create new provider or manual test evidence.
@@ -33,7 +37,7 @@ STATUS: ACCEPTED
 B02 local verification on 16 October 2026: 42 Mocha tests passed (12 unit, 7 API, 23 real MySQL), 33 Postman requests/113 assertions passed, and 10 actual-process MariaDB/fake-mail checks passed. Gmail amendment passed 46 automated tests. Production integration remains a documented gate. B02 accepted 23 October; B03 authorised with Dojah deferred. No merge authorised.
 Startup logging amendment verified on 15 October 2026: 21 regression tests and 2 real-process startup smoke cases passed; see docs/milestones/evidence/B01/2026-10-15-startup-log/.
 Historical B01 amendment, 15 October 2026: owner-requested XAMPP MariaDB development passed 21 tests including 6 real MySQL compatibility tests and 24 MariaDB-backed Postman assertions. GitHub CI run 38809716073 passed. Approved MariaDB system-table repair and permission-row loss are documented in docs/local-mariadb.md. B01 acceptance was subsequently received on 16 October 2026.
-B02, B03, B04 and B05 are ACCEPTED; B06 is ACCEPTED; B07–B12 remain NOT_STARTED. No implementation or tests were performed when the original planning pack was created.
+B02, B03, B04, B05 and B06 are ACCEPTED; B07 is READY_FOR_REVIEW; B08–B12 remain NOT_STARTED. No implementation or tests were performed when the original planning pack was created.
 
 ## Decisions before dependent implementation
 Record choices in docs/decisions/: Dojah identity check and consent text; seller approval policy; commission basis and rate; return window and earnings hold duration; delivery zone charges and mixed seller allocation; COD eligibility and collection reconciliation; provider accounts and email sender; hosting region, budget and domain ownership. Do independent local work while these are unresolved; do not silently invent business policy or label dependent behaviour accepted.

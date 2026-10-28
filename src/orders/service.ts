@@ -9,7 +9,7 @@ import { commissionMinor, orderPolicy, trackingToken } from './policy.js';
 import type { CreateOrderInput, TransitionInput } from './validation.js';
 
 export type OrderActor = {principal:Principal;orderToken?:never}|{principal?:never;orderToken:string};
-type OrderRow = {id:string;user_id:string|null;guest_token_hash:string|null;status:string;version:number;snapshot:string};
+export type OrderRow = {id:string;user_id:string|null;guest_token_hash:string|null;status:string;version:number;snapshot:string};
 
 export class OrderService {
   constructor(readonly repository:BasketRepository) {}
@@ -76,7 +76,7 @@ export class OrderService {
     return actor.guestToken?{...receipt,orderToken:trackingToken(actor.guestToken,String(receipt.id))}:receipt;
   }
 
-  private async owned(db:Connection,actor:OrderActor,id:string,admin=false):Promise<OrderRow>{
+  async owned(db:Connection,actor:OrderActor,id:string,admin=false):Promise<OrderRow>{
     if(actor.principal) await this.repository.authorize(db,actor.principal,admin?['administrator']:['customer']);
     else if(admin) throw new AuthError(401,'UNAUTHENTICATED');
     const row=(await rows(db,'SELECT id,user_id,guest_token_hash,status,version,snapshot FROM orders WHERE id=? FOR UPDATE',[id]))[0];
@@ -113,7 +113,7 @@ export class OrderService {
     await db.execute('INSERT INTO order_events(id,order_id,event_code,actor_id,order_version) VALUES (?,?,?,?,?)',[randomUUID(),id,code,actorId,version]);
   }
 
-  private async expireLocked(db:Connection,row:OrderRow){
+  async expireLocked(db:Connection,row:OrderRow){
     if(row.status!=='pending_payment')return false;
     const due=(await rows(db,'SELECT expires_at<=UTC_TIMESTAMP(6) AS due FROM orders WHERE id=?',[row.id]))[0];
     if(!Number(due?.due))return false;

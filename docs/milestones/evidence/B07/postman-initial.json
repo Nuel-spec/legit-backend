@@ -1,0 +1,621 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B07 synthetic fake payments; no real provider acceptance; synthetic data only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 34,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 36,
+      "pending": 0,
+      "failed": 2
+    },
+    "prerequests": {
+      "total": 34,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 34,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 34,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 87,
+      "pending": 0,
+      "failed": 2
+    },
+    "testScripts": {
+      "total": 34,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 2
+    }
+  },
+  "failures": [
+    {
+      "name": "SyntaxError"
+    },
+    {
+      "test": "HTTP 200",
+      "name": "AssertionError"
+    },
+    {
+      "name": "SyntaxError"
+    },
+    {
+      "test": "HTTP 200",
+      "name": "AssertionError"
+    }
+  ],
+  "executions": [
+    {
+      "name": "Setup: login seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: customer basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP success",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: seller item",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: fresh quote",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: reserved order",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: unpaid receipt denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: initialize payment",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Fake mode only",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: replay initialization",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same reference",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: changed initialization key denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other customer cannot verify",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: callback tampering denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: forged webhook denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: signed webhook schedules verification",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": false
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: duplicate webhook acknowledged",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": false
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: verify payment server-side",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Paid",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: replay paid verification",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Still paid",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: download paid receipt",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Receipt attachment",
+          "passed": true
+        },
+        {
+          "name": "NGN receipt",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other customer receipt denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: staff receipt override denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: paid cancellation denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: guest basket",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: guest item",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: guest quote",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: guest order",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: initialize guest payment",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: verify guest payment",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Paid",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: guest receipt",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer cannot download guest receipt",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: basket secret cannot download guest receipt",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: unauthenticated receipt denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator review list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer review list denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

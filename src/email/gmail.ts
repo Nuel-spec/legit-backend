@@ -9,6 +9,13 @@ export function gmailOptions(user: string, pass: string) {
     logger: false, debug: false, tls: { minVersion: 'TLSv1.2' as const } };
 }
 export function emailContent(message: EmailMessage) {
+  if(message.purpose==='receipt')return {
+    subject:`${message.provider==='paystack_live'?'':'[TEST] '}Legit Hair payment receipt`,
+    text:`Payment confirmed${message.provider==='fake'?' by the synthetic local adapter':message.provider==='paystack_test'?' in Paystack test mode':''}.\n`+
+      `Order: ${message.orderId}\nReceipt: ${message.receiptId}\nReference: ${message.reference}\n`+
+      `Total: NGN ${(BigInt(message.totalMinor)/100n).toString()}.${(BigInt(message.totalMinor)%100n).toString().padStart(2,'0')}\n`+
+      'Your receipt is available through authenticated order tracking. No payment card or tracking secret is included in this email.'
+  };
   const verify = message.purpose === 'verify';
   return {
     subject: verify ? 'Verify your Legit Hair email address' : 'Reset your Legit Hair password',
