@@ -1,5 +1,9 @@
 # Backend milestone tracker
 
+28 October 2026: owner explicitly accepted B08 ("i accept it") after reporting completion of all 55 manual Postman requests. B08 is ACCEPTED; manual completion remains owner-reported, not an independent GUI assertion report. Provider/production gates remain. No merge/deployment/B09 implementation authorised.
+
+28 October 2026: owner reported completion of all 55 B08 manual Postman requests. Recorded as owner-reported completion, not independently captured GUI assertions or provider acceptance. B08 remains READY_FOR_REVIEW pending explicit acceptance; inherited provider/production gates remain. No merge/deployment/B09 authorised.
+
 28 October 2026 B08 closeout: READY_FOR_REVIEW under approved policies. Fulfilment/returns/inspection/cancellation and persistent capped NGN refund/reversal/finance-observation flows implemented; COD disabled. Lint/typecheck/build, 197 tests (46 unit/7 API/144 MySQL), 55 Postman requests/138 assertions and seven process checks passed. Private local MariaDB backup/010/readiness passed. Paystack refund acceptance skipped without test key; public webhook/Gmail/production gates remain. Owner acceptance, merge/deployment and B09 pending. See milestones/B08-summary.md.
 
 28 October 2026: owner explicitly accepted B07 and requested B08 policies for approval. B07 is ACCEPTED; B08 policy decisions remain pending. Existing provider/production gates remain; no merge or deployment authorised.
@@ -47,7 +51,7 @@ Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL com
 | B05 | Baskets and delivery quotations | ACCEPTED | B04 accepted; B05 policy choices approved. Full amended scope: 122 tests, 59 Postman requests/158 assertions and local MariaDB migrations passed. Owner acceptance received 27 October 2026; sample coverage/pickup and inherited release gates remain. See milestones/B05-summary.md. |
 | B06 | Orders and inventory reservations | ACCEPTED | B05 accepted; owner approved 15-minute release, delegated development commission, disabled COD. 141 tests, 32 Postman requests/79 assertions, five process checks and local MariaDB migration passed. Owner acceptance received 27 October 2026; B07 authorisation pending. |
 | B07 | Paystack payments and paid receipts | ACCEPTED | Owner explicitly accepted 28 October 2026 after reporting all 34 manual requests complete. Existing 166 tests, 87 Postman assertions, six process checks and MariaDB 008/009 evidence unchanged. Provider test/public webhook/Gmail/production gates remain. |
-| B08 | Fulfilment returns and refunds | READY_FOR_REVIEW | B07 accepted; B08 policies approved. 197 tests, 55 Postman requests/138 assertions, seven process checks and local MariaDB 010/readiness passed. Provider/public webhook/Gmail/production and owner acceptance gates remain; COD disabled. |
+| B08 | Fulfilment returns and refunds | ACCEPTED | Owner explicitly accepted 28 October 2026 after reporting all 55 manual requests complete. Existing 197 tests, 138 Postman assertions, seven process checks and MariaDB 010/readiness evidence unchanged. Provider/public webhook/Gmail/production gates remain; COD disabled. |
 | B09 | Seller earnings and payouts | NOT_STARTED | Requires B08 acceptance, new authorisation and approved commission/hold/payout/finance-recovery rules. |
 | B10 | Reviews merchandising and reporting | NOT_STARTED | B09 accepted. |
 | B11 | Realtime support and notifications | NOT_STARTED | B10 accepted; support and sender setup approved. |

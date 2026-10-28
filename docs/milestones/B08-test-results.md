@@ -1,6 +1,8 @@
 # B08 executed results — 28 October 2026
 
-Status READY_FOR_REVIEW; not accepted. B07 explicitly accepted; B08 policies explicitly approved. Synthetic fixtures only. No live/provider transaction, public webhook or Gmail lifecycle delivery is established by these checks.
+Status ACCEPTED by explicit owner statement on 28 October 2026 after owner-reported completion of all 55 manual requests. Acceptance adds no new automated/provider or independent GUI assertion evidence. B07 explicitly accepted; B08 policies explicitly approved. Synthetic fixtures only. No live/provider transaction, public webhook or Gmail lifecycle delivery is established by these checks.
+
+Manual walkthrough update, 28 October 2026: owner reported completion of all 55 B08 Postman requests. Recorded as owner-reported completion; no full GUI assertion export was captured and no additional automated checks were executed for this documentation update. Explicit milestone acceptance and provider/public webhook/Gmail acceptance remain separate and pending.
 
 | Executed command/check | Result | evidence/B08/ |
 | --- | --- | --- |

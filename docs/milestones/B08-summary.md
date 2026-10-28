@@ -1,6 +1,8 @@
 # B08 fulfilment, returns and refunds closeout — 28 October 2026
 
-Status: READY_FOR_REVIEW; owner acceptance pending. Owner explicitly accepted B07 and approved the proposed B08 policies in chat. Branch: feature/B08-fulfilment-returns-refunds. No merge/deployment/B09 implementation authorised.
+Status: ACCEPTED by explicit owner statement "i accept it" on 28 October 2026, in response to the B08 acceptance request after owner-reported completion of all 55 manual requests. Owner previously accepted B07 and approved B08 policies. Branch: feature/B08-fulfilment-returns-refunds. Acceptance adds no provider or independent GUI assertion evidence. No merge/deployment/B09 implementation authorised; existing provider/production gates remain.
+
+Manual walkthrough update, 28 October 2026: owner stated "I am done with all 55 requests" after the guided B08 Postman walkthrough. This is owner-reported completion, not a captured full GUI assertion report or new automated/provider evidence. Explicit B08 acceptance remains pending; Paystack/public webhook/Gmail/production gates are unchanged.
 
 Completed: seller-scoped processing/handoff and administrator company delivery/pickup transitions, coherent parent progress, revised Lagos estimates, protected customer/guest progress/outcomes/audit, seven-day line/quantity returns and audited administrator exceptions. Paid cancellations require review, reject after dispatch and restore confirmed unshipped stock once. Administrator failed-delivery returns require receipt inspection without falsely recording customer delivery. Physical inspection independently controls restocking; refunds alone do not restore stock. COD remains disabled under owner amendment; no cash collection or payable COD funds are enabled.
 
