@@ -26,7 +26,10 @@
     "orders:work": "tsx src/orders/cli.ts --watch",
     "payments:drain": "tsx src/payments/cli.ts",
     "payments:work": "tsx src/payments/cli.ts --watch",
-    "test:paystack": "node scripts/verify-paystack-provider.mjs"
+    "test:paystack": "node scripts/verify-paystack-provider.mjs",
+    "refunds:drain": "tsx src/fulfilment/cli.ts",
+    "refunds:work": "tsx src/fulfilment/cli.ts --watch",
+    "test:paystack:refund": "node scripts/verify-paystack-refund-provider.mjs"
   },
   "dependencies": {
     "dotenv": "18.0.7",

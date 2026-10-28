@@ -1,4 +1,5 @@
 import {paymentCleanup} from '../payments/schema.js';
+import {fulfilmentCleanup} from '../fulfilment/schema.js';
 export const orderTables = [
   `CREATE TABLE IF NOT EXISTS orders (
     id CHAR(36) PRIMARY KEY, basket_id CHAR(36) NOT NULL, quote_id CHAR(36) NOT NULL UNIQUE,
@@ -37,4 +38,4 @@ export const orderTables = [
     UNIQUE(order_id,order_version), FOREIGN KEY(order_id) REFERENCES orders(id), FOREIGN KEY(actor_id) REFERENCES users(id)
   ) ENGINE=InnoDB`
 ];
-export const orderCleanup = [...paymentCleanup,'order_events','inventory_reservations','order_lines','order_suborders','orders'];
+export const orderCleanup = [...fulfilmentCleanup,...paymentCleanup,'order_events','inventory_reservations','order_lines','order_suborders','orders'];

@@ -13,6 +13,7 @@ import { basketCleanup } from '../baskets/schema.js';
 import { seedBasketFixtures } from '../baskets/fixtures.js';
 import { orderTables } from '../orders/schema.js';
 import { paymentTables,paymentObservationTables } from '../payments/schema.js';
+import {fulfilmentTables} from '../fulfilment/schema.js';
 
 // Applied B01 SQL and checksum remain immutable.
 export const migrationSql = 'CREATE TABLE IF NOT EXISTS foundation_metadata (id TINYINT UNSIGNED PRIMARY KEY, schema_version VARCHAR(32) NOT NULL) ENGINE=InnoDB';
@@ -27,7 +28,8 @@ export const migrations = [
   { id: '006_basket_checkout', checksum: createHash('sha256').update(checkoutTables.join('\n')).digest('hex'), statements: checkoutTables },
   { id: '007_orders_reservations', checksum: createHash('sha256').update(orderTables.join('\n')).digest('hex'), statements: orderTables },
   { id: '008_payments_receipts', checksum: createHash('sha256').update(paymentTables.join('\n')).digest('hex'), statements: paymentTables },
-  { id: '009_payment_observations', checksum: createHash('sha256').update(paymentObservationTables.join('\n')).digest('hex'), statements: paymentObservationTables }
+  { id: '009_payment_observations', checksum: createHash('sha256').update(paymentObservationTables.join('\n')).digest('hex'), statements: paymentObservationTables },
+  { id: '010_fulfilment_refunds', checksum: createHash('sha256').update(fulfilmentTables.join('\n')).digest('hex'), statements: fulfilmentTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);
