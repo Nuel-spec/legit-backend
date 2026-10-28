@@ -1,5 +1,7 @@
 # Backend milestone tracker
 
+28 October 2026: owner reported completion of all 34 B07 manual Postman requests. Completion is owner-reported, not a new independently captured GUI assertion report. B07 remains READY_FOR_REVIEW pending explicit acceptance; provider and production gates remain. No merge, deployment or B08 implementation authorised.
+
 27 October 2026 B07: owner authorised payments/paid receipts after accepting B06. READY_FOR_REVIEW: server NGN verification, signed raw webhook reconciliation, atomic paid stock/ledger/receipt/outbox/popularity and flagged manual review complete. Lint/typecheck/build, 166 tests (41 unit/7 API/118 MySQL), 34 Postman requests/87 assertions and six process checks passed; private MariaDB backup/008/009/readiness passed. Paystack provider test SKIPPED because no key; no provider calls or live evidence. Acceptance, merge/deployment and B08 authorisation pending. See milestones/B07-summary.md.
 
 27 October 2026: owner explicitly stated "I accept B06" and authorised pushing to GitHub after reporting completion of the manual Postman walkthrough on XAMPP MariaDB and resolution of request 31 guest tracking. B06 is ACCEPTED. Manual completion is owner-reported, not a newly captured full GUI assertion report. Existing production/provider and commercial-policy gates remain. No merge, deployment or B07 implementation is authorised.

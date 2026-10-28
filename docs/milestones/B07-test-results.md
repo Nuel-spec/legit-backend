@@ -2,6 +2,8 @@
 
 B07 is READY_FOR_REVIEW, not accepted. Automated payments use the persistent fake adapter; official contract tests mock fetch. No test secret was configured, no Paystack test/live transaction was attempted and no paid Gmail receipt was sent by this verification.
 
+28 October 2026: owner reported completion of all 34 manual Postman requests following the guided walkthrough. This is owner-reported completion; no full GUI assertion export was captured and no new automated checks were executed for this documentation update. Provider/public webhook/Gmail acceptance and explicit milestone acceptance remain separate and pending.
+
 | Executed command/check | Actual result | evidence/B07/ |
 | --- | --- | --- |
 | npm run lint | exit 0 | lint-final.txt |

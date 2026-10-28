@@ -7,6 +7,8 @@ The existing PRD is the source of agreed product scope. Backend_Milestone_Plan.d
 
 ## Current milestone
 
+28 October 2026: owner reported completion of all 34 B07 manual Postman requests after the guided walkthrough. This is owner-reported completion, not an independently captured full GUI assertion report. B07 remains READY_FOR_REVIEW pending explicit owner acceptance. Paystack test/public webhook/Gmail/live/production gates remain; no merge, deployment or B08 implementation is authorised.
+
 27 October 2026 B07 closeout: owner-authorised online NGN initialization/server verification, signed raw webhooks, persistent reconciliation, paid reservation consumption, capture ledger, receipts, encrypted email outbox and manual-review observations implemented. COD remains disabled. Lint/typecheck/build passed; 166 automated tests (41 unit, 7 API, 118 real MySQL), 34 Postman requests/87 assertions and six worker-process checks passed. Local MariaDB backup/migrations 008/009/runtime readiness passed; ALTER grants limited to the two affected tables for existing migration/test accounts. No Paystack test key: provider acceptance SKIPPED, zero calls; public webhook/Gmail/live/production gates remain. B07 is READY_FOR_REVIEW; owner acceptance, merge/deployment and B08 authorisation pending. See docs/milestones/B07-summary.md.
 
 27 October 2026: owner explicitly stated "I accept B06" and authorised pushing to GitHub after reporting completion of the manual Postman walkthrough on XAMPP MariaDB and resolution of request 31 guest tracking. B06 is ACCEPTED. Manual completion is owner-reported, not a newly captured full GUI assertion report. Existing production/provider and commercial-policy gates remain. No merge, deployment or B07 implementation is authorised.
