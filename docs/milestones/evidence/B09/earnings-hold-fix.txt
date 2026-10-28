@@ -1,0 +1,36 @@
+
+
+  B09 bank/transfer contracts and payout bounds
+    √ normalizes account-holder names conservatively and rejects malformed bank/payout input
+    √ normalizes authoritative transfer associations and validates reference syntax
+    √ uses official bank resolution and recipient creation without retaining raw details in public views
+    √ submits a stable original reference then verifies authoritative recipient/amount/status
+    √ redacts provider errors and does not treat failed HTTP or missing transfer as success
+
+  B09 real MySQL earnings, finance approval and transfer recovery
+    √ backfills append-only source entries once and separates unpaid, held and seven-day available earnings (235ms)
+    √ encrypts/masks bank data, verifies name and requires finance approval (48ms)
+    √ snapshots versioned commissions for new orders without rewriting historical orders (168ms)
+    √ enforces seller isolation and rejects customer/seller/administrator payout approval (237ms)
+    √ reserves requests atomically, prevents parallel oversubscription and deduplicates exact replay (176ms)
+    √ cannot pay held earnings and releases finance-rejected reservations exactly once (134ms)
+    √ deduplicates worker transfers and records one paid ledger/email effect (174ms)
+    √ recovers timeout/lost response using original reference after restart without another POST (160ms)
+    √ keeps unknown and OTP transfers pending/reserved and never permits manual rejection after submission (171ms)
+    √ restores provider-failed allocation once and allows a new explicitly approved request (208ms)
+    √ reconciles a later provider reversal with compensating entries exactly once (185ms)
+    √ quarantines mismatched recipient/amount/domain results without releasing or claiming payment (206ms)
+    √ blocks unsubmitted payouts after bank replacement or new return request (228ms)
+    √ reverses refunded held/available net and commission without creating a recovery before payout (144ms)
+    √ requires finance-approved recovery offsets after paid refunds and never pays a negative available amount (343ms)
+    √ merges B08 external observations with actual refund debt instead of recovering twice (242ms)
+    √ releases prior recovery offsets when the original paid transfer is reversed (360ms)
+    √ handles refund arrival while a transfer outcome is unknown and records recovery after eventual success (223ms)
+    √ validates raw signed transfer webhooks and ignores embedded success until verification (191ms)
+    √ runs provider calls outside the financial transaction and recovers abandoned leases (165ms)
+    √ rolls back a failed paid-ledger write then recovers the original transfer (171ms)
+    √ keeps bank and provider details out of encrypted notification contents and logs (312ms)
+    √ recovers additive migration recording and preserves append-only source entries across restart (247ms)
+
+
+  28 passing (26s)

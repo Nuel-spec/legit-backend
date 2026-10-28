@@ -1,0 +1,15 @@
+{
+  "database": "guarded disposable MySQL 8.4",
+  "provider": "fake",
+  "checks": 8,
+  "passed": 8,
+  "failed": 0,
+  "firstProcessRecoveredOriginalTransfer": true,
+  "secondProcessNoWork": true,
+  "singleProviderTransfer": true,
+  "singlePaidEntry": true,
+  "singleSuccessNotification": true,
+  "paidAndAvailableReconciled": true,
+  "heldFundsUntouched": true,
+  "reservationsReleasedOnSuccess": true
+}

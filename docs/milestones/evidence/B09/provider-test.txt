@@ -1,0 +1,5 @@
+
+> legit-hair-backend@0.1.0 test:paystack:payout
+> node scripts/verify-paystack-payout-provider.mjs
+
+{"mode":"Paystack NGN transfer test","status":"SKIPPED","networkCalls":0,"reason":"No test secret configured","liveAttempted":false}

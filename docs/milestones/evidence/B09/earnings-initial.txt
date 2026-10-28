@@ -1,0 +1,58 @@
+
+
+  B09 bank/transfer contracts and payout bounds
+    √ normalizes account-holder names conservatively and rejects malformed bank/payout input
+    √ normalizes authoritative transfer associations and validates reference syntax
+    √ uses official bank resolution and recipient creation without retaining raw details in public views
+    √ submits a stable original reference then verifies authoritative recipient/amount/status
+    √ redacts provider errors and does not treat failed HTTP or missing transfer as success
+
+  B09 real MySQL earnings, finance approval and transfer recovery
+    1) backfills append-only source entries once and separates unpaid, held and seven-day available earnings
+    √ encrypts/masks bank data, verifies name and requires finance approval (47ms)
+    √ snapshots versioned commissions for new orders without rewriting historical orders (164ms)
+    √ enforces seller isolation and rejects customer/seller/administrator payout approval (236ms)
+    √ reserves requests atomically, prevents parallel oversubscription and deduplicates exact replay (146ms)
+    2) cannot pay held earnings and releases finance-rejected reservations exactly once
+    √ deduplicates worker transfers and records one paid ledger/email effect (160ms)
+    √ recovers timeout/lost response using original reference after restart without another POST (167ms)
+    √ keeps unknown and OTP transfers pending/reserved and never permits manual rejection after submission (173ms)
+    √ restores provider-failed allocation once and allows a new explicitly approved request (204ms)
+    √ reconciles a later provider reversal with compensating entries exactly once (181ms)
+    √ quarantines mismatched recipient/amount/domain results without releasing or claiming payment (147ms)
+    √ blocks unsubmitted payouts after bank replacement or new return request (222ms)
+    √ reverses refunded held/available net and commission without creating a recovery before payout (142ms)
+    √ requires finance-approved recovery offsets after paid refunds and never pays a negative available amount (344ms)
+    √ merges B08 external observations with actual refund debt instead of recovering twice (197ms)
+    √ releases prior recovery offsets when the original paid transfer is reversed (356ms)
+    √ handles refund arrival while a transfer outcome is unknown and records recovery after eventual success (264ms)
+    √ validates raw signed transfer webhooks and ignores embedded success until verification (184ms)
+    √ runs provider calls outside the financial transaction and recovers abandoned leases (191ms)
+    √ rolls back a failed paid-ledger write then recovers the original transfer (213ms)
+    √ keeps bank and provider details out of encrypted notification contents and logs (159ms)
+    √ recovers additive migration recording and preserves append-only source entries across restart (261ms)
+
+
+  26 passing (26s)
+  2 failing
+
+  1) B09 real MySQL earnings, finance approval and transfer recovery
+       backfills append-only source entries once and separates unpaid, held and seven-day available earnings:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'0' !== '2250000'
+
+      + expected - actual
+
+      -0
+      +2250000
+
+      at Context.<anonymous> (test\integration\earnings.test.ts:76:55)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  2) B09 real MySQL earnings, finance approval and transfer recovery
+       cannot pay held earnings and releases finance-rejected reservations exactly once:
+     AssertionError [ERR_ASSERTION]: Missing expected rejection.
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Context.<anonymous> (test\integration\earnings.test.ts:109:47)

@@ -1,0 +1,7 @@
+{
+  "mode": "Paystack NGN transfer test",
+  "status": "SKIPPED",
+  "networkCalls": 0,
+  "reason": "No test secret configured",
+  "liveAttempted": false
+}
