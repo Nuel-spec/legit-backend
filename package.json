@@ -29,7 +29,12 @@
     "test:paystack": "node scripts/verify-paystack-provider.mjs",
     "refunds:drain": "tsx src/fulfilment/cli.ts",
     "refunds:work": "tsx src/fulfilment/cli.ts --watch",
-    "test:paystack:refund": "node scripts/verify-paystack-refund-provider.mjs"
+    "test:paystack:refund": "node scripts/verify-paystack-refund-provider.mjs",
+    "payouts:drain": "tsx src/earnings/cli.ts",
+    "payouts:work": "tsx src/earnings/cli.ts --watch",
+    "seed:b09": "node scripts/seed-b09.mjs",
+    "seed:b09:local": "node scripts/seed-b09.mjs --local-development",
+    "test:paystack:payout": "node scripts/verify-paystack-payout-provider.mjs"
   },
   "dependencies": {
     "dotenv": "18.0.7",

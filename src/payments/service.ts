@@ -158,12 +158,14 @@ export class PaymentService {
   async webhook(raw:Buffer,signature:string|undefined){
     if(!this.provider.authentic(raw,signature))throw new AuthError(401,'INVALID_WEBHOOK_SIGNATURE');
     let value:unknown;try{value=JSON.parse(raw.toString('utf8'));}catch{throw new AuthError(400,'INVALID_INPUT');}
-    const event=z.object({event:z.string().min(1).max(80),data:z.object({reference:z.string().regex(/^[A-Za-z0-9.=-]{8,80}$/).optional()}).passthrough()}).passthrough().parse(value);
+    const event=z.object({event:z.string().min(1).max(80),data:z.object({reference:z.string().regex(/^[A-Za-z0-9._=-]{8,80}$/).optional()}).passthrough()}).passthrough().parse(value);
     await this.repository.transaction(async db=>{
       await db.execute(`INSERT INTO payment_webhooks(payload_hash,reference,event_code) VALUES (?,?,?) ON DUPLICATE KEY UPDATE payload_hash=payload_hash`,
         [digest(raw.toString('base64')),event.data.reference??null,event.event]);
       if(event.event==='charge.success'&&event.data.reference)await db.execute(`UPDATE payments SET next_check_at=UTC_TIMESTAMP(6)
         WHERE reference=? AND provider=? AND status IN ('initializing','pending')`,[event.data.reference,this.provider.mode]);
+      if(event.event.startsWith('transfer.')&&event.data.reference)await db.execute(`UPDATE payouts SET next_check_at=UTC_TIMESTAMP(6)
+        WHERE reference=? AND provider=? AND submitted=TRUE AND restored=FALSE`,[event.data.reference,this.provider.mode]);
     });
     // Durable scheduling precedes acknowledgement; provider verification and fulfillment are worker work.
     return {received:true};

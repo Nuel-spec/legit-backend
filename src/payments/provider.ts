@@ -2,6 +2,7 @@ import {createHmac,timingSafeEqual} from 'node:crypto';
 import {z} from 'zod';
 import {AuthError} from '../auth/service.js';
 import {normalizeRefund,type RefundInput,type RefundProvider} from '../fulfilment/provider.js';
+import {normalizeTransfer,type BankInput,type TransferInput,type TransferProvider} from '../earnings/provider.js';
 
 export type ProviderMode='fake'|'paystack_test'|'paystack_live';
 export type InitializeInput={reference:string;orderId:string;amountMinor:number;email:string};
@@ -27,7 +28,7 @@ export function normalizeTransaction(input:unknown):VerifiedPayment{
   const orderId=metadata&&typeof metadata==='object'&&'orderId'in metadata&&typeof metadata.orderId==='string'?metadata.orderId:null;
   return {id:String(p.id),reference:p.reference,amountMinor:p.amount,currency:p.currency,status:p.status,domain:p.domain,orderId,email:p.customer.email.toLowerCase()};
 }
-export class PaystackProvider implements PaymentProvider,RefundProvider {
+export class PaystackProvider implements PaymentProvider,RefundProvider,TransferProvider {
   constructor(readonly mode:'paystack_test'|'paystack_live',private readonly secret:string,private readonly callbackUrl:string,
     private readonly request:typeof fetch=fetch){}
   authentic(raw:Buffer,signature:string|undefined){return verifySignature(this.secret,raw,signature);}
@@ -67,4 +68,19 @@ export class PaystackProvider implements PaymentProvider,RefundProvider {
     }
     throw new AuthError(503,'REFUND_PROVIDER_UNCERTAIN');
   }
+  async resolveBank(input:BankInput){
+    const r=z.object({account_number:z.string(),account_name:z.string().min(1).max(150)}).parse(await this.call(`/bank/resolve?account_number=${encodeURIComponent(input.accountNumber)}&bank_code=${encodeURIComponent(input.bankCode)}`));
+    return {accountNumber:r.account_number,accountName:r.account_name};
+  }
+  async createRecipient(input:BankInput){
+    const r=z.object({recipient_code:z.string().regex(/^RCP_[a-zA-Z0-9_-]+$/),details:z.object({account_number:z.string(),bank_code:z.string()}),currency:z.string(),domain:z.string(),active:z.boolean()})
+      .parse(await this.call('/transferrecipient',{type:'nuban',name:input.accountName,account_number:input.accountNumber,bank_code:input.bankCode,currency:'NGN'}));
+    return {code:r.recipient_code,accountNumber:r.details.account_number,bankCode:r.details.bank_code,currency:r.currency,domain:r.domain,active:r.active};
+  }
+  async transfer(input:TransferInput){
+    // Initiation may return only a numeric recipient; fetch original reference for authoritative full association.
+    await this.call('/transfer',{source:'balance',amount:input.amountMinor,currency:'NGN',recipient:input.recipientCode,reference:input.reference,reason:'Legit Hair seller payout'});
+    return this.verifyTransfer(input.reference);
+  }
+  async verifyTransfer(reference:string){return normalizeTransfer(await this.call(`/transfer/verify/${encodeURIComponent(reference)}`));}
 }

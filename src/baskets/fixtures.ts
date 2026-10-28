@@ -13,6 +13,7 @@ export async function seedBasketFixtures(pool:DatabasePool) {
   await assertMySQL(pool);
   if ((await rows(pool,'SELECT DATABASE() AS name'))[0]?.name !== 'legit_hair_b01_test') throw new Error('Disposable test schema required');
   for (const sql of checkoutDefaults) await pool.query(sql);
+  await pool.execute('INSERT IGNORE INTO commission_versions(version,seller_bps,created_at) VALUES (1,1000,UTC_TIMESTAMP(6))');
   const image = await normalizeImage(await readFile(new URL('../../postman/fixtures/synthetic.png',import.meta.url)),'image/png');
   for (const [id,sellerId,creator,price,name] of [
     [basketFixtureIds.sellerProduct,ids.seller,ids.seller,2500000,'B05 Seller Wig'],
