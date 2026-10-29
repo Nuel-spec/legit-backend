@@ -144,6 +144,7 @@ export class CatalogueService {
     return this.repository.transaction(async db=>{
       const product=await this.repository.lockedProduct(db,p,id,admin);checkVersion(product.version,expectedVersion);
       if(!(await rows(db,'SELECT id FROM product_images WHERE id=? AND product_id=?',[imageId,id])).length) throw new AuthError(404,'NOT_FOUND');
+      if((await rows(db,'SELECT id FROM banners WHERE image_id=? LIMIT 1',[imageId])).length)throw new AuthError(409,'IMAGE_IN_USE');
       await db.execute('DELETE FROM product_images WHERE id=? AND product_id=?',[imageId,id]);
       await db.execute('UPDATE products SET published=FALSE,version=version+1,updated_at=NOW(6) WHERE id=?',[id]);
       await this.repository.audit(db,p.id,'image_deleted',Number(product.version)+1,id);

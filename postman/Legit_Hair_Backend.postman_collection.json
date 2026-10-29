@@ -13491,6 +13491,1463 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B10",
+      "item": [
+        {
+          "name": "Setup: login buyer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b10.buyer@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const now=new Date();const from=new Date(now);from.setUTCDate(from.getUTCDate()-1);const to=new Date(now);to.setUTCDate(to.getUTCDate()+1);pm.environment.set('b10From',from.toISOString().replace(/\\.\\d{3}Z$/,'Z'));pm.environment.set('b10To',to.toISOString().replace(/\\.\\d{3}Z$/,'Z'));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.environment.set('b10BuyerToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.environment.set('b10AdminToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login finance",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.finance@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.environment.set('b10FinanceToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login support",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b10.support@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.environment.set('b10SupportToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.environment.set('b10OtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: public reviews initially empty",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{b10ProductId}}/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fixture has no reviews',()=>pm.expect(pm.response.json().data.items.length===0).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: guest review denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b10OrderId}}\",\n  \"productId\": \"{{b10ProductId}}\",\n  \"rating\": 1,\n  \"body\": \"Synthetic honest critical product review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: nonpurchaser denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10OtherToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b10OrderId}}\",\n  \"productId\": \"{{b10ProductId}}\",\n  \"rating\": 1,\n  \"body\": \"Synthetic honest critical product review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('REVIEW_NOT_ELIGIBLE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: eligible buyer submits review",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10BuyerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b10OrderId}}\",\n  \"productId\": \"{{b10ProductId}}\",\n  \"rating\": 1,\n  \"body\": \"Synthetic honest critical product review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.environment.set('b10ReviewId',pm.response.json().data.id);",
+                  "pm.test('Pending moderation',()=>pm.expect(pm.response.json().data.status==='pending').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: duplicate review denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10BuyerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b10OrderId}}\",\n  \"productId\": \"{{b10ProductId}}\",\n  \"rating\": 1,\n  \"body\": \"Synthetic honest critical product review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('REVIEW_EXISTS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: pending review hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{b10ProductId}}/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Hidden',()=>pm.expect(pm.response.json().data.items.length===0).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance cannot moderate",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"appropriate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: support cannot moderate",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10SupportToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"appropriate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator queue",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: approve negative rating",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"appropriate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: approved review public",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{b10ProductId}}/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Published one-star review',()=>pm.expect(pm.response.json().data.items.some(r=>r.id===pm.environment.get(\"b10ReviewId\")&&r.rating===1)).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other customer edit denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10OtherToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 3,\n  \"body\": \"Other customer cannot edit this\",\n  \"expectedVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: buyer edits review",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10BuyerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 4,\n  \"body\": \"Updated synthetic product review\",\n  \"expectedVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: edited review hidden again",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{b10ProductId}}/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Pending edit hidden',()=>pm.expect(pm.response.json().data.items.length===0).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: stale moderation denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 2,\n  \"reasonCode\": \"appropriate\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_REVIEW_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: reject inappropriate content",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/reviews/{{b10ReviewId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"rejected\",\n  \"expectedVersion\": 3,\n  \"reasonCode\": \"personal_data\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: rejected review hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{b10ProductId}}/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Rejected hidden',()=>pm.expect(pm.response.json().data.items.length===0).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: invalid rating denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/reviews",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10BuyerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": \"{{b10OrderId}}\",\n  \"productId\": \"{{b10ProductId}}\",\n  \"rating\": 6,\n  \"body\": \"Synthetic honest critical product review\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance cannot publish banner",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/banners",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Synthetic B10 banner\",\n  \"body\": \"Synthetic catalogue content\",\n  \"imageId\": \"{{b10ImageId}}\",\n  \"targetType\": \"product\",\n  \"targetId\": \"{{b10ProductId}}\",\n  \"status\": \"draft\",\n  \"startsAt\": null,\n  \"endsAt\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator creates draft banner",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/banners",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Synthetic B10 banner\",\n  \"body\": \"Synthetic catalogue content\",\n  \"imageId\": \"{{b10ImageId}}\",\n  \"targetType\": \"product\",\n  \"targetId\": \"{{b10ProductId}}\",\n  \"status\": \"draft\",\n  \"startsAt\": null,\n  \"endsAt\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.environment.set('b10BannerId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: draft banner hidden",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/banners",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Draft hidden',()=>pm.expect(!pm.response.json().data.items.some(b=>b.id===pm.environment.get(\"b10BannerId\"))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: publish banner",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/banners/{{b10BannerId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Synthetic B10 banner\",\n  \"body\": \"Synthetic catalogue content\",\n  \"imageId\": \"{{b10ImageId}}\",\n  \"targetType\": \"product\",\n  \"targetId\": \"{{b10ProductId}}\",\n  \"status\": \"published\",\n  \"startsAt\": null,\n  \"endsAt\": null,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: published banner public",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/banners",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Banner visible',()=>pm.expect(pm.response.json().data.items.some(b=>b.id===pm.environment.get(\"b10BannerId\"))).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: stale banner change denied",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/banners/{{b10BannerId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Synthetic B10 banner\",\n  \"body\": \"Synthetic catalogue content\",\n  \"imageId\": \"{{b10ImageId}}\",\n  \"targetType\": \"product\",\n  \"targetId\": \"{{b10ProductId}}\",\n  \"status\": \"draft\",\n  \"startsAt\": null,\n  \"endsAt\": null,\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_BANNER_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: archive banner",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/banners/{{b10BannerId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Synthetic B10 banner\",\n  \"body\": \"Synthetic catalogue content\",\n  \"imageId\": \"{{b10ImageId}}\",\n  \"targetType\": \"product\",\n  \"targetId\": \"{{b10ProductId}}\",\n  \"status\": \"archived\",\n  \"startsAt\": null,\n  \"endsAt\": null,\n  \"expectedVersion\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: support reports denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/sales?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10SupportToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: buyer reports denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/sales?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10BuyerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance sales report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/sales?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance refunds report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/refunds?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance commissions report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/commissions?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance earnings report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/earnings?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance payouts report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/payouts?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance recoveries report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/recoveries?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance balances report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/balances?from={{b10From}}&to={{b10To}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Fake source isolated',()=>pm.expect(pm.response.json().data.provider==='fake').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: safe sales CSV export",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/sales?from={{b10From}}&to={{b10To}}&provider=fake&format=csv",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('CSV',()=>pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'));",
+                  "pm.test('Download',()=>pm.expect(pm.response.headers.get('Content-Disposition')).to.include('attachment')); "
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: live source remains separate",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/sales?from={{b10From}}&to={{b10To}}&provider=paystack_live",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Live source labelled',()=>pm.expect(pm.response.json().data.provider==='paystack_live').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: invalid range denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/reports/sales?from={{b10From}}&to={{b10From}}&provider=fake",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b10AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: existing paid popularity",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?sort=popularity",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: existing related products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/{{b10ProductId}}/related",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
