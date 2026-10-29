@@ -11,6 +11,11 @@ describe('configuration and logging', () => {
   it('rejects invalid ports and environments', () => {
     for (const overrides of [{ PORT: '0' }, { PORT: '1.5' }, { DB_PORT: '65536' }, { NODE_ENV: 'invalid' }]) assert.throws(() => loadConfig({ ...valid, ...overrides }));
   });
+  it('requires a trusted CA for remote production MySQL',()=>{
+    assert.throws(()=>loadConfig({...valid,NODE_ENV:'production',DB_HOST:'private-db.example.test'}));
+    assert.throws(()=>loadConfig({...valid,NODE_ENV:'production',DB_HOST:'192.0.2.12',DB_SSL_CA:'/private/mysql-ca.pem'}));
+    assert.equal(loadConfig({...valid,NODE_ENV:'production',DB_HOST:'private-db.example.test',DB_SSL_CA:'/private/mysql-ca.pem'}).db.tlsCaPath,'/private/mysql-ca.pem');
+  });
   it('permits MariaDB only for explicit loopback development and keeps tests on MySQL', () => {
     assert.equal(loadConfig({ ...valid, DB_ENGINE: 'mariadb' }).db.engine, 'mariadb');
     for (const overrides of [{ NODE_ENV: 'production' }, { NODE_ENV: 'test' }, { DB_HOST: 'remote.example' }, { DB_ENGINE: 'invalid' }]) {

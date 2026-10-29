@@ -13,10 +13,12 @@ describe('operational API', () => {
     const res = await request(unavailable).get('/health').expect(200);
     assert.equal(res.body.data.status, 'ok'); assert.equal(res.body.meta.requestId, res.headers['x-request-id']);
     assert.equal(res.headers['x-powered-by'], undefined);
+    assert.equal(res.headers['cache-control'],'no-store');
   });
   it('returns ready with the envelope and caller request ID', async () => {
     const res = await request(app).get('/ready').set('x-request-id', 'test-ready').expect(200);
     assert.deepEqual(res.body, { data: { status: 'ready' }, meta: { requestId: 'test-ready' } });
+    assert.equal(res.headers['cache-control'],'no-store');
   });
   it('returns safe 503 and recovers when the database returns', async () => {
     let up = false;

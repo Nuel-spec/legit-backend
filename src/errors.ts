@@ -4,6 +4,10 @@ import { ZodError } from 'zod';
 import { AuthError } from './auth/service.js';
 export function createErrorHandler(logger: Logger): ErrorRequestHandler {
   return (error: unknown, _req, res, _next) => {
+    if (error instanceof Error && error.message === 'Queue limit reached.') {
+      res.set('Retry-After', '1').status(503).json({error:{code:'DATABASE_BUSY',message:'Service busy; retry shortly'},meta:{requestId:res.locals.requestId}});
+      return;
+    }
     if (error instanceof AuthError || error instanceof ZodError) {
       const status = error instanceof AuthError ? error.status : 400;
       const code = error instanceof AuthError ? error.code : 'INVALID_INPUT';

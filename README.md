@@ -84,3 +84,7 @@ Purchase-linked reviews, administrator moderation, scheduled catalogue banners a
 ## B11 support and notifications
 
 Persistent authenticated support chat, Socket.IO events, HTTP reconnect history, private order notifications, email attempt records and opt-in/suppressed marketing queues are documented in [B11 API/manual setup](docs/api/B11.md). Migration 013 must precede the updated server/email worker. `npm run test:socket` exercises real socket.io-client/MySQL cases. Actual marketing is disabled; explicit development fake mode writes private artifacts only. Use guarded `seed:b11:local` for additive retained fixtures or `seed:b11` for disposable MySQL. No guest chat or attachments; production retention and sender approval remain gates.
+
+## B12 release handover
+
+See [release operations and recovery](docs/release-handover.md), [B12 HTTP smoke](docs/api/B12.md), and [hardening review](docs/decisions/2026-10-30-B12-hardening.md). Hosting/domain and deployment approval remain pending. Run release scripts sequentially against the guarded disposable MySQL schema; never seed retained data.

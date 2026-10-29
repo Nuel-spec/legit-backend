@@ -1,0 +1,28 @@
+[Unit]
+Description=Legit Hair backend %i
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=legit
+Group=legit
+WorkingDirectory=/srv/legit/current
+EnvironmentFile=/etc/legit/backend.env
+ExecStart=/bin/sh /srv/legit/current/ops/start.sh %i
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

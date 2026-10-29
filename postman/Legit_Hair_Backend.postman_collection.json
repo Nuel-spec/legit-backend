@@ -16757,6 +16757,333 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B12",
+      "description": "Release HTTP smoke. Run B06-B11 workflows for financial/support scenarios; readiness failure/recovery and overload are exercised by Mocha. No live deployment/provider calls.",
+      "item": [
+        {
+          "name": "1. Process health",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Response contract',()=>{pm.expect(pm.response.json().data.status).to.eql('ok');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. Migrated database ready",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/ready",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Response contract',()=>{pm.expect(pm.response.json().data.status).to.eql('ready');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. Request ID round trip",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "X-Request-ID",
+                "value": "{{b12RequestId}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Response contract',()=>{pm.expect(pm.response.headers.get('X-Request-ID')).to.eql(pm.environment.get('b12RequestId'));});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. Public categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/categories",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. Public product browse",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?limit=20",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "6. Bounded page size",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?limit=51",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. Invalid product ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products/not-a-uuid",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8. Unknown query rejected",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/products?unexpected=true",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "9. Unknown route safe response",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/b12-missing?token=synthetic-secret",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));",
+                  "pm.test('Response contract',()=>{pm.expect(pm.response.text()).not.to.include('synthetic-secret');});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "10. Guest support denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/support/threads",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "11. Guest campaign creation denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/marketing/campaigns",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "12. Malformed JSON safely rejected",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/b12-missing",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"password\":\"synthetic-secret\"",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID present',()=>pm.expect(pm.response.headers.get('X-Request-ID')).to.be.a('string'));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_JSON'));",
+                  "pm.test('Response contract',()=>{pm.expect(pm.response.text()).not.to.include('synthetic-secret');});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
