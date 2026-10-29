@@ -53,3 +53,7 @@ The separate guarded additive `npm run seed:b09:local` was validated: it creates
 ## B10 migration 012
 
 A private single-transaction backup under ignored `.local/b10-backups/` preceded migration `012_reviews_merchandising` on 29 October 2026. The existing migration account applied four additive tables; runtime readiness passed with no new grants. See `docs/milestones/evidence/B10/mariadb-runtime.json`. Guarded `seed:b10:local` added synthetic fixtures without resetting retained records. Production migration/restore/capacity remain unverified.
+
+## B11 migration 013
+
+A private single-transaction backup under ignored `.local/b11-backups/` preceded additive migration `013_support_notifications` on 29 October 2026. Ten new tables and runtime readiness passed using existing accounts, without new grants. Guarded `seed:b11:local` added synthetic identities and a terminal email metadata fixture without resetting retained records or queuing email. See `docs/milestones/evidence/B11/mariadb-runtime.json`. Stop old/new workers consistently around deployment; preserve messages, consent, suppression and delivery history during forward recovery.

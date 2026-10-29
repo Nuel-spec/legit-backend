@@ -80,3 +80,7 @@ The maintained B09 folder has 54 requests (8 setup/46 new), with [full routes](d
 ## B10 reviews, banners and reporting
 
 Purchase-linked reviews, administrator moderation, scheduled catalogue banners and finance-scoped financial reports/CSV are documented in [B10 API and manual setup](docs/api/B10.md). Existing category-related products and paid-unit popularity are reused. Migration 012 is additive; back up retained data first. Use `npm run seed:b10:local` only for guarded additive synthetic development fixtures, or `npm run seed:b10` for the disposable MySQL schema. No new secrets or external provider calls are introduced.
+
+## B11 support and notifications
+
+Persistent authenticated support chat, Socket.IO events, HTTP reconnect history, private order notifications, email attempt records and opt-in/suppressed marketing queues are documented in [B11 API/manual setup](docs/api/B11.md). Migration 013 must precede the updated server/email worker. `npm run test:socket` exercises real socket.io-client/MySQL cases. Actual marketing is disabled; explicit development fake mode writes private artifacts only. Use guarded `seed:b11:local` for additive retained fixtures or `seed:b11` for disposable MySQL. No guest chat or attachments; production retention and sender approval remain gates.

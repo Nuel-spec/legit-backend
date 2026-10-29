@@ -1,0 +1,9 @@
+# feat: persist support chat, socket notifications and consented marketing queues
+
+Customers and approved sellers can contact company support through persistent private threads. Committed messages acknowledge stable client IDs, emit through a leased outbox and recover through authenticated socket/HTTP history. Current session/role/ownership checks protect joins, sends and outgoing delivery. Durable order sources produce private owner notifications. Support/finance privileges remain separate.
+
+Transactional email retains stable logical IDs/retries and adds per-attempt metadata. Marketing requires explicit versioned consent, public capability unsubscribe and sticky administrator suppression; immutable campaigns freeze at most 500 recipients once and recheck consent before each send. Actual marketing remains disabled; fake artifacts are the only implemented marketing delivery mode and production fake/direct Gmail marketing are rejected.
+
+Validation: lint/typecheck/build; 274 tests (60 unit/7 API/198 real MySQL integration/9 socket.io-client); 50 Postman requests/75 assertions; eight real child-process crash/recovery checks. Private MariaDB backup/additive 013/runtime readiness and additive synthetic fixtures passed without reset/new grants. Earlier cursor/timezone failures were corrected and documented. No external provider, remote CI, deployment or owner acceptance claimed.
+
+Risks: migration 013 before updated code/workers; preserve encrypted messages, consent, suppression, audit and in-flight leases on recovery. SMTP acceptance is not recipient delivery/read proof. Current pilot uses one realtime process/shared transaction mutex; capacity/multi-node/proxy/HTTPS/retention/staffing and actual provider/Gmail/live-marketing gates remain. No merge, deployment or B12 authorised.
