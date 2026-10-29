@@ -1,6 +1,10 @@
 # B10 executed results — 29 October 2026
 
-Status READY_FOR_REVIEW; owner acceptance pending. Synthetic local evidence only. No provider/production/remote CI/manual GUI acceptance inferred.
+Status ACCEPTED as of 29 October 2026.
+
+29 October 2026: owner reported completion of all 44 B10 manual Postman requests, explicitly stated "i accept B10", and authorised pushing to GitHub. B10 is ACCEPTED. Completion is owner-reported, not an independently captured full GUI assertion report; existing automated evidence is unchanged. Inherited provider/public webhook/Gmail/production gates remain. No merge, deployment or B11 implementation authorised.
+
+Original executed verification below is unchanged. Synthetic local evidence only. No provider/production/remote CI/manual GUI acceptance inferred.
 
 | Executed command/check | Actual result | evidence/B10/ |
 | --- | --- | --- |
@@ -48,4 +52,4 @@ Earlier failures are diagnostics, not final passes:
 
 The initial draft 012 metadata was cleared once in guarded disposable MySQL while the unapplied-to-retained-data schema was still being developed. Final 012 was then applied normally to retained MariaDB after private backup. Applied 001-011 statements/checksums stayed unchanged throughout. Private backup SQL/configuration files remain ignored and uncommitted.
 
-No new B10 provider integration exists; no provider acceptance command was run for B10 and no real Paystack call was made. Historical provider skips/public webhook/Gmail/production gates remain exactly that. No socket suite is required: B11/socket functionality was not implemented. Manual owner completion/acceptance is pending.
+No new B10 provider integration exists; no provider acceptance command was run for B10 and no real Paystack call was made. Historical provider skips/public webhook/Gmail/production gates remain exactly that. No socket suite is required: B11/socket functionality was not implemented. Owner reported completion of all 44 manual requests and explicitly accepted B10 on 29 October 2026; this does not add independently captured GUI/provider evidence.
