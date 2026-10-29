@@ -1,0 +1,10 @@
+{
+  "engine": "XAMPP MariaDB 10.4",
+  "backupCreated": true,
+  "backupPrivate": true,
+  "backupPath": ".local/b10-backups/before-012-1793294266611.sql",
+  "migration": "012_reviews_merchandising",
+  "migrationPassed": true,
+  "runtimeReadinessPassed": true,
+  "productionTouched": false
+}

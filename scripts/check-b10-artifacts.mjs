@@ -19,7 +19,7 @@ for(const path of ['.env','.env.migration','.env.test'])if(existsSync(path)){
   for(const [k,v]of Object.entries(dotenv.parse(readFileSync(path))))if(/PASSWORD|SECRET_KEY|JOB_KEY|TOKEN/.test(k)&&v.length>=8)privateValues.push(v);
 }
 const paths=execFileSync('git',['diff','--cached','--name-only'],{encoding:'utf8',windowsHide:true}).trim().split(/\r?\n/).filter(Boolean);
-for(const path of paths){assert.ok(!path.startsWith('.env')||path==='.env.example');if(existsSync(path)){const content=readFileSync(path,'utf8');for(const value of privateValues)assert.ok(!content.includes(value),`Private value found in ${path}`);}}
+for(const path of paths){assert.ok(!path.startsWith('.env')||path==='.env.example');if(existsSync(path)){const bytes=readFileSync(path);const content=bytes[0]===255&&bytes[1]===254?bytes.subarray(2).toString('utf16le'):bytes.toString('utf8');for(const value of privateValues)assert.ok(!content.includes(value),`Private value found in ${path}`);}}
 const report={postmanRequests:folder.item.length,setupRequests:folder.item.filter(i=>i.name.startsWith('Setup')).length,newRequests:folder.item.filter(i=>i.name.startsWith('New')).length,
   populatedRuntimeVariables:0,brokenOpenApiReferences:0,priorOrderPaymentSqlUnchanged:true,stagedFilesScanned:paths.length,privateLeaks:0};
 writeFileSync('docs/milestones/evidence/B10/artifact-check.json',JSON.stringify(report,null,2)+'\n');process.stdout.write(JSON.stringify(report)+'\n');
