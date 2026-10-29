@@ -1,5 +1,11 @@
 # Backend milestone tracker
 
+29 October 2026: owner reported completion of all 54 B09 manual Postman requests, explicitly stated "I accept B09", and authorised pushing to GitHub. B09 is ACCEPTED. Manual completion is owner-reported, not an independently captured full GUI assertion report; existing automated evidence is unchanged. Paystack provider/public webhook/Gmail/production gates remain. No merge, deployment or B10 implementation authorised.
+
+28 October 2026 B09 closeout: READY_FOR_REVIEW under approved policies. Source ledger/commission snapshots/seven-day holds, encrypted bank verification, administrator request/separate finance approval, original-reference NGN reconciliation and capped recoveries complete; COD disabled. Lint/typecheck/build, 229 tests (51 unit/7 API/171 MySQL), 54 Postman requests/142 assertions and eight process checks passed. Private local MariaDB backup/011/readiness and additive synthetic manual fixtures passed. Provider transfer acceptance skipped without test key; public webhook/Gmail/production and owner acceptance remain gates. No merge/deploy/B10 authorised. See milestones/B09-summary.md.
+
+28 October 2026: owner authorised B09 by supplying its implementation prompt. B08 acceptance/evidence reviewed; B09 IN_PROGRESS on feature/B09-seller-earnings-payouts at readiness/policy stage. Baseline typecheck passed. Proposed hold/payout/recipient/recovery policies await owner approval before dependent implementation. No merge/deployment/B10 authorised. See decisions/2026-10-28-B09-readiness.md.
+
 28 October 2026: owner explicitly accepted B08 ("i accept it") after reporting completion of all 55 manual Postman requests. B08 is ACCEPTED; manual completion remains owner-reported, not an independent GUI assertion report. Provider/production gates remain. No merge/deployment/B09 implementation authorised.
 
 28 October 2026: owner reported completion of all 55 B08 manual Postman requests. Recorded as owner-reported completion, not independently captured GUI assertions or provider acceptance. B08 remains READY_FOR_REVIEW pending explicit acceptance; inherited provider/production gates remain. No merge/deployment/B09 authorised.
@@ -52,7 +58,7 @@ Updated 15 October 2026. Owner selected XAMPP MariaDB for development; MySQL com
 | B06 | Orders and inventory reservations | ACCEPTED | B05 accepted; owner approved 15-minute release, delegated development commission, disabled COD. 141 tests, 32 Postman requests/79 assertions, five process checks and local MariaDB migration passed. Owner acceptance received 27 October 2026; B07 authorisation pending. |
 | B07 | Paystack payments and paid receipts | ACCEPTED | Owner explicitly accepted 28 October 2026 after reporting all 34 manual requests complete. Existing 166 tests, 87 Postman assertions, six process checks and MariaDB 008/009 evidence unchanged. Provider test/public webhook/Gmail/production gates remain. |
 | B08 | Fulfilment returns and refunds | ACCEPTED | Owner explicitly accepted 28 October 2026 after reporting all 55 manual requests complete. Existing 197 tests, 138 Postman assertions, seven process checks and MariaDB 010/readiness evidence unchanged. Provider/public webhook/Gmail/production gates remain; COD disabled. |
-| B09 | Seller earnings and payouts | NOT_STARTED | Requires B08 acceptance, new authorisation and approved commission/hold/payout/finance-recovery rules. |
+| B09 | Seller earnings and payouts | ACCEPTED | B08 accepted; B09 policies approved. 229 tests, 54 Postman requests/142 assertions, eight process checks, private MariaDB 011/readiness and additive fixtures passed. Owner acceptance received 29 October 2026 after owner-reported completion of all 54 manual requests; provider/production gates remain. |
 | B10 | Reviews merchandising and reporting | NOT_STARTED | B09 accepted. |
 | B11 | Realtime support and notifications | NOT_STARTED | B10 accepted; support and sender setup approved. |
 | B12 | Release hardening and backend handover | NOT_STARTED | B11 accepted; explicit staging/live authorisations as required. |

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Legit Hair Backend",
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "B01 operational endpoints, B02 accounts and B03 seller onboarding with manual admin approval. Gmail adapter available; live delivery evidence pending. Dojah and identity collection deferred by owner. See B02.md and B03.md. B04 catalogue: admin publication, integer NGN, descriptive attributes and transactional stock. See B04.md. B05 baskets, explicit login merge and 15-minute Lagos delivery quotes; USD is indicative only. See B05.md."
   },
   "servers": [
@@ -16635,6 +16635,1096 @@
           },
           "503": {
             "description": "Safe error envelope; error codes in B08.md"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/earnings": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Seller statement and held/available/reserved/recovery balances",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/earnings/{id}": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Staff seller statement",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/bank": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Masked current bank",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Submit encrypted Nigerian bank account",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "bankCode": {
+                    "type": "string",
+                    "pattern": "^\\d{3,12}$"
+                  },
+                  "accountNumber": {
+                    "type": "string",
+                    "pattern": "^\\d{10}$"
+                  },
+                  "accountName": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 150
+                  }
+                },
+                "required": [
+                  "bankCode",
+                  "accountNumber",
+                  "accountName"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/banks": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Staff masked bank review list",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/banks/{id}/resolve": {
+      "post": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Finance reruns safe recipient verification",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/banks/{id}": {
+      "patch": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Finance bank decision",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "decision",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/commission": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Current commission version",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Administrator future-order commission version",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sellerBps": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "sellerBps",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/payouts": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Seller payout list",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/seller/payouts/{id}": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Owned payout details",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/payouts": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Staff payout list",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Administrator payout request reserves eligible sources",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{8,80}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "sellerId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "amountMinor": {
+                    "type": "integer",
+                    "minimum": 100000,
+                    "maximum": 50000000
+                  },
+                  "suborderIds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                "required": [
+                  "sellerId",
+                  "amountMinor"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/payouts/{id}": {
+      "get": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Staff payout and audit details",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/payouts/{id}": {
+      "patch": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Separate finance approval or unsubmitted rejection",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "decision",
+                  "expectedVersion"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/payouts/{id}/reconcile": {
+      "post": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Staff reconciles original reference, respects lease/backoff",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
+          }
+        }
+      }
+    },
+    "/api/v1/finance/recoveries/{id}": {
+      "patch": {
+        "tags": [
+          "B09"
+        ],
+        "summary": "Finance recovery approval",
+        "description": "Bearer only; administrator requests, separate finance approves. NGN only, seven-day hold, immutable source ledger. Bank details encrypted/masked. See B09.md for role, eligibility, recovery, mode and pending-transfer contracts.",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 9007199254740991
+                  },
+                  "amountMinor": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "decision",
+                  "expectedVersion",
+                  "amountMinor"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success envelope; see B09.md for exact fields"
+          },
+          "400": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "401": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "403": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "404": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "409": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "429": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "500": {
+            "description": "Safe error envelope; see B09.md for codes"
+          },
+          "503": {
+            "description": "Safe error envelope; see B09.md for codes"
           }
         }
       }

@@ -26,6 +26,9 @@ import {AuthError} from './auth/service.js';
 import {FulfilmentService} from './fulfilment/service.js';
 import {fulfilmentRouter} from './fulfilment/router.js';
 import type {RefundProvider} from './fulfilment/provider.js';
+import {EarningsService} from './earnings/service.js';
+import {earningsRouter} from './earnings/router.js';
+import type {TransferProvider} from './earnings/provider.js';
 
 export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService; payments?:PaymentProvider|false }) {
   const app = express();
@@ -65,6 +68,8 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     app.use('/api/v1', paymentRouter(dependencies.auth,payments));
     const refunds=provider&&'createRefund' in provider&&'findRefund' in provider?provider as PaymentProvider&RefundProvider:undefined;
     app.use('/api/v1',fulfilmentRouter(dependencies.auth,new FulfilmentService(new OrderRepository(dependencies.auth.repository.pool),refunds,dependencies.auth.emailKey)));
+    const transfers=provider&&'verifyTransfer'in provider?provider as PaymentProvider&TransferProvider:undefined;
+    app.use('/api/v1',earningsRouter(dependencies.auth,new EarningsService(new OrderRepository(dependencies.auth.repository.pool),transfers,dependencies.auth.emailKey)));
   }
   app.use((_req, res) => res.status(404).json({ error: { code: 'NOT_FOUND', message: 'Route not found' }, meta: { requestId: res.locals.requestId } }));
   app.use(createErrorHandler(dependencies.logger));

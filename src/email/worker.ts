@@ -6,6 +6,7 @@ import { AuthRepository, rows } from '../auth/repository.js';
 import { unseal } from '../auth/crypto.js';
 
 const messageSchema = z.union([
+  z.object({to:z.email(),purpose:z.literal('payout_update'),sellerId:z.uuid(),payoutId:z.uuid().optional(),event:z.string().max(40),provider:z.enum(['fake','paystack_test','paystack_live'])}),
   z.object({to:z.email(),purpose:z.literal('order_update'),orderId:z.uuid(),event:z.string().max(40),provider:z.enum(['fake','paystack_test','paystack_live'])}),
   z.object({ to:z.email(),purpose:z.enum(['verify','reset']),token:z.string() }),
   z.object({ to:z.email(),purpose:z.literal('receipt'),orderId:z.uuid(),receiptId:z.uuid(),reference:z.string(),

@@ -42,14 +42,16 @@ export class OrderService {
       const clock=(await rows(db,`SELECT DATE_FORMAT(UTC_TIMESTAMP(6),'%Y-%m-%dT%H:%i:%s.%fZ') AS createdAt,
         DATE_FORMAT(DATE_ADD(UTC_TIMESTAMP(6),INTERVAL 15 MINUTE),'%Y-%m-%dT%H:%i:%s.%fZ') AS expiresAt`))[0]!;
       const id=randomUUID();
+      const config=(await rows(db,'SELECT version,seller_bps FROM commission_versions ORDER BY version DESC LIMIT 1 LOCK IN SHARE MODE'))[0]!;
+      const policy={...orderPolicy,version:`commission-${config.version}`,commissionVersion:Number(config.version),sellerCommissionBps:Number(config.seller_bps)};
       const suborders=snapshot.allocations.map(a=>{
-        const rate=a.sellerId===null?orderPolicy.companyCommissionBps:orderPolicy.sellerCommissionBps;
+        const rate=a.sellerId===null?policy.companyCommissionBps:policy.sellerCommissionBps;
         return {id:randomUUID(),...a,commissionBps:rate,commissionMinor:commissionMinor(a.itemsSubtotalMinor,rate),
           items:snapshot.items.filter(p=>p.sellerId===a.sellerId)};
       });
       const receipt={id,quoteId:input.quoteId,basketId:basket.id,currency:'NGN',paymentMethod:'online',
         itemsSubtotalMinor:snapshot.itemsSubtotalMinor,deliveryFeeMinor:snapshot.deliveryFeeMinor,totalMinor:snapshot.totalMinor,
-        fulfilment:snapshot.fulfilment,allocationPolicy:snapshot.allocationPolicy,policy:orderPolicy,suborders,
+        fulfilment:snapshot.fulfilment,allocationPolicy:snapshot.allocationPolicy,policy,suborders,
         quoteSnapshot:snapshot,createdAt:String(clock.createdAt),expiresAt:String(clock.expiresAt),status:'pending_payment',version:1};
       await db.execute(`INSERT INTO orders(id,basket_id,quote_id,user_id,guest_token_hash,snapshot,expires_at)
         VALUES (?,?,?,?,?,?,STR_TO_DATE(?,'%Y-%m-%dT%H:%i:%s.%fZ'))`,

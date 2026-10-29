@@ -11345,6 +11345,2152 @@
           ]
         }
       ]
+    },
+    {
+      "name": "B09",
+      "item": [
+        {
+          "name": "Setup: login seller",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.seller@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09SellerToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login other",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.other@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09OtherToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login admin",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.admin@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09AdminToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: login finance",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"b09.finance@example.test\",\n  \"password\": \"{{fixturePassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09FinanceToken',pm.response.json().data.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: held and available earnings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('NGN mode',()=>pm.expect(pm.response.json().data.currency==='NGN' && pm.response.json().data.provider==='fake').to.eql(true));",
+                  "pm.test('Held fixture remains held',()=>pm.expect(BigInt(pm.response.json().data.heldMinor)>=2250000n).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other seller isolation",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No foreign earnings',()=>pm.expect(pm.response.json().data.availableMinor==='0').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: unauthenticated earnings denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('UNAUTHENTICATED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller cannot request payouts",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-seller-denied"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 100000,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance cannot create administrator request",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-finance-denied"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 100000,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: submit encrypted synthetic bank",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/bank",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-bank"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bankCode\": \"058\",\n  \"accountNumber\": \"0001234567\",\n  \"accountName\": \"Synthetic Seller\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09BankId',pm.response.json().data.id);",
+                  "pm.environment.set('b09BankVersion',pm.response.json().data.version);",
+                  "pm.test('Verified synthetic account',()=>pm.expect(pm.response.json().data.status==='verified').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: bank replay",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/bank",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-bank"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bankCode\": \"058\",\n  \"accountNumber\": \"0001234567\",\n  \"accountName\": \"Synthetic Seller\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same bank',()=>pm.expect(pm.response.json().data.id===pm.environment.get('b09BankId')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: changed bank key conflict",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/seller/bank",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-bank"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bankCode\": \"058\",\n  \"accountNumber\": \"0001234568\",\n  \"accountName\": \"Synthetic Seller\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: masked seller bank view",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/bank",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Full account hidden',()=>pm.expect(!pm.response.text().includes('0001234567')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance bank review list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/finance/banks",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator cannot approve bank",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/banks/{{b09BankId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": {{b09BankVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: separate finance approves bank",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/banks/{{b09BankId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": {{b09BankVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Bank approved',()=>pm.expect(pm.response.json().data.status==='approved').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: read commission snapshot rule",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/commission",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09CommissionVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance cannot change commission",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/commission",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerBps\": 1000,\n  \"expectedVersion\": {{b09CommissionVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: version commission for future orders",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/commission",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerBps\": 1000,\n  \"expectedVersion\": {{b09CommissionVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: stale commission rejected",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/v1/admin/commission",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerBps\": 1000,\n  \"expectedVersion\": {{b09CommissionVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_COMMISSION_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: held funds cannot pay",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-held-denied"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 100000,\n  \"suborderIds\": [\n    \"{{b09HeldSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INSUFFICIENT_AVAILABLE_EARNINGS'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: payout below minimum denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-small-denied"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 99999,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_INPUT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator requests rejectable payout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-rejectable"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 100000,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09RejectedPayoutId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: payout exact replay",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-rejectable"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 100000,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Same payout',()=>pm.expect(pm.response.json().data.id===pm.environment.get('b09RejectedPayoutId')).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: changed payout conflict",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-rejectable"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 200000,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('IDEMPOTENCY_CONFLICT'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator approval denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/payouts/{{b09RejectedPayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller approval denied",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/payouts/{{b09RejectedPayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance rejects unsubmitted request",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/payouts/{{b09RejectedPayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"rejected\",\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Rejected',()=>pm.expect(pm.response.json().data.status==='rejected').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: rejected funds eligible again",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No reservation remains',()=>pm.expect(pm.response.json().data.reservedMinor==='0').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: repeated rejection is stale",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/payouts/{{b09RejectedPayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"rejected\",\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('STALE_PAYOUT_VERSION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: request eligible full fixture payout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-main-payout"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sellerId\": \"{{b09SellerId}}\",\n  \"amountMinor\": 4500000,\n  \"suborderIds\": [\n    \"{{b09EligibleSuborderId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09PayoutId',pm.response.json().data.id);",
+                  "pm.environment.set('b09TransferReference',pm.response.json().data.reference);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: requested money reserved",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Reserved',()=>pm.expect(BigInt(pm.response.json().data.reservedMinor)>=4500000n).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: other seller payout denied",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/payouts/{{b09PayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09OtherToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('NOT_FOUND'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance approves main payout",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/payouts/{{b09PayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: reconcile original transfer",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts/{{b09PayoutId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Succeeded',()=>pm.expect(pm.response.json().data.status==='succeeded').to.eql(true));",
+                  "pm.environment.set('b09PayoutVersion',pm.response.json().data.version);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: repeat transfer reconciliation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts/{{b09PayoutId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Still succeeded',()=>pm.expect(pm.response.json().data.status==='succeeded').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller payout details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/payouts/{{b09PayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator payout details",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/payouts/{{b09PayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller own payout list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: administrator payout list",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/admin/payouts",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: B08 audited return on paid-out fixture",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/orders/{{b09EligibleOrderId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "b09-refund-return"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"suborderId\": \"{{b09EligibleSuborderId}}\",\n  \"kind\": \"return\",\n  \"reason\": \"defective\",\n  \"exceptionReason\": \"Synthetic B09 late defect exception\",\n  \"lines\": [\n    {\n      \"productId\": \"{{b09ProductId}}\",\n      \"quantity\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201',()=>pm.response.to.have.status(201));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09ReturnId',pm.response.json().data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: B08 return approval",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b09ReturnId}}/review",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": 1,\n  \"reasonCode\": \"exception\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: B08 inspection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b09ReturnId}}/inspection",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expectedVersion\": 2,\n  \"disposition\": \"not_resellable\",\n  \"reasonCode\": \"damaged\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Setup: B08 refund reconciliation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/returns/{{b09ReturnId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.environment.set('b09RefundId',pm.response.json().data.refund.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: paid refund creates recovery not negative payout",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "const recovery=pm.response.json().data.recoveries.find(r=>r.refundId===pm.environment.get('b09RefundId'));pm.environment.set('b09RecoveryId',recovery.id);pm.environment.set('b09RecoveryVersion',recovery.version);",
+                  "pm.test('Nonnegative available',()=>pm.expect(BigInt(pm.response.json().data.availableMinor)>=0n).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: seller cannot approve recovery",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/recoveries/{{b09RecoveryId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": {{b09RecoveryVersion}},\n  \"amountMinor\": 2250000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: finance approves capped recovery",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/recoveries/{{b09RecoveryId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"approved\",\n  \"expectedVersion\": {{b09RecoveryVersion}},\n  \"amountMinor\": 2250000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: recovery and held balance stay distinct",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Held funds not consumed',()=>pm.expect(BigInt(pm.response.json().data.heldMinor)>=2250000n).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: settled payout cannot be rejected manually",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/finance/payouts/{{b09PayoutId}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09FinanceToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"rejected\",\n  \"expectedVersion\": {{b09PayoutVersion}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_PAYOUT_TRANSITION'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: forged transfer webhook denied",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhooks/paystack",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"transfer.success\",\n  \"data\": {\n    \"reference\": \"{{b09TransferReference}}\",\n    \"amount\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('Error code',()=>pm.expect(pm.response.json().error.code).to.eql('INVALID_WEBHOOK_SIGNATURE'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: signed transfer webhook schedules verification",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhooks/paystack",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"transfer.success\",\n  \"data\": {\n    \"reference\": \"{{b09TransferReference}}\",\n    \"amount\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b09Crypto=require('crypto-js');const raw=pm.variables.replaceIn(pm.request.body.raw);pm.request.headers.upsert({key:'x-paystack-signature',value:b09Crypto.HmacSHA512(raw,'b07-public-synthetic-webhook-secret').toString()});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: duplicate signed transfer webhook",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/payments/webhooks/paystack",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"transfer.success\",\n  \"data\": {\n    \"reference\": \"{{b09TransferReference}}\",\n    \"amount\": 1\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const b09Crypto=require('crypto-js');const raw=pm.variables.replaceIn(pm.request.body.raw);pm.request.headers.upsert({key:'x-paystack-signature',value:b09Crypto.HmacSHA512(raw,'b07-public-synthetic-webhook-secret').toString()});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: verify scheduled original transfer again",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/v1/admin/payouts/{{b09PayoutId}}/reconcile",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09AdminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No second payment',()=>pm.expect(pm.response.json().data.status==='succeeded').to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "New: final source-linked statement",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/seller/earnings",
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "B09 synthetic fake provider only. First run the documented guarded B09 fixture command and populate its eligible/held order/suborder IDs. Seven-day hold remains real policy; only new synthetic fixture dates are aged. See docs/api/B09.md.",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{b09SellerToken}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+                  "pm.test('Request ID',()=>pm.expect(pm.response.json().meta.requestId).to.eql(pm.response.headers.get('x-request-id')));",
+                  "pm.test('No negative available',()=>pm.expect(BigInt(pm.response.json().data.availableMinor)>=0n).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
