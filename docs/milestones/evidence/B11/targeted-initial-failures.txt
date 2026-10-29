@@ -1,0 +1,94 @@
+
+
+  B11 support and marketing boundaries
+    √ bounds plain-text messages and rejects attachments, author injection and malformed client IDs
+    1) requires bounded decimal history cursors and explicit thread versions
+    √ requires explicit versioned opt-in rather than implicit consent
+    √ restricts marketing to bounded plain text and blocks direct Gmail marketing sends
+
+  B11 real MySQL support, consent, suppression and email attempts
+    √ deduplicates concurrent thread creation and rejects changed client-key reuse
+    √ isolates owner threads, admits approved sellers and staff, and denies guests/finance (114ms)
+    √ persists encrypted messages/outbox atomically and deduplicates concurrent retries
+    √ handles staff assignment/close, owner reopen, stale decisions and closed-thread replay (50ms)
+    √ keeps chronological cursor history across service reconstruction and rejects stale roles/sessions (57ms)
+    √ requires explicit current consent and atomically freezes/deduplicates campaign audiences (55ms)
+    2) suppresses queued recipients on unsubscribe and never silently clears administrator suppression
+    3) checks consent again after an abandoned lease and retries with stable logical IDs
+    4) disables actual marketing transport and prevents concurrent workers from sending duplicate jobs
+    √ records transactional email attempts without exposing payloads or claiming recipient delivery (50ms)
+    √ serializes opt-out against final send authorization and rejects unverified consent (40ms)
+    √ stores only hashed public unsubscribe lookup and encrypted campaign/token bodies
+
+  B11 socket.io-client with real MySQL persistence and access checks
+    √ rejects missing/invalid authentication and finance chat connections
+    √ prevents cross-thread joins, sends and history even when a thread ID is known
+    √ acknowledges committed messages, retries the same client ID and emits through the outbox only (119ms)
+    √ fetches disconnected-client history after reconnect and provides the same HTTP fallback (60ms)
+    √ rechecks revoked sessions before delivery to an already-joined socket (84ms)
+    √ denies stale staff roles for room access and delivery (87ms)
+    √ recovers an abandoned outbox lease after server reconstruction without losing history (47ms)
+    √ shares message throttling between sockets and HTTP without duplicate persistence (165ms)
+
+
+  20 passing (51s)
+  4 failing
+
+  1) B11 support and marketing boundaries
+       requires bounded decimal history cursors and explicit thread versions:
+     SyntaxError: Cannot convert 1.2 to a BigInt
+      at BigInt (<anonymous>)
+      at Object.fn (src\support\validation.ts:6:93)
+      at inst._zod.check (node_modules\zod\v4\core\schemas.cjs:2658:23)
+      at runChecks (node_modules\zod\v4\core\schemas.cjs:94:35)
+      at inst._zod.run (node_modules\zod\v4\core\schemas.cjs:161:20)
+      at inst._zod.parse (node_modules\zod\v4\core\schemas.cjs:2220:43)
+      at eval (eval at compile (node_modules\zod\v4\core\doc.cjs:38:25), <anonymous>:6:35)
+      at inst._zod.parse (node_modules\zod\v4\core\schemas.cjs:1259:23)
+      at Object.safeParse (node_modules\zod\v4\core\parse.cjs:71:32)
+      at _.safeParse (node_modules\zod\v4\classic\schemas.cjs:269:22)
+      at Context.<anonymous> (test\unit\support.test.ts:14:91)
+      at process.processImmediate (node:internal/timers:534:21)
+
+  2) B11 real MySQL support, consent, suppression and email attempts
+       suppresses queued recipients on unsubscribe and never silently clears administrator suppression:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'queued'
+- 'suppressed'
+
+      + expected - actual
+
+      -queued
+      +suppressed
+
+      at Context.<anonymous> (test\integration\support.test.ts:84:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  3) B11 real MySQL support, consent, suppression and email attempts
+       checks consent again after an abandoned lease and retries with stable logical IDs:
+     AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '8cd7be3d-bc5b-4308-9703-8b3f1911ee32'
+- undefined
+
+      at Context.<anonymous> (test\integration\support.test.ts:90:162)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+  4) B11 real MySQL support, consent, suppression and email attempts
+       disables actual marketing transport and prevents concurrent workers from sending duplicate jobs:
+
+      AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+      + expected - actual
+
+      -0
+      +1
+
+      at Context.<anonymous> (test\integration\support.test.ts:96:146)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)

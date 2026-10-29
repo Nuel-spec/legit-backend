@@ -1,3 +1,4 @@
+import {supportCleanup} from '../support/schema.js';
 import {merchandisingCleanup} from '../merchandising/schema.js';
 import {paymentCleanup} from '../payments/schema.js';
 import {fulfilmentCleanup} from '../fulfilment/schema.js';
@@ -40,4 +41,4 @@ export const orderTables = [
     UNIQUE(order_id,order_version), FOREIGN KEY(order_id) REFERENCES orders(id), FOREIGN KEY(actor_id) REFERENCES users(id)
   ) ENGINE=InnoDB`
 ];
-export const orderCleanup = [...merchandisingCleanup,...earningsCleanup,...fulfilmentCleanup,...paymentCleanup,'order_events','inventory_reservations','order_lines','order_suborders','orders'];
+export const orderCleanup = [...supportCleanup,...merchandisingCleanup,...earningsCleanup,...fulfilmentCleanup,...paymentCleanup,'order_events','inventory_reservations','order_lines','order_suborders','orders'];

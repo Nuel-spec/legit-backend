@@ -42,3 +42,5 @@ await import('./generate-fulfilment-contracts.mjs');
 await import('./generate-earnings-contracts.mjs');
 
 await import('./generate-merchandising-contracts.mjs');
+
+await import('./generate-support-contracts.mjs');

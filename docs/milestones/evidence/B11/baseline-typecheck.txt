@@ -1,0 +1,1 @@
+29 October 2026: npm run typecheck at accepted B10 199022e; exit 0. No B11 feature tests run at readiness.

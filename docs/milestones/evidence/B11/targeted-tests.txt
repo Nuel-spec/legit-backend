@@ -1,0 +1,36 @@
+
+
+  B11 support and marketing boundaries
+    √ bounds plain-text messages and rejects attachments, author injection and malformed client IDs
+    √ requires bounded decimal history cursors and explicit thread versions
+    √ requires explicit versioned opt-in rather than implicit consent
+    √ restricts marketing to bounded plain text and blocks direct Gmail marketing sends
+
+  B11 real MySQL support, consent, suppression and email attempts
+    √ deduplicates concurrent thread creation and rejects changed client-key reuse
+    √ isolates owner threads, admits approved sellers and staff, and denies guests/finance (90ms)
+    √ persists encrypted messages/outbox atomically and deduplicates concurrent retries
+    √ handles staff assignment/close, owner reopen, stale decisions and closed-thread replay (46ms)
+    √ keeps chronological cursor history across service reconstruction and rejects stale roles/sessions (51ms)
+    √ requires explicit current consent and atomically freezes/deduplicates campaign audiences (45ms)
+    √ suppresses queued recipients on unsubscribe and never silently clears administrator suppression (90ms)
+    √ checks consent again after an abandoned lease and retries with stable logical IDs (90ms)
+    √ disables actual marketing transport and prevents concurrent workers from sending duplicate jobs (46ms)
+    √ records transactional email attempts without exposing payloads or claiming recipient delivery (44ms)
+    √ serializes opt-out against final send authorization and rejects unverified consent (48ms)
+    √ stores only hashed public unsubscribe lookup and encrypted campaign/token bodies
+    √ rejects audiences above 500 atomically without partial dispatch (3858ms)
+
+  B11 socket.io-client with real MySQL persistence and access checks
+    √ rejects missing/invalid authentication and finance chat connections
+    √ prevents cross-thread joins, sends and history even when a thread ID is known
+    √ acknowledges committed messages, retries the same client ID and emits through the outbox only (124ms)
+    √ fetches disconnected-client history after reconnect and provides the same HTTP fallback (64ms)
+    √ rechecks revoked sessions before delivery to an already-joined socket (118ms)
+    √ denies stale staff roles for room access and delivery (82ms)
+    √ recovers an abandoned outbox lease after server reconstruction without losing history (51ms)
+    √ shares message throttling between sockets and HTTP without duplicate persistence (196ms)
+    √ materializes durable order notifications only for the authenticated order owner (2410ms)
+
+
+  26 passing (58s)

@@ -1,4 +1,7 @@
 import express from 'express';
+import {supportRouter} from './support/router.js';
+import {SupportService} from './support/service.js';
+import {MarketingService} from './marketing/service.js';
 import helmet from 'helmet';
 import { randomUUID } from 'node:crypto';
 import type { Logger } from 'pino';
@@ -66,6 +69,7 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     app.use('/api/v1', sellerRouter(dependencies.auth, new SellerService(new SellerRepository(dependencies.auth.repository.pool))));
     app.use('/api/v1', catalogueRouter(dependencies.auth, new CatalogueService(new CatalogueRepository(dependencies.auth.repository.pool))));
     const contentRepo=new OrderRepository(dependencies.auth.repository.pool);
+    app.use('/api/v1',supportRouter(dependencies.auth,new SupportService(contentRepo,dependencies.auth.emailKey),new MarketingService(contentRepo,dependencies.auth.emailKey)));
     app.use('/api/v1',merchandisingRouter(dependencies.auth,new MerchandisingService(contentRepo),new ReportingService(contentRepo)));
     const baskets = new BasketRepository(dependencies.auth.repository.pool);
     app.use('/api/v1', basketRouter(dependencies.auth, new BasketService(baskets), new CheckoutService(baskets)));

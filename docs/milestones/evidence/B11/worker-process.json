@@ -1,0 +1,12 @@
+{
+  "database": "guarded disposable MySQL 8.4",
+  "checks": 8,
+  "passed": 8,
+  "failed": 0,
+  "controlledCrashAfterDurableLease": true,
+  "twoFreshCompiledRecoveryProcesses": true,
+  "oneSupportMessage": true,
+  "outboxRecovered": true,
+  "oneFakeMarketingArtifact": true,
+  "zeroProviderCalls": true
+}

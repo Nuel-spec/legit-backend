@@ -1,0 +1,15 @@
+
+> legit-hair-backend@0.1.0 seed:b11:local
+> node scripts/seed-b11.mjs --local-development
+
+{
+  "retainedDataReset": false,
+  "synthetic": true,
+  "customer": "b1111111-1111-4111-8111-111111111111",
+  "other": "b2222222-2222-4222-8222-222222222222",
+  "support": "b3333333-3333-4333-8333-333333333333",
+  "admin": "b4444444-4444-4444-8444-444444444444",
+  "finance": "b5555555-5555-4555-8555-555555555555",
+  "seller": "b6666666-6666-4666-8666-666666666666",
+  "emailJobId": "524dfca4-5ba4-4380-9c78-361a9bbc0913"
+}
