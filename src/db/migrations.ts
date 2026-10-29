@@ -14,6 +14,7 @@ import { seedBasketFixtures } from '../baskets/fixtures.js';
 import { orderTables } from '../orders/schema.js';
 import { paymentTables,paymentObservationTables } from '../payments/schema.js';
 import {fulfilmentTables} from '../fulfilment/schema.js';
+import {supportTables} from '../support/schema.js';
 import {merchandisingTables} from '../merchandising/schema.js';
 import {earningsTables} from '../earnings/schema.js';
 
@@ -33,7 +34,8 @@ export const migrations = [
   { id: '009_payment_observations', checksum: createHash('sha256').update(paymentObservationTables.join('\n')).digest('hex'), statements: paymentObservationTables },
   { id: '010_fulfilment_refunds', checksum: createHash('sha256').update(fulfilmentTables.join('\n')).digest('hex'), statements: fulfilmentTables },
   { id: '011_earnings_payouts', checksum: createHash('sha256').update(earningsTables.join('\n')).digest('hex'), statements: earningsTables },
-  { id: '012_reviews_merchandising', checksum: createHash('sha256').update(merchandisingTables.join('\n')).digest('hex'), statements: merchandisingTables }
+  { id: '012_reviews_merchandising', checksum: createHash('sha256').update(merchandisingTables.join('\n')).digest('hex'), statements: merchandisingTables },
+  { id: '013_support_notifications', checksum: createHash('sha256').update(supportTables.join('\n')).digest('hex'), statements: supportTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);

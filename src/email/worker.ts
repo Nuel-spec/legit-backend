@@ -6,6 +6,7 @@ import { AuthRepository, rows } from '../auth/repository.js';
 import { unseal } from '../auth/crypto.js';
 
 const messageSchema = z.union([
+  z.object({to:z.email(),purpose:z.literal('marketing'),subject:z.string().min(1).max(150),body:z.string().min(1).max(2000),unsubscribeToken:z.string().regex(/^[A-Za-z0-9_-]{43}$/)}),
   z.object({to:z.email(),purpose:z.literal('payout_update'),sellerId:z.uuid(),payoutId:z.uuid().optional(),event:z.string().max(40),provider:z.enum(['fake','paystack_test','paystack_live'])}),
   z.object({to:z.email(),purpose:z.literal('order_update'),orderId:z.uuid(),event:z.string().max(40),provider:z.enum(['fake','paystack_test','paystack_live'])}),
   z.object({ to:z.email(),purpose:z.enum(['verify','reset']),token:z.string() }),
@@ -36,15 +37,22 @@ export class EmailWorker {
         return undefined;
       }
       await db.execute("UPDATE email_jobs SET status='processing',attempts=attempts+1,lease_until=DATE_ADD(NOW(6),INTERVAL 60 SECOND),lease_id=? WHERE id=?", [leaseId, entry.id]);
+      await db.execute("INSERT INTO email_delivery_attempts(job_id,attempt,lease_id,status) VALUES (?,?,?,'attempted') ON DUPLICATE KEY UPDATE lease_id=VALUES(lease_id),status='attempted'",[entry.id,Number(entry.attempts)+1,leaseId]);
       return entry;
     });
     if (!job) return false;
+    let accepted=false;
     try {
       await this.transport.send(job.id, messageSchema.parse(unseal(job.payload, this.key)));
-      await this.repository.pool.execute("UPDATE email_jobs SET status='sent',payload=NULL,lease_until=NULL,lease_id=NULL,last_error=NULL WHERE id=? AND lease_id=?", [job.id, leaseId]);
+      accepted=true;
+      await this.repository.transaction(async db=>{
+        await db.execute("UPDATE email_jobs SET status='sent',payload=NULL,lease_until=NULL,lease_id=NULL,last_error=NULL WHERE id=? AND lease_id=?", [job.id, leaseId]);
+        await db.execute("UPDATE email_delivery_attempts SET status='transport_accepted' WHERE job_id=? AND attempt=? AND lease_id=?",[job.id,Number(job.attempts)+1,leaseId]);
+      });
     } catch {
       await this.repository.pool.execute(`UPDATE email_jobs SET status=?,last_error='DELIVERY_FAILED',lease_until=NULL,lease_id=NULL,
         available_at=DATE_ADD(NOW(6),INTERVAL ? SECOND) WHERE id=? AND lease_id=?`, [Number(job.attempts) + 1 >= 5 ? 'dead' : 'pending', Math.min(3600, 30 * 2 ** Number(job.attempts)), job.id, leaseId]);
+      await this.repository.pool.execute('UPDATE email_delivery_attempts SET status=? WHERE job_id=? AND attempt=? AND lease_id=?',[accepted?'outcome_unknown':'failed',job.id,Number(job.attempts)+1,leaseId]);
     }
     return true;
   }

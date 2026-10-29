@@ -18534,6 +18534,976 @@
           }
         }
       }
+    },
+    "/api/v1/support/threads": {
+      "post": {
+        "summary": "Customer/seller creates idempotent thread",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clientId",
+                  "subject"
+                ],
+                "properties": {
+                  "clientId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      },
+      "get": {
+        "summary": "Owner list or support/admin queue",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/support/threads/{id}": {
+      "get": {
+        "summary": "Authorized thread detail",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Versioned staff assignment/status or owner reopen",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "status",
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "open",
+                      "closed"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  },
+                  "assignedTo": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/support/threads/{id}/messages": {
+      "get": {
+        "summary": "Chronological authenticated HTTP history",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$",
+              "default": "0"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      },
+      "post": {
+        "summary": "Persist message plus outbox before response",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clientId",
+                  "body"
+                ],
+                "properties": {
+                  "clientId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/notifications": {
+      "get": {
+        "summary": "Own persisted order notifications",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$",
+              "default": "0"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/me/marketing": {
+      "get": {
+        "summary": "Own versioned consent state and text",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      },
+      "put": {
+        "summary": "Explicit opt in/out; cannot clear admin suppression",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "optedIn",
+                  "consentVersion",
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "optedIn": {
+                    "type": "boolean"
+                  },
+                  "consentVersion": {
+                    "type": "string",
+                    "enum": [
+                      "B11-marketing-v1"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967294
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/me/marketing/unsubscribe-token": {
+      "post": {
+        "summary": "Own unsubscribe-only capability",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/marketing/unsubscribe": {
+      "post": {
+        "summary": "Generic public idempotent unsubscribe",
+        "tags": [
+          "B11"
+        ],
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{43}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/marketing/campaigns": {
+      "post": {
+        "summary": "Administrator creates encrypted immutable campaign",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "clientId",
+                  "subject",
+                  "body"
+                ],
+                "properties": {
+                  "clientId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/marketing/campaigns/{id}/dispatch": {
+      "post": {
+        "summary": "Freeze max 500 opted-in recipients once; live sending disabled",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/marketing/campaigns/{id}": {
+      "get": {
+        "summary": "Administrator campaign delivery-state counts",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/marketing/suppressions": {
+      "post": {
+        "summary": "Administrator hard suppression",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "userId"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/notifications/email-jobs/{id}": {
+      "get": {
+        "summary": "Administrator metadata only; no payload or recipient contact",
+        "tags": [
+          "B11"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT / AMBIGUOUS_CREDENTIALS"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / SELLER_NOT_APPROVED"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "IDEMPOTENCY_CONFLICT / THREAD_CLOSED / STALE_THREAD_VERSION / STALE_CONSENT_VERSION / STALE_CAMPAIGN_VERSION"
+          },
+          "422": {
+            "description": "AUDIENCE_TOO_LARGE"
+          },
+          "429": {
+            "description": "RATE_LIMITED"
+          }
+        }
+      }
     }
   },
   "components": {

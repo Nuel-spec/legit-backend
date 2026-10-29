@@ -9,6 +9,7 @@ export function gmailOptions(user: string, pass: string) {
     logger: false, debug: false, tls: { minVersion: 'TLSv1.2' as const } };
 }
 export function emailContent(message: EmailMessage) {
+  if(message.purpose==='marketing')return {subject:message.subject,text:message.body+'\n\nUnsubscribe using the private token in your account preference workflow.'};
   if(message.purpose==='payout_update')return {subject:`${message.provider==='paystack_live'?'':'[TEST] '}Legit Hair payout update`,
     text:`Seller: ${message.sellerId}\nUpdate: ${message.event}\n${message.payoutId?`Payout: ${message.payoutId}\n`:''}View details through your authenticated seller account.`};
   if(message.purpose==='order_update')return {
@@ -38,6 +39,7 @@ export class GmailEmailTransport implements EmailTransport {
   }
   async verify() { await this.client.verify(); }
   async send(id: string, message: EmailMessage) {
+    if(message.purpose==='marketing')throw new Error('Live marketing is not approved');
     const result = await this.client.sendMail({ from: { name: 'Legit Hair', address: this.user },
       to: message.to, messageId: `<${id}@${this.user.split('@')[1]}>`, ...emailContent(message),
       disableFileAccess: true, disableUrlAccess: true });
