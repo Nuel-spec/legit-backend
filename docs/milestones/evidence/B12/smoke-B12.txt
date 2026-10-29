@@ -1,0 +1,98 @@
+newman
+
+Legit Hair Backend
+
+□ B12
+└ 1. Process health
+  GET http://127.0.0.1:62423/health [200 OK, 1.01kB, 45ms]
+  √  HTTP 200
+  √  Request ID present
+  √  Response contract
+
+└ 2. Migrated database ready
+  GET http://127.0.0.1:62423/ready [200 OK, 1.01kB, 7ms]
+  √  HTTP 200
+  √  Request ID present
+  √  Response contract
+
+└ 3. Request ID round trip
+  GET http://127.0.0.1:62423/health [200 OK, 973B, 7ms]
+  √  HTTP 200
+  √  Request ID present
+  √  Response contract
+
+└ 4. Public categories
+  GET http://127.0.0.1:62423/api/v1/categories [200 OK, 1.23kB, 8ms]
+  √  HTTP 200
+  √  Request ID present
+
+└ 5. Public product browse
+  GET http://127.0.0.1:62423/api/v1/products?limit=20 [200 OK, 10.07kB, 28ms]
+  √  HTTP 200
+  √  Request ID present
+
+└ 6. Bounded page size
+  GET http://127.0.0.1:62423/api/v1/products?limit=51 [400 Bad Request, 1.09kB, 8ms]
+  √  HTTP 400
+  √  Request ID present
+  √  Error code
+
+└ 7. Invalid product ID
+  GET http://127.0.0.1:62423/api/v1/products/not-a-uuid [400 Bad Request, 1.09kB, 10ms]
+  √  HTTP 400
+  √  Request ID present
+  √  Error code
+
+└ 8. Unknown query rejected
+  GET http://127.0.0.1:62423/api/v1/products?unexpected=true [400 Bad Request, 1.09kB, 6ms]
+  √  HTTP 400
+  √  Request ID present
+  √  Error code
+
+└ 9. Unknown route safe response
+  GET http://127.0.0.1:62423/api/v1/b12-missing?token=synthetic-secret [404 Not Found, 1.08kB, 10ms]
+  √  HTTP 404
+  √  Request ID present
+  √  Error code
+  √  Response contract
+
+└ 10. Guest support denied
+  GET http://127.0.0.1:62423/api/v1/support/threads [401 Unauthorized, 1.1kB, 7ms]
+  √  HTTP 401
+  √  Request ID present
+  √  Error code
+
+└ 11. Guest campaign creation denied
+  POST http://127.0.0.1:62423/api/v1/admin/marketing/campaigns [401 Unauthorized, 1.1kB, 8ms]
+  √  HTTP 401
+  √  Request ID present
+  √  Error code
+
+└ 12. Malformed JSON safely rejected
+  POST http://127.0.0.1:62423/api/v1/b12-missing [400 Bad Request, 1.06kB, 6ms]
+  √  HTTP 400
+  √  Request ID present
+  √  Error code
+  √  Response contract
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               12 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               12 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               36 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 1340ms                                    │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 10.53kB (approx)                         │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 12ms [min: 6ms, max: 45ms, s.d.: 11ms] │
+└───────────────────────────────────────────────────────────────┘
+(node:27868) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

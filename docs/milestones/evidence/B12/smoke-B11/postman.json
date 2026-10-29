@@ -1,0 +1,654 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B11 synthetic fake payments; no real provider acceptance; synthetic data only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 50,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 51,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 50,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 50,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 50,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 75,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 50,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Setup: login customer",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login support",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login finance",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: guest support denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance support queue denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer creates thread",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: thread exact replay",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Same thread",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: changed thread key conflict",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other customer thread denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer own list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: support shared queue",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer sends message",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: message exact retry",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Same message",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: changed message retry conflict",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: support replies",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: owner HTTP history",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Two committed messages",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: reconnect offset history",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Only later reply",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other history denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: owner cannot close",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: staff assigns and closes",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: closed thread rejects new message",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: committed message replay survives close",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: owner reopens",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: stale thread decision denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller can list own support",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: private notifications HTTP fallback",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: customer marketing preference",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: unknown consent terms rejected",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: explicit marketing opt in",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Opted in",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance cannot create campaigns",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator creates campaign",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: campaign exact replay",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Same campaign",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: campaign changed retry denied",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: support cannot dispatch marketing",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: freeze and dispatch audience once",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: dispatch exact retry",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: campaign queue metadata",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: own unsubscribe capability",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: public unsubscribe",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: repeated unsubscribe safe",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: opted out state",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Opted out",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator suppresses recipient",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: suppressed preference version",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Suppressed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: opt in cannot clear admin suppression",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Still suppressed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: support cannot see email job metadata",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator sees safe email metadata",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "No email payload",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: support still cannot read financial reports",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

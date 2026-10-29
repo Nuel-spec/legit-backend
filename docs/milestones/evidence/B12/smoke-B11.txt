@@ -1,0 +1,251 @@
+newman
+
+Legit Hair Backend
+
+□ B11
+└ Setup: login customer
+  POST http://127.0.0.1:62419/api/v1/auth/login [200 OK, 1.18kB, 411ms]
+  √  HTTP 200
+
+└ Setup: login other
+  POST http://127.0.0.1:62419/api/v1/auth/login [200 OK, 1.18kB, 351ms]
+  √  HTTP 200
+
+└ Setup: login support
+  POST http://127.0.0.1:62419/api/v1/auth/login [200 OK, 1.18kB, 535ms]
+  √  HTTP 200
+
+└ Setup: login admin
+  POST http://127.0.0.1:62419/api/v1/auth/login [200 OK, 1.18kB, 523ms]
+  √  HTTP 200
+
+└ Setup: login finance
+  POST http://127.0.0.1:62419/api/v1/auth/login [200 OK, 1.18kB, 494ms]
+  √  HTTP 200
+
+└ Setup: login seller
+  POST http://127.0.0.1:62419/api/v1/auth/login [200 OK, 1.18kB, 493ms]
+  √  HTTP 200
+
+└ New: guest support denied
+  POST http://127.0.0.1:62419/api/v1/support/threads [401 Unauthorized, 1.1kB, 9ms]
+  √  HTTP 401
+  √  Error code
+
+└ New: finance support queue denied
+  GET http://127.0.0.1:62419/api/v1/support/threads [403 Forbidden, 1.09kB, 22ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: customer creates thread
+  POST http://127.0.0.1:62419/api/v1/support/threads [201 Created, 1.21kB, 24ms]
+  √  HTTP 201
+
+└ New: thread exact replay
+  POST http://127.0.0.1:62419/api/v1/support/threads [201 Created, 1.21kB, 15ms]
+  √  HTTP 201
+  √  Same thread
+
+└ New: changed thread key conflict
+  POST http://127.0.0.1:62419/api/v1/support/threads [409 Conflict, 1.1kB, 12ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: other customer thread denied
+  GET http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f [404 Not Found, 1.09kB, 13ms]
+  √  HTTP 404
+  √  Error code
+
+└ New: customer own list
+  GET http://127.0.0.1:62419/api/v1/support/threads [200 OK, 1.23kB, 16ms]
+  √  HTTP 200
+
+└ New: support shared queue
+  GET http://127.0.0.1:62419/api/v1/support/threads [200 OK, 1.23kB, 18ms]
+  √  HTTP 200
+
+└ New: customer sends message
+  POST http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages [201 Created, 1.23kB, 33ms]
+  √  HTTP 201
+
+└ New: message exact retry
+  POST http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages [201 Created, 1.23kB, 20ms]
+  √  HTTP 201
+  √  Same message
+
+└ New: changed message retry conflict
+  POST http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages [409 Conflict, 1.1kB, 19ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: support replies
+  POST http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages [201 Created, 1.23kB, 23ms]
+  √  HTTP 201
+
+└ New: owner HTTP history
+  GET http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages?after=0 [200 OK, 1.46kB, 18ms]
+  √  HTTP 200
+  √  Two committed messages
+
+└ New: reconnect offset history
+  GET http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages?after=17 [200 OK, 1.25kB, 13ms]
+  √  HTTP 200
+  √  Only later reply
+
+└ New: other history denied
+  GET http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages?after=0 [404 Not Found, 1.09kB, 14ms]
+  √  HTTP 404
+  √  Error code
+
+└ New: owner cannot close
+  PATCH http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f [403 Forbidden, 1.09kB, 20ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: staff assigns and closes
+  PATCH http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f [200 OK, 1.24kB, 20ms]
+  √  HTTP 200
+
+└ New: closed thread rejects new message
+  POST http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages [409 Conflict, 1.1kB, 19ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: committed message replay survives close
+  POST http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f/messages [201 Created, 1.23kB, 19ms]
+  √  HTTP 201
+
+└ New: owner reopens
+  PATCH http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f [200 OK, 1.24kB, 18ms]
+  √  HTTP 200
+
+└ New: stale thread decision denied
+  PATCH http://127.0.0.1:62419/api/v1/support/threads/b9330d23-218c-4fa8-a1f2-e812e3d3556f [409 Conflict, 1.1kB, 14ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: seller can list own support
+  GET http://127.0.0.1:62419/api/v1/support/threads [200 OK, 1.05kB, 15ms]
+  √  HTTP 200
+
+└ New: private notifications HTTP fallback
+  GET http://127.0.0.1:62419/api/v1/notifications?after=0 [200 OK, 1.05kB, 14ms]
+  √  HTTP 200
+
+└ New: customer marketing preference
+  GET http://127.0.0.1:62419/api/v1/me/marketing [200 OK, 1.21kB, 14ms]
+  √  HTTP 200
+
+└ New: unknown consent terms rejected
+  PUT http://127.0.0.1:62419/api/v1/me/marketing [400 Bad Request, 1.09kB, 12ms]
+  √  HTTP 400
+  √  Error code
+
+└ New: explicit marketing opt in
+  PUT http://127.0.0.1:62419/api/v1/me/marketing [200 OK, 1.21kB, 20ms]
+  √  HTTP 200
+  √  Opted in
+
+└ New: finance cannot create campaigns
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns [403 Forbidden, 1.09kB, 13ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: administrator creates campaign
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns [201 Created, 1.1kB, 19ms]
+  √  HTTP 201
+
+└ New: campaign exact replay
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns [201 Created, 1.1kB, 16ms]
+  √  HTTP 201
+  √  Same campaign
+
+└ New: campaign changed retry denied
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns [409 Conflict, 1.1kB, 13ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: support cannot dispatch marketing
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns/312c0054-45a5-4a00-abf7-8e53ea566b81/dispatch [403 Forbidden, 1.09kB, 14ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: freeze and dispatch audience once
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns/312c0054-45a5-4a00-abf7-8e53ea566b81/dispatch [200 OK, 1.1kB, 22ms]
+  √  HTTP 200
+
+└ New: dispatch exact retry
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/campaigns/312c0054-45a5-4a00-abf7-8e53ea566b81/dispatch [200 OK, 1.09kB, 12ms]
+  √  HTTP 200
+
+└ New: campaign queue metadata
+  GET http://127.0.0.1:62419/api/v1/admin/marketing/campaigns/312c0054-45a5-4a00-abf7-8e53ea566b81 [200 OK, 1.15kB, 15ms]
+  √  HTTP 200
+
+└ New: own unsubscribe capability
+  POST http://127.0.0.1:62419/api/v1/me/marketing/unsubscribe-token [200 OK, 1.08kB, 18ms]
+  √  HTTP 200
+
+└ New: public unsubscribe
+  POST http://127.0.0.1:62419/api/v1/marketing/unsubscribe [200 OK, 1.04kB, 18ms]
+  √  HTTP 200
+
+└ New: repeated unsubscribe safe
+  POST http://127.0.0.1:62419/api/v1/marketing/unsubscribe [200 OK, 1.04kB, 14ms]
+  √  HTTP 200
+
+└ New: opted out state
+  GET http://127.0.0.1:62419/api/v1/me/marketing [200 OK, 1.21kB, 14ms]
+  √  HTTP 200
+  √  Opted out
+
+└ New: administrator suppresses recipient
+  POST http://127.0.0.1:62419/api/v1/admin/marketing/suppressions [200 OK, 1.04kB, 19ms]
+  √  HTTP 200
+
+└ New: suppressed preference version
+  GET http://127.0.0.1:62419/api/v1/me/marketing [200 OK, 1.21kB, 16ms]
+  √  HTTP 200
+  √  Suppressed
+
+└ New: opt in cannot clear admin suppression
+  PUT http://127.0.0.1:62419/api/v1/me/marketing [200 OK, 1.21kB, 26ms]
+  √  HTTP 200
+  √  Still suppressed
+
+└ New: support cannot see email job metadata
+  GET http://127.0.0.1:62419/api/v1/admin/notifications/email-jobs/105722d2-3cb7-41ac-a310-eb43f377a2bf [403 Forbidden, 1.09kB, 17ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: administrator sees safe email metadata
+  GET http://127.0.0.1:62419/api/v1/admin/notifications/email-jobs/105722d2-3cb7-41ac-a310-eb43f377a2bf [200 OK, 1.15kB, 16ms]
+  √  HTTP 200
+  √  No email payload
+
+└ New: support still cannot read financial reports
+  GET http://127.0.0.1:62419/api/v1/admin/reports/sales?from=2026-10-01T00:00:00Z&to=2026-11-01T00:00:00Z&provider=fake [403 Forbidden, 1.09kB, 17ms]
+  √  HTTP 403
+  √  Error code
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                50 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                50 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                75 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 8.1s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 9.75kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 71ms [min: 9ms, max: 535ms, s.d.: 148ms] │
+└─────────────────────────────────────────────────────────────────┘
+(node:27864) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

@@ -1,0 +1,1 @@
+{"database":"isolated MySQL 8.4","provider":"fake","checks":7,"passed":7,"failed":0,"lostResponseRecoveredByNewProcess":true,"secondProcessNoWork":true,"singleProviderRefund":true,"singleRefundLedger":true,"singleSuccessNotification":true,"stockRestoredOnce":true,"consumedReservationRetained":true}

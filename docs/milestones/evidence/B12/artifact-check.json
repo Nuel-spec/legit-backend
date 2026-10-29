@@ -1,0 +1,8 @@
+{
+  "requests": 12,
+  "brokenOpenApiReferences": 0,
+  "populatedRuntimeCapabilities": 0,
+  "appliedSchemaFilesUnchanged": 11,
+  "stagedFilesScanned": 58,
+  "knownPrivateValueLeaks": 0
+}

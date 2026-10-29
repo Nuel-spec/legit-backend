@@ -1,0 +1,13 @@
+{
+  "database": "isolated MySQL 8.4",
+  "provider": "fake",
+  "checks": 6,
+  "passed": 6,
+  "failed": 0,
+  "firstProcessReconciled": 1,
+  "secondProcessReconciled": 0,
+  "receiptLedgerOutboxUnique": true,
+  "reservationConsumed": true,
+  "expiryProcessDidNotReleasePaidStock": true,
+  "paidStatusAndStockPersisted": true
+}

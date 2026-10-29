@@ -1,0 +1,201 @@
+newman
+
+Legit Hair Backend
+
+□ B06
+└ Login seller
+  POST http://127.0.0.1:49953/api/v1/auth/login [200 OK, 1.18kB, 383ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Login other
+  POST http://127.0.0.1:49953/api/v1/auth/login [200 OK, 1.18kB, 439ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Login admin
+  POST http://127.0.0.1:49953/api/v1/auth/login [200 OK, 1.18kB, 556ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Public delivery configuration
+  GET http://127.0.0.1:49953/api/v1/checkout/options [200 OK, 2.19kB, 21ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Create customer basket
+  POST http://127.0.0.1:49953/api/v1/baskets [201 Created, 1.12kB, 34ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Set seller line
+  POST http://127.0.0.1:49953/api/v1/baskets/items [200 OK, 1.21kB, 40ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Set company line
+  POST http://127.0.0.1:49953/api/v1/baskets/items [200 OK, 1.21kB, 29ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Quote mixed basket
+  POST http://127.0.0.1:49953/api/v1/checkout/quotes [201 Created, 2.32kB, 40ms]
+  √  HTTP 201
+  √  Request ID
+
+└ COD disabled
+  POST http://127.0.0.1:49953/api/v1/orders [400 Bad Request, 1.1kB, 20ms]
+  √  HTTP 400
+  √  Request ID
+  √  Error code
+
+└ Create reserved mixed order
+  POST http://127.0.0.1:49953/api/v1/orders [201 Created, 4.15kB, 79ms]
+  √  HTTP 201
+  √  Request ID
+  √  Snapshots and commissions
+
+└ Replay checkout
+  POST http://127.0.0.1:49953/api/v1/orders [201 Created, 4.15kB, 19ms]
+  √  HTTP 201
+  √  Request ID
+  √  Same order
+
+└ Changed checkout retry denied
+  POST http://127.0.0.1:49953/api/v1/orders [409 Conflict, 1.1kB, 20ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ Read customer order
+  GET http://127.0.0.1:49953/api/v1/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289 [200 OK, 4.14kB, 22ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Other customer denied
+  GET http://127.0.0.1:49953/api/v1/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289 [404 Not Found, 1.09kB, 40ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ Admin inspection
+  GET http://127.0.0.1:49953/api/v1/admin/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289 [200 OK, 4.14kB, 10ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Paid transition denied
+  PATCH http://127.0.0.1:49953/api/v1/admin/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289/status [400 Bad Request, 1.09kB, 12ms]
+  √  HTTP 400
+  √  Request ID
+  √  Error code
+
+└ Customer failure transition denied
+  PATCH http://127.0.0.1:49953/api/v1/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289/status [403 Forbidden, 1.09kB, 14ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ Cancel customer order
+  PATCH http://127.0.0.1:49953/api/v1/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289/status [200 OK, 4.14kB, 28ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Repeated stale cancellation denied
+  PATCH http://127.0.0.1:49953/api/v1/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289/status [409 Conflict, 1.1kB, 15ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ Cancelled order retained
+  GET http://127.0.0.1:49953/api/v1/orders/c7cea25f-1fcc-423f-b754-7c5fbd10d289 [200 OK, 4.14kB, 46ms]
+  √  HTTP 200
+  √  Request ID
+  √  Cancelled
+
+└ Create guest basket
+  POST http://127.0.0.1:49953/api/v1/baskets [201 Created, 1.18kB, 16ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Set guest line
+  POST http://127.0.0.1:49953/api/v1/baskets/items [200 OK, 1.21kB, 24ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Quote guest basket
+  POST http://127.0.0.1:49953/api/v1/checkout/quotes [201 Created, 2.08kB, 19ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Create guest order
+  POST http://127.0.0.1:49953/api/v1/orders [201 Created, 3.63kB, 25ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Replay guest order credential
+  POST http://127.0.0.1:49953/api/v1/orders [201 Created, 3.63kB, 11ms]
+  √  HTTP 201
+  √  Request ID
+  √  Same credential and order
+
+└ Track guest order
+  GET http://127.0.0.1:49953/api/v1/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee [200 OK, 3.56kB, 10ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Guest basket secret cannot track order
+  GET http://127.0.0.1:49953/api/v1/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee [401 Unauthorized, 1.1kB, 8ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ Unauthenticated tracking denied
+  GET http://127.0.0.1:49953/api/v1/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee [401 Unauthorized, 1.1kB, 8ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ Customer cannot read guest order
+  GET http://127.0.0.1:49953/api/v1/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee [404 Not Found, 1.09kB, 11ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ Admin failure releases guest order
+  PATCH http://127.0.0.1:49953/api/v1/admin/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee/status [200 OK, 3.55kB, 17ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Failed order retained
+  GET http://127.0.0.1:49953/api/v1/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee [200 OK, 3.55kB, 10ms]
+  √  HTTP 200
+  √  Request ID
+  √  Failed
+
+└ Terminal order cannot cancel
+  PATCH http://127.0.0.1:49953/api/v1/orders/ec05c7ff-88d2-4c1d-b2e7-8cb462f12aee/status [409 Conflict, 1.11kB, 9ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                32 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                32 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                79 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 5.2s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 39.18kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 63ms [min: 8ms, max: 556ms, s.d.: 129ms] │
+└─────────────────────────────────────────────────────────────────┘
+(node:10188) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
