@@ -14,6 +14,7 @@ import { seedBasketFixtures } from '../baskets/fixtures.js';
 import { orderTables } from '../orders/schema.js';
 import { paymentTables,paymentObservationTables } from '../payments/schema.js';
 import {fulfilmentTables} from '../fulfilment/schema.js';
+import {merchandisingTables} from '../merchandising/schema.js';
 import {earningsTables} from '../earnings/schema.js';
 
 // Applied B01 SQL and checksum remain immutable.
@@ -31,7 +32,8 @@ export const migrations = [
   { id: '008_payments_receipts', checksum: createHash('sha256').update(paymentTables.join('\n')).digest('hex'), statements: paymentTables },
   { id: '009_payment_observations', checksum: createHash('sha256').update(paymentObservationTables.join('\n')).digest('hex'), statements: paymentObservationTables },
   { id: '010_fulfilment_refunds', checksum: createHash('sha256').update(fulfilmentTables.join('\n')).digest('hex'), statements: fulfilmentTables },
-  { id: '011_earnings_payouts', checksum: createHash('sha256').update(earningsTables.join('\n')).digest('hex'), statements: earningsTables }
+  { id: '011_earnings_payouts', checksum: createHash('sha256').update(earningsTables.join('\n')).digest('hex'), statements: earningsTables },
+  { id: '012_reviews_merchandising', checksum: createHash('sha256').update(merchandisingTables.join('\n')).digest('hex'), statements: merchandisingTables }
 ];
 export async function migrate(pool: DatabasePool) {
   await assertDatabase(pool);

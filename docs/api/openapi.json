@@ -17728,6 +17728,812 @@
           }
         }
       }
+    },
+    "/api/v1/products/{id}/reviews": {
+      "get": {
+        "summary": "Public approved reviews for a visible product",
+        "tags": [
+          "B10"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/reviews": {
+      "post": {
+        "summary": "Create completed-purchase review",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "rating",
+                  "body",
+                  "orderId",
+                  "productId"
+                ],
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 2000
+                  },
+                  "orderId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "productId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/reviews/{id}": {
+      "patch": {
+        "summary": "Owner edit returns review to pending",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "rating",
+                  "body",
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "rating": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 10,
+                    "maxLength": 2000
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reviews": {
+      "get": {
+        "summary": "Administrator review queue",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reviews/{id}": {
+      "patch": {
+        "summary": "Administrator moderation",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "decision",
+                  "expectedVersion",
+                  "reasonCode"
+                ],
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "approved",
+                      "rejected"
+                    ]
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  },
+                  "reasonCode": {
+                    "type": "string",
+                    "enum": [
+                      "appropriate",
+                      "spam",
+                      "abuse",
+                      "personal_data",
+                      "irrelevant"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/banners": {
+      "get": {
+        "summary": "Visible published banners in current UTC schedule",
+        "tags": [
+          "B10"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/banners": {
+      "get": {
+        "summary": "Administrator banner management",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create audited banner",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "body",
+                  "imageId",
+                  "targetType",
+                  "targetId",
+                  "status",
+                  "startsAt",
+                  "endsAt"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "imageId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "targetType": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "category"
+                    ]
+                  },
+                  "targetId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "published",
+                      "archived"
+                    ]
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/banners/{id}": {
+      "put": {
+        "summary": "Versioned banner replacement",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "body",
+                  "imageId",
+                  "targetType",
+                  "targetId",
+                  "status",
+                  "startsAt",
+                  "endsAt",
+                  "expectedVersion"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 150
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "imageId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "targetType": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "category"
+                    ]
+                  },
+                  "targetId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "draft",
+                      "published",
+                      "archived"
+                    ]
+                  },
+                  "startsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "endsAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "nullable": true
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4294967294
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reports/{kind}": {
+      "get": {
+        "summary": "Admin/finance reports: UTC period events or explicitly current source balances",
+        "tags": [
+          "B10"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sales",
+                "refunds",
+                "commissions",
+                "earnings",
+                "payouts",
+                "recoveries",
+                "balances"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "UTC Z, seconds precision; inclusive from, exclusive to; at most 31 days. Balances are current rather than historical."
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "UTC Z, seconds precision; inclusive from, exclusive to; at most 31 days. Balances are current rather than historical."
+          },
+          {
+            "in": "query",
+            "name": "provider",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fake",
+                "paystack_test",
+                "paystack_live"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "json",
+                "csv"
+              ],
+              "default": "json"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Source-separated NGN report. JSON totals cover whole range, not current page; CSV complete up to 5000 rows.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT"
+          },
+          "401": {
+            "description": "UNAUTHENTICATED"
+          },
+          "403": {
+            "description": "FORBIDDEN / REVIEW_NOT_ELIGIBLE"
+          },
+          "404": {
+            "description": "NOT_FOUND"
+          },
+          "409": {
+            "description": "REVIEW_EXISTS / STALE_REVIEW_VERSION / STALE_BANNER_VERSION"
+          },
+          "422": {
+            "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          }
+        }
+      }
     }
   },
   "components": {

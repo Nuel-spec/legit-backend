@@ -1,0 +1,22 @@
+
+> legit-hair-backend@0.1.0 seed:b10:local
+> node scripts/seed-b10.mjs --local-development
+
+{
+  "synthetic": true,
+  "retainedDataReset": false,
+  "sellerId": "91919191-9191-4191-8191-919191919191",
+  "productId": "96969696-9696-4696-8696-969696969696",
+  "eligible": {
+    "orderId": "7d9be4ba-f5ae-4848-845a-9cb231605c20",
+    "suborderId": "92e75e31-5c72-46b6-a3b7-5af3c0212bf2"
+  },
+  "held": {
+    "orderId": "b527f655-defb-4b1e-9f06-f503f3732557",
+    "suborderId": "cdec9e40-130c-4116-9faf-4766d0fa4d77"
+  },
+  "buyerId": "10101010-1010-4010-8010-101010101010",
+  "reviewOrderId": "c4cdc3a0-2d1e-466e-8ca4-83b7a1cd4061",
+  "reviewSuborderId": "b98fc5cb-5d2b-48fb-82c9-9872300ae912",
+  "imageId": "fe244731-61c5-4e32-9aa6-8fef49c79d14"
+}

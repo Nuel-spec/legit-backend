@@ -1,0 +1,25 @@
+
+
+  B10 content validation and spreadsheet-safe exports
+    √ neutralizes formulas after whitespace, controls, Unicode format and compatibility characters
+    √ quotes commas, quotes and newlines without changing safe text
+    √ requires bounded ratings, plain text and UUID purchase links
+    √ bounds UTC ranges and rejects reversed, overly long and unknown report inputs
+    √ restricts banner targets/schedules and moderation reasons
+
+  B10 real MySQL reviews, banners and financial reports
+    √ allows a completed purchaser, hides pending/rejected reviews and publishes approved negative ratings
+    √ denies guests, nonpurchasers, wrong products and unpaid/undelivered purchases (73ms)
+    √ serializes duplicate creates and edits, and returns edits to pending (47ms)
+    √ separates moderation from finance/support and rechecks revoked sessions (69ms)
+    √ blocks full-refund new reviews and edits, but partial refunds retain eligibility (128ms)
+    √ hides reviews and banners when catalogue visibility changes
+    √ enforces banner schedule, versioning and administrator permissions (74ms)
+    √ rolls content mutations back when audit fails and persists through service restart
+    √ reconciles captured sales, paid units, refunds and original commissions without join duplication (74ms)
+    √ reports confirmed transfers/reversals by ledger event date, never request date or pending state (489ms)
+    √ isolates providers, range boundaries and support/finance privileges with CSV downloads (98ms)
+    √ keeps existing paid-unit popularity and category-related product visibility
+
+
+  17 passing (49s)

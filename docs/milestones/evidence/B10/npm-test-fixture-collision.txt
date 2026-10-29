@@ -1,0 +1,322 @@
+
+> legit-hair-backend@0.1.0 test
+> npm run test:unit && npm run test:api && npm run test:integration
+
+
+> legit-hair-backend@0.1.0 test:unit
+> mocha --import=tsx test/unit/**/*.test.ts
+
+
+
+  authentication cryptography and input boundaries
+    √ salts scrypt passwords, verifies correctly and rejects incorrect passwords (1164ms)
+    √ authenticates encrypted job payloads and rejects wrong keys/tampering
+    √ requires a durable key and prevents a fake production sender
+    √ normalizes email, bounds passwords and rejects address ownership injection
+
+  B05 integer minor-unit arithmetic
+    √ calculates exact line extensions and totals without floating point rounding
+    √ rejects unsafe totals including unsafe intermediate multiplication
+    √ rejects negative, fractional and non-finite money and quantities
+    √ allocates one delivery charge proportionally with deterministic remainder ties
+    √ rounds indicative USD exactly half up and rejects a zero rate or overflow
+    √ strictly validates item quantities, expected prices, versions and injection
+    √ requires an explicit configured pickup address/fee and permits an unset USD rate
+    √ redacts guest credentials in structured logger fields, headers and merge bodies
+
+  B04 catalogue input and actual image decoding
+    √ accepts one configuration in integer NGN and rejects variants, prices, status and popularity injection
+    √ bounds stock deltas/versions and validates filter ranges and pagination
+    √ decodes PNG/JPEG/WebP and re-encodes a metadata-free WebP
+    √ rejects spoofed, corrupt, active, oversized and excessive-pixel images (84ms)
+
+  configuration and logging
+    √ requires database configuration without exposing values
+    √ rejects invalid ports and environments
+    √ permits MariaDB only for explicit loopback development and keeps tests on MySQL
+    √ prevents test commands from using application or production schemas
+    √ fails boot with a nonzero exit and safe output before listening (829ms)
+    √ redacts known structured secret fields
+
+  database engine boundaries
+    √ rejects MariaDB and other MySQL versions in the MySQL verification path
+    √ requires the supported XAMPP MariaDB series when MariaDB is selected
+
+  B09 bank/transfer contracts and payout bounds
+    √ normalizes account-holder names conservatively and rejects malformed bank/payout input
+    √ normalizes authoritative transfer associations and validates reference syntax
+    √ uses official bank resolution and recipient creation without retaining raw details in public views
+    √ submits a stable original reference then verifies authoritative recipient/amount/status
+    √ redacts provider errors and does not treat failed HTTP or missing transfer as success
+
+  Gmail transactional email
+    √ validates Gmail credentials and allows configured Gmail in production
+    √ requires encrypted Gmail delivery with bounded timeouts and no SMTP logging
+    √ renders verification and reset instructions without HTML or API GET links
+    √ submits actual SMTP envelope/content and propagates provider failure without fake fallback
+
+  B08 refund contracts and exact reversals
+    √ reconciles cumulative integer allocation without floating point or over-allocation
+    √ normalizes uint64 refund IDs and validates provider fields
+    √ uses exact Paystack refund contract and reconciles merchant note rather than blindly posting twice
+    √ redacts provider failure and marks lifecycle email test mode without access secrets
+    √ preserves bare numeric uint64 transaction and refund IDs in Paystack JSON
+
+  B10 content validation and spreadsheet-safe exports
+    √ neutralizes formulas after whitespace, controls, Unicode format and compatibility characters
+    √ quotes commas, quotes and newlines without changing safe text
+    √ requires bounded ratings, plain text and UUID purchase links
+    √ bounds UTC ranges and rejects reversed, overly long and unknown report inputs
+    √ restricts banner targets/schedules and moderation reasons
+
+  B06 order policy and validation
+    √ rounds seller commission half up with exact safe integer arithmetic
+    √ rejects unsafe amounts and invalid commission inputs
+    √ scopes stable tracking credentials to one order and source secret
+    √ rejects client totals, paid transitions and malformed checkout
+
+  B07 Paystack contracts and receipt safety
+    √ authenticates exact raw bytes with SHA512 and rejects malformed or forged signatures
+    √ normalizes order metadata, integer money and opaque uint64 provider IDs
+    √ pins server API origin, NGN amount, channels, reference and order association
+    √ preserves numeric uint64 IDs in actual JSON and rejects unsafe redirects/provider errors
+    √ forbids fake production payments and rejects invalid keys/callback configuration
+    √ rejects callback/client total injection and renders a secret-free clearly labelled receipt email
+
+  B03 seller validation
+    √ accepts both seller types and requires a business name for businesses
+    √ rejects identity data, role/status injection and invalid contacts
+    √ requires a bounded integer version and structured decision without free text
+
+
+  56 passing (2s)
+
+
+> legit-hair-backend@0.1.0 test:api
+> mocha --import=tsx test/api/**/*.test.ts
+
+
+
+  operational API
+    √ returns health independently of database availability
+    √ returns ready with the envelope and caller request ID
+    √ returns safe 503 and recovers when the database returns
+    √ replaces unsafe request IDs and keeps concurrent requests distinct
+    √ handles unknown versioned routes without echoing URL secrets
+    √ sanitizes parser errors and body size failures
+    √ sanitizes unexpected async errors in both response and logs
+
+
+  7 passing (108ms)
+
+
+> legit-hair-backend@0.1.0 test:integration
+> mocha --import=tsx --timeout 15000 test/integration/**/*.test.ts
+
+
+
+  B02 real MySQL authentication, ownership and recovery
+    √ registers customer only, normalizes email, rejects duplicates/invalid input and queues encrypted email atomically (1050ms)
+    √ handles concurrent duplicate registration using the unique email constraint (429ms)
+    √ rejects expired/consumed verification tokens and accepts only one concurrent verification (377ms)
+    √ rejects wrong/missing credentials, hides session IDs and logs no tokens (1288ms)
+    √ rotates refresh tokens, invalidates old access and durably revokes the family on reuse (840ms)
+    √ serializes simultaneous refresh reuse: one rotation, then family revocation (661ms)
+    √ rejects expired access, refresh and session lifetimes and revokes both tokens on logout (990ms)
+    √ uses generic email-request replies and single-use reset with expiry, password change and all-session revocation (2014ms)
+    √ resending verification invalidates the older token and never exposes it in HTTP (350ms)
+    √ enforces address ownership on list, read, update and delete and rejects forbidden roles (1332ms)
+    √ persists rate limits across instances and returns safe 429 with retry header (212ms)
+    √ rolls back database and outbox together when a transaction fails
+    √ serializes logout against refresh without leaving a live replacement session (635ms)
+    √ serializes a shared rate bucket across concurrent callers
+    √ retries failed mail durably, uses concurrent leases and erases successful payloads (333ms)
+    √ recovers expired worker leases and parks exhausted jobs without infinite retries (333ms)
+    √ does not acknowledge a job after losing its lease; wrong encryption keys retry safely (333ms)
+
+  B05 real MySQL basket credential and ownership foundations
+    √ returns a guest credential once, stores only its hash and omits it on reads/logs
+    √ isolates guest credentials and returns identical denial for missing/other-owned IDs
+    √ serializes concurrent customer creation and returns exactly one persistent basket
+    √ isolates customer baskets from other customers and guest credentials (43ms)
+    √ rejects ambiguous or malformed credentials and never falls back to guest creation
+    √ rejects client-controlled ownership and staff basket access
+    √ rechecks revoked sessions before returning customer data
+    √ recovers interrupted migration without losing guest access or basket state (38ms)
+    √ rate limits anonymous creation without persisting excess baskets (353ms)
+
+  B04 real MySQL catalogue, uploads and stock invariants
+    √ creates safe drafts, company products and idempotent product submissions (68ms)
+    √ manages categories as admin only, rejects duplicate slugs, and hides inactive categories/products (52ms)
+    √ rejects missing authentication, unapproved sellers and role/identity/variant/status injection (53ms)
+    √ prevents cross-seller detail/content/stock/upload/delete changes and staff impersonation (95ms)
+    √ keeps drafts and their image bytes private until admin publication and after unpublication (79ms)
+    √ requires an image for publication and forces content changes back to draft (63ms)
+    √ rejects spoofed, corrupt, wrong-type and oversized HTTP uploads without rows or leaked input (79ms)
+    √ bounds image count, enforces versions, removes bytes atomically and unpublishes on image edits (209ms)
+    √ serializes competing decrements and prevents negative stock with durable replay (74ms)
+    √ serializes identical stock retries and rejects changed payloads for the same key (47ms)
+    √ enforces stock upper bounds and rolls adjustment/audit back on persistence failure (44ms)
+    √ immediately hides suspended sellers and denies existing-session writes (68ms)
+    √ applies stable search, metadata/price filters, sorts, pagination and same-category related products (176ms)
+    √ exposes owned/admin low-stock lists and disallows role/session races inside transactions
+    √ recovers partial migration recording with retained images, products, stock and audits (82ms)
+    √ rechecks seller approval after waiting for a concurrent suspension lock
+    √ hides published products and images when their category is deactivated (65ms)
+
+  B05 real MySQL basket items, merges and delivery quotations
+    √ sets absolute quantities, durably replays mutations and rejects changed retries/stale versions (94ms)
+    √ serializes identical concurrent retries and competing versioned quantity edits (61ms)
+    √ enforces guest/customer ownership and strict quantities, prices and idempotency input (93ms)
+    √ rejects unpublished/inactive/suspended/out-of-stock products and safely removes unavailable items (134ms)
+    √ enforces 50 distinct products and refuses a merge that would add a 51st item (436ms)
+    √ merges matching quantities once under concurrent retries and disables the consumed guest credential (104ms)
+    √ rejects over-limit, unavailable and stale-price merges atomically without consuming the guest basket (122ms)
+    √ allows only one of two customers to consume the same guest basket concurrently (87ms)
+    √ quotes a mixed seller/company guest basket with one NGN fee, exact allocation, expiry and safe replay (95ms)
+    √ rejects unsupported Lagos addresses, inactive pickup, empty baskets and stale basket versions (112ms)
+    √ expires quotes and replays their original ID without extending their validity (80ms)
+    √ requires acknowledgement of changed catalogue prices and invalidates quotes after basket edits (115ms)
+    √ invalidates existing quotes on stock, category, suspension and delivery configuration changes (90ms)
+    √ manages Lagos zones and pickup only as administrator with version/audit controls (74ms)
+    √ quotes pickup after explicit administrator configuration without accepting a delivery address (84ms)
+    √ keeps USD unset until admin configuration and snapshots an indicative rounded rate without USD settlement (114ms)
+    √ isolates private quote snapshots across guest/customer accounts and revoked sessions (113ms)
+    √ recovers additive migration recording and service restart with retained basket/quote/idempotency data (87ms)
+    √ rolls back item and quote writes when durable operation recording fails (43ms)
+    √ waits for a real seller suspension lock and rejects a quote after the suspension commits
+
+  B09 real MySQL earnings, finance approval and transfer recovery
+    √ backfills append-only source entries once and separates unpaid, held and seven-day available earnings (181ms)
+    √ encrypts/masks bank data, verifies name and requires finance approval (57ms)
+    √ snapshots versioned commissions for new orders without rewriting historical orders (161ms)
+    √ enforces seller isolation and rejects customer/seller/administrator payout approval (176ms)
+    √ reserves requests atomically, prevents parallel oversubscription and deduplicates exact replay (138ms)
+    √ cannot pay held earnings and releases finance-rejected reservations exactly once (134ms)
+    √ deduplicates worker transfers and records one paid ledger/email effect (238ms)
+    √ recovers timeout/lost response using original reference after restart without another POST (201ms)
+    √ keeps unknown and OTP transfers pending/reserved and never permits manual rejection after submission (192ms)
+    √ restores provider-failed allocation once and allows a new explicitly approved request (202ms)
+    √ reconciles a later provider reversal with compensating entries exactly once (177ms)
+    √ quarantines mismatched recipient/amount/domain results without releasing or claiming payment (145ms)
+    √ blocks unsubmitted payouts after bank replacement or new return request (219ms)
+    √ reverses refunded held/available net and commission without creating a recovery before payout (207ms)
+    √ requires finance-approved recovery offsets after paid refunds and never pays a negative available amount (468ms)
+    √ merges B08 external observations with actual refund debt instead of recovering twice (226ms)
+    √ releases prior recovery offsets when the original paid transfer is reversed (347ms)
+    √ handles refund arrival while a transfer outcome is unknown and records recovery after eventual success (245ms)
+    √ validates raw signed transfer webhooks and ignores embedded success until verification (193ms)
+    √ runs provider calls outside the financial transaction and recovers abandoned leases (171ms)
+    √ rolls back a failed paid-ledger write then recovers the original transfer (164ms)
+    √ keeps bank and provider details out of encrypted notification contents and logs (155ms)
+    √ recovers additive migration recording and preserves append-only source entries across restart (135ms)
+    √ prevents self approval even after the requesting administrator becomes a finance user (106ms)
+    √ keeps synthetic earnings and recoveries out of a live provider balance (94ms)
+    √ recovers only the actually paid portion of a full refund after a partial payout (185ms)
+    √ flags prolonged provider uncertainty without releasing the reserved original transfer (185ms)
+
+  B08 real MySQL fulfilment, returns and refund recovery
+    √ rejects unpaid fulfilment, delivery jumps and stale versions; derives coherent progress (157ms)
+    √ isolates owner, guest basket secret, staff and cross-seller operations through HTTP (159ms)
+    √ follows pickup states and prevents using shipment states for pickup (87ms)
+    √ rejects premature/out-of-window returns and permits audited administrator exception (115ms)
+    √ deduplicates concurrent return requests and caps quantities across different keys (116ms)
+    √ approves partial then full fault refunds with exact delivery and commission reversals (176ms)
+    √ does not refund outbound delivery on change of mind and restocks once after inspection (127ms)
+    √ requires receipt inspection and refuses missing goods as a refund-ready return (93ms)
+    √ serializes cancellation with dispatch and restores consumed stock once on approval (102ms)
+    √ rejects cancellation after dispatch without restoring stock (69ms)
+    √ recovers lost provider response after service reconstruction without a second POST (107ms)
+    √ leaves delayed/timeout refunds pending and reconciles once across concurrent workers (129ms)
+    √ quarantines mismatched refund results without financial reversal (106ms)
+    √ records provider failures without claiming success or retrying a new refund (87ms)
+    √ makes network calls outside order locks and recovers expired submitting leases (98ms)
+    √ refunds verified late payment once without a paid receipt or inventory resurrection (88ms)
+    √ caps finance recovery at seller net reversal and records idempotent finance review (123ms)
+    √ encrypts unique lifecycle notifications and sends them through the existing outbox (191ms)
+    √ retains additive migration recovery and disabled COD
+    √ keeps approval valid after a timely request ages beyond the return window (91ms)
+    √ rolls back refund ledger/outbox persistence failure and recovers the same provider refund (132ms)
+    √ escalates unresolved refund after 72 hours with an audited owner-visible review state (105ms)
+    √ rejects amount injection, forged refund callbacks and revoked administrator sessions (91ms)
+    √ handles administrator failed delivery without falsely recording customer delivery or early restocking (112ms)
+    √ keeps mixed-seller progress incomplete until every portion completes and scopes seller lists (129ms)
+    √ serializes a real cancellation-request/dispatch race without both conflicting operations succeeding (72ms)
+
+  B10 real MySQL reviews, banners and financial reports
+    1) "before each" hook for "allows a completed purchaser, hides pending/rejected reviews and publishes approved negative ratings"
+
+  real MySQL 8.4 foundation (isolated schema only)
+    √ fails readiness before migration, applies clean migrations and becomes ready (311ms)
+    √ serializes concurrent migration runs without duplicate records (315ms)
+    √ recovers from DDL completion before migration recording (275ms)
+    √ rejects migration drift and restores readiness after repair
+    √ seeds a synthetic fixture idempotently (2327ms)
+    √ fails readiness for an unavailable real connection without leaking credentials
+
+  B06 real MySQL orders and inventory reservations
+    √ atomically snapshots a mixed order, commissions and one delivery fee, then empties the basket (122ms)
+    √ returns one order for concurrent identical checkout keys and conflicts on changed reuse (92ms)
+    √ lets exactly one competing guest reserve the last unit (108ms)
+    √ rolls back all order records, stock and basket changes if event persistence fails (85ms)
+    √ replays guest checkout after service restart without storing plaintext tracking secrets (83ms)
+    √ isolates order credentials, other customers, staff and revoked sessions (175ms)
+    √ rejects expired quotes and stock, price, publication, category, seller or configuration changes (180ms)
+    √ disables COD and rejects injected totals and unauthorised failure/paid transitions (94ms)
+    √ cancels once, persists release across restart and rejects invalid/stale transitions (101ms)
+    √ releases administrative failure and races expiry workers exactly once (147ms)
+    √ serializes cancellation against expiry and lazily releases overdue reads (171ms)
+    √ protects reservation release capacity against administrator stock corrections (87ms)
+    √ rolls back a failed release and recovers it exactly once after restart (211ms)
+    √ waits for a catalogue stock lock and rechecks committed stock before reservation (170ms)
+    √ recovers partial migration 007 and retains immutable applied checksums and order data (107ms)
+
+  B07 real MySQL payments, webhook reconciliation and receipts
+    √ initializes one server-authoritative reference under concurrent identical keys and rejects changed retries (87ms)
+    √ confirms payment atomically with consumed inventory, one receipt, capture ledger, email and paid units (107ms)
+    √ deduplicates concurrent verification, receipt and ledger writes across service reconstruction (70ms)
+    √ verifies signatures over raw whitespace, rejects forged/tampered payloads and schedules duplicate webhooks durably (105ms)
+    √ does not trust callback status or a webhook amount and leaves browser-only orders unpaid (59ms)
+    √ quarantines wrong amount, currency, reference, email, order metadata and provider domain without receipts (403ms)
+    √ recovers a lost initialization response with the same persisted reference and no second provider initialize (79ms)
+    √ keeps verification timeouts retryable without false paid state and recovers via worker (113ms)
+    √ runs initialization and verification network boundaries with no order transaction lock held (67ms)
+    √ flags success after expiry without resurrecting stock or issuing a paid receipt (67ms)
+    √ flags success after cancellation or failure and never re-reserves the released last unit (163ms)
+    √ quarantines a provider transaction ID reused for another order (131ms)
+    √ serializes expiry/cancellation against payment; only the winning lifecycle can consume or release (60ms)
+    √ rechecks expiry after waiting for a product lock during successful confirmation (2169ms)
+    √ rolls all settlement effects back on persistence failure and succeeds once after restart (76ms)
+    √ protects guest/customer receipts and payment references from other owners, staff and revoked sessions (185ms)
+    √ leases reconciliation work safely, retries abandoned leases and escalates unresolved attempts after 72 hours (157ms)
+    √ delivers a paid receipt through the existing encrypted email outbox without duplicating jobs on verify (79ms)
+    √ reruns partial migration 008 and preserves payment/receipt state (161ms)
+
+  B03 real MySQL seller onboarding and administrative decisions
+    √ accepts individuals and businesses as pending with identity disabled and preserves customer access
+    √ rejects unauthenticated, unverified, staff and malformed applications (56ms)
+    √ serializes duplicate applications and reports conflict without modifying the original
+    √ enforces ownership and denies customer and staff administrative decisions/audit (137ms)
+    √ prevents self approval even if an applicant later becomes administrator
+    √ provides administrator-only review and bounded cursor pagination (52ms)
+    √ approves without verifying identity, audits structured decisions and immediately gates suspension (77ms)
+    √ makes concurrent decisions and stale retries safe with one version and audit record
+    √ rejects invalid transitions, missing sellers, free-text identity and malformed versions (70ms)
+    √ rechecks roles and revoked sessions inside writes, independently of earlier authentication
+    √ rolls status and version back if audit persistence fails
+    √ serializes suspension with an in-flight restricted transaction and denies later access
+    √ rate limits repeated applications without creating additional profiles (173ms)
+    √ keeps identity submission disabled and stores no identity or consent payload
+    √ recovers an interrupted additive migration and persists approval across service restart (51ms)
+
+
+  171 passing (2m)
+  1 failing
+
+  1) B10 real MySQL reviews, banners and financial reports
+       "before each" hook for "allows a completed purchaser, hides pending/rejected reviews and publishes approved negative ratings":
+     Error: Duplicate entry 'b09.finance@example.test' for key 'users.email'
+      at seedEarningsFixtures (src\earnings\fixtures.ts:26:29)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async seedMerchandisingFixtures (src\merchandising\fixtures.ts:16:11)
+      at async Context.<anonymous> (test\integration\merchandising.test.ts:33:64)

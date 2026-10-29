@@ -1,0 +1,239 @@
+node : (node:19992) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+At line:2 char:103
++ ... es/newman/index.js'; node scripts/verify-b10-postman.mjs 2>&1 | Tee-O ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:19992) [D...ts.F_OK instead:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+Legit Hair Backend
+
+□ B10
+└ Setup: login buyer
+  POST http://127.0.0.1:61617/api/v1/auth/login [200 OK, 1.18kB, 359ms]
+  √  HTTP 200
+
+└ Setup: login admin
+  POST http://127.0.0.1:61617/api/v1/auth/login [200 OK, 1.18kB, 332ms]
+  √  HTTP 200
+
+└ Setup: login finance
+  POST http://127.0.0.1:61617/api/v1/auth/login [200 OK, 1.18kB, 334ms]
+  √  HTTP 200
+
+└ Setup: login support
+  POST http://127.0.0.1:61617/api/v1/auth/login [200 OK, 1.18kB, 328ms]
+  √  HTTP 200
+
+└ Setup: login other
+  POST http://127.0.0.1:61617/api/v1/auth/login [200 OK, 1.18kB, 334ms]
+  √  HTTP 200
+
+└ New: public reviews initially empty
+  GET http://127.0.0.1:61617/api/v1/products/96969696-9696-4696-8696-969696969696/reviews [200 OK, 1.05kB, 10ms]
+  √  HTTP 200
+  √  Fixture has no reviews
+
+└ New: guest review denied
+  POST http://127.0.0.1:61617/api/v1/reviews [401 Unauthorized, 1.1kB, 6ms]
+  √  HTTP 401
+  √  Error code
+
+└ New: nonpurchaser denied
+  POST http://127.0.0.1:61617/api/v1/reviews [403 Forbidden, 1.1kB, 19ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: eligible buyer submits review
+  POST http://127.0.0.1:61617/api/v1/reviews [201 Created, 1.1kB, 24ms]
+  √  HTTP 201
+  √  Pending moderation
+
+└ New: duplicate review denied
+  POST http://127.0.0.1:61617/api/v1/reviews [409 Conflict, 1.1kB, 23ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: pending review hidden
+  GET http://127.0.0.1:61617/api/v1/products/96969696-9696-4696-8696-969696969696/reviews [200 OK, 1.05kB, 4ms]
+  √  HTTP 200
+  √  Hidden
+
+└ New: finance cannot moderate
+  PATCH http://127.0.0.1:61617/api/v1/admin/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [403 Forbidden, 1.09kB, 15ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: support cannot moderate
+  PATCH http://127.0.0.1:61617/api/v1/admin/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [403 Forbidden, 1.09kB, 13ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: administrator queue
+  GET http://127.0.0.1:61617/api/v1/admin/reviews [200 OK, 1.24kB, 15ms]
+  √  HTTP 200
+
+└ New: approve negative rating
+  PATCH http://127.0.0.1:61617/api/v1/admin/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [200 OK, 1.1kB, 24ms]
+  √  HTTP 200
+
+└ New: approved review public
+  GET http://127.0.0.1:61617/api/v1/products/96969696-9696-4696-8696-969696969696/reviews [200 OK, 1.24kB, 7ms]
+  √  HTTP 200
+  √  Published one-star review
+
+└ New: other customer edit denied
+  PATCH http://127.0.0.1:61617/api/v1/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [404 Not Found, 1.09kB, 25ms]
+  √  HTTP 404
+  √  Error code
+
+└ New: buyer edits review
+  PATCH http://127.0.0.1:61617/api/v1/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [200 OK, 1.1kB, 18ms]
+  √  HTTP 200
+
+└ New: edited review hidden again
+  GET http://127.0.0.1:61617/api/v1/products/96969696-9696-4696-8696-969696969696/reviews [200 OK, 1.05kB, 8ms]
+  √  HTTP 200
+  √  Pending edit hidden
+
+└ New: stale moderation denied
+  PATCH http://127.0.0.1:61617/api/v1/admin/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [409 Conflict, 1.1kB, 11ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: reject inappropriate content
+  PATCH http://127.0.0.1:61617/api/v1/admin/reviews/59a94505-0ab8-46a6-a0c3-dc49d4f856c6 [200 OK, 1.1kB, 12ms]
+  √  HTTP 200
+
+└ New: rejected review hidden
+  GET http://127.0.0.1:61617/api/v1/products/96969696-9696-4696-8696-969696969696/reviews [200 OK, 1.05kB, 9ms]
+  √  HTTP 200
+  √  Rejected hidden
+
+└ New: invalid rating denied
+  POST http://127.0.0.1:61617/api/v1/reviews [400 Bad Request, 1.09kB, 9ms]
+  √  HTTP 400
+  √  Error code
+
+└ New: finance cannot publish banner
+  POST http://127.0.0.1:61617/api/v1/admin/banners [403 Forbidden, 1.09kB, 17ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: administrator creates draft banner
+  POST http://127.0.0.1:61617/api/v1/admin/banners [201 Created, 1.1kB, 23ms]
+  √  HTTP 201
+
+└ New: draft banner hidden
+  GET http://127.0.0.1:61617/api/v1/banners [200 OK, 1.05kB, 16ms]
+  √  HTTP 200
+  √  Draft hidden
+
+└ New: publish banner
+  PUT http://127.0.0.1:61617/api/v1/admin/banners/cd0bfc2e-0414-4560-a045-a6327f75b3cd [200 OK, 1.1kB, 43ms]
+  √  HTTP 200
+
+└ New: published banner public
+  GET http://127.0.0.1:61617/api/v1/banners [200 OK, 1.41kB, 13ms]
+  √  HTTP 200
+  √  Banner visible
+
+└ New: stale banner change denied
+  PUT http://127.0.0.1:61617/api/v1/admin/banners/cd0bfc2e-0414-4560-a045-a6327f75b3cd [409 Conflict, 1.1kB, 27ms]
+  √  HTTP 409
+  √  Error code
+
+└ New: archive banner
+  PUT http://127.0.0.1:61617/api/v1/admin/banners/cd0bfc2e-0414-4560-a045-a6327f75b3cd [200 OK, 1.1kB, 23ms]
+  √  HTTP 200
+
+└ New: support reports denied
+  GET http://127.0.0.1:61617/api/v1/admin/reports/sales?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [403 Forbidden, 1.09kB, 19ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: buyer reports denied
+  GET http://127.0.0.1:61617/api/v1/admin/reports/sales?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [403 Forbidden, 1.09kB, 11ms]
+  √  HTTP 403
+  √  Error code
+
+└ New: finance sales report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/sales?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 1.93kB, 19ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: finance refunds report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/refunds?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 1.34kB, 24ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: finance commissions report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/commissions?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 2.03kB, 27ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: finance earnings report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/earnings?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 1.35kB, 17ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: finance payouts report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/payouts?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 1.26kB, 26ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: finance recoveries report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/recoveries?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 1.29kB, 14ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: finance balances report
+  GET http://127.0.0.1:61617/api/v1/admin/reports/balances?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake [200 OK, 2.16kB, 14ms]
+  √  HTTP 200
+  √  Fake source isolated
+
+└ New: safe sales CSV export
+  GET http://127.0.0.1:61617/api/v1/admin/reports/sales?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=fake&format=csv [200 OK, 1.48kB, 15ms]
+  √  HTTP 200
+  √  CSV
+  √  Download
+
+└ New: live source remains separate
+  GET http://127.0.0.1:61617/api/v1/admin/reports/sales?from=2026-10-28T17:23:26Z&to=2026-10-30T17:23:26Z&provider=paystack_live [200 OK, 1.31kB, 16ms]
+  √  HTTP 200
+  √  Live source labelled
+
+└ New: invalid range denied
+  GET http://127.0.0.1:61617/api/v1/admin/reports/sales?from=2026-10-28T17:23:26Z&to=2026-10-28T17:23:26Z&provider=fake [400 Bad Request, 1.09kB, 11ms]
+  √  HTTP 400
+  √  Error code
+
+└ New: existing paid popularity
+  GET http://127.0.0.1:61617/api/v1/products?sort=popularity [200 OK, 2.84kB, 8ms]
+  √  HTTP 200
+
+└ New: existing related products
+  GET http://127.0.0.1:61617/api/v1/products/96969696-9696-4696-8696-969696969696/related [200 OK, 1.07kB, 8ms]
+  √  HTTP 200
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                44 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                44 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                75 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 6.2s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 12.95kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 4ms, max: 359ms, s.d.: 102ms] │
+└─────────────────────────────────────────────────────────────────┘
