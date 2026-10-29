@@ -1,6 +1,6 @@
 # B11 executed results — 29 October 2026
 
-Status READY_FOR_REVIEW, not owner-accepted. B10 accepted; B11 policies approved. Synthetic local evidence; no external provider, production, remote CI or owner GUI acceptance inferred.
+Status ACCEPTED on 30 October 2026. Owner reported completion of all 50 manual Postman requests and explicitly accepted B11; this is owner-reported manual completion, not an independently captured GUI assertion report. Automated evidence below is unchanged. B10 accepted; B11 policies approved. Synthetic local evidence; no external provider, production, remote CI or independently captured owner GUI assertions inferred.
 
 | Executed command/check | Actual result | evidence/B11/ |
 | --- | --- | --- |
