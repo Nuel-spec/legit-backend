@@ -6,4 +6,6 @@ Refunds reconcile original net/commission, paid exposure becomes a finance-revie
 
 Validation: lint/typecheck/build; 229 tests (51 unit, 7 API, 171 real MySQL); 54 Postman requests/142 assertions; eight compiled-process recovery checks. Private MariaDB backup/additive 011/readiness and guarded additive synthetic manual fixtures passed. Test-provider acceptance skipped without credentials, zero real transfer calls.
 
-Risks/gates: migration before updated lifecycle code (financial mutex/config records required), preserve ledger/provider references before rollback, production throughput/ledger grants/restore review, actual Paystack/account liquidity/fees/public webhook/Gmail evidence and owner acceptance. No merge/deploy/B10 authorised.
+29 October 2026: owner reported completion of all 54 B09 manual Postman requests, explicitly stated "I accept B09", and authorised pushing to GitHub. B09 is ACCEPTED. Manual completion is owner-reported, not an independently captured full GUI assertion report; existing automated evidence is unchanged. Paystack provider/public webhook/Gmail/production gates remain. No merge, deployment or B10 implementation authorised.
+
+Risks/gates: migration before updated lifecycle code (financial mutex/config records required), preserve ledger/provider references before rollback, production throughput/ledger grants/restore review, actual Paystack/account liquidity/fees/public webhook/Gmail evidence. No merge/deploy/B10 authorised.

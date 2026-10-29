@@ -1,6 +1,8 @@
 # B09 executed results — 28 October 2026
 
-Status READY_FOR_REVIEW, not accepted. B08 accepted; B09 policies approved. Synthetic fixture/provider evidence only; no real transfer, bank verification, public webhook or Gmail acceptance inferred.
+Status ACCEPTED as of 29 October 2026. 29 October 2026: owner reported completion of all 54 B09 manual Postman requests, explicitly stated "I accept B09", and authorised pushing to GitHub. B09 is ACCEPTED. Manual completion is owner-reported, not an independently captured full GUI assertion report; existing automated evidence is unchanged. Paystack provider/public webhook/Gmail/production gates remain. No merge, deployment or B10 implementation authorised.
+
+Original executed verification below is unchanged. B08 accepted; B09 policies approved. Synthetic fixture/provider evidence only; no real transfer, bank verification, public webhook or Gmail acceptance inferred.
 
 | Executed command/check | Actual result | evidence/B09/ |
 | --- | --- | --- |
