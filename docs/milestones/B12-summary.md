@@ -1,6 +1,6 @@
 # B12 release hardening and backend handover — 30 October 2026
 
-Status READY_FOR_REVIEW; local scope complete, owner acceptance pending. B11 accepted at 9691814; B12 explicitly authorised. Branch feature/B12-release-hardening-handover. Hosting/domain deferred by owner. No staging/live deployment, live messages, live money movement or merge authorised.
+Status ACCEPTED; owner explicitly accepted B12 on 30 October 2026 after reporting completion of all 12 manual Postman requests and authorised pushing to GitHub. Manual completion is owner-reported, not an independently captured GUI assertion report; existing automated evidence is unchanged. B11 accepted at 9691814; B12 explicitly authorised. Branch feature/B12-release-hardening-handover. Hosting/domain deferred by owner. No staging/live deployment, live messages, live money movement or merge authorised.
 
 ## Completed local scope
 
@@ -26,6 +26,6 @@ Runtime: src/{app,config,server,errors}.ts, src/db/database.ts, src/support/real
 
 ## Manual review and remaining gates
 
-Restart the backend, import maintained collection/Local environment, preserve baseUrl and run **B12's 12 requests** in order. No new fixture IDs are needed. Health/readiness are unversioned `/health` and `/ready`; expected negative statuses are passing checks. Full release smoke is documented separately and resets only the guarded disposable MySQL schema. Do not export populated credentials. Owner manual completion/B12 acceptance remains pending.
+Restart the backend, import maintained collection/Local environment, preserve baseUrl and run **B12's 12 requests** in order. No new fixture IDs are needed. Health/readiness are unversioned `/health` and `/ready`; expected negative statuses are passing checks. Full release smoke is documented separately and resets only the guarded disposable MySQL schema. Do not export populated credentials. Owner reported completion of all 12 requests and explicitly accepted B12 on 30 October 2026. This does not establish independent GUI assertion or provider evidence.
 
 Hosting/region/budget/domain and operational owners remain deferred. Selected-host DNS/HTTPS/proxy/origin, MySQL TLS/grants, supervision/monitoring, production-like sustained capacity, backups/PITR/restore, staffing/retention and provider/public webhook/Gmail/live-marketing gates remain explicit. Local verification does not authorise staging/live deployment or money movement. Deliver backend handover for owner review; there is no B13.

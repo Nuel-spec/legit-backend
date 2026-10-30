@@ -1,6 +1,6 @@
 # B12 executed results — 30 October 2026
 
-Status READY_FOR_REVIEW; local scope complete, owner acceptance pending. Owner accepted B11 at 9691814 and authorised B12; B12 is not owner-accepted. All data and provider adapters used below are synthetic/local. No live deployment, external message, public webhook delivery or money movement is claimed.
+Status ACCEPTED; owner accepted B12 on 30 October 2026 and authorised pushing to GitHub after reporting completion of all 12 manual Postman requests. This is owner-reported completion, not independently captured GUI assertion evidence. Existing automated results below are unchanged. Owner previously accepted B11 at 9691814 and authorised B12. All data and provider adapters used below are synthetic/local. No live deployment, external message, public webhook delivery or money movement is claimed.
 
 | Executed command/check | Actual result | evidence/B12/ |
 | --- | --- | --- |
@@ -62,4 +62,4 @@ Console outputs were captured with `2>&1 | Tee-Object docs/milestones/evidence/B
 
 ## Unexecuted external gates
 
-No Paystack/Dojah/Gmail/live marketing calls executed. Provider acceptance/public webhook and real inbox delivery remain pending. Hosting/domain were explicitly deferred. Nginx/systemd/HTTPS/DNS renewal, remote production MySQL TLS/grants, selected-host supervision/load/restore/PITR, owner manual completion and B12 acceptance are not inferred from local results. The Linux templates are preparation, not an installed service.
+No Paystack/Dojah/Gmail/live marketing calls executed. Provider acceptance/public webhook and real inbox delivery remain pending. Hosting/domain were explicitly deferred. Nginx/systemd/HTTPS/DNS renewal, remote production MySQL TLS/grants and selected-host supervision/load/restore/PITR remain unverified deployment gates. Owner manual completion and B12 acceptance were separately reported in chat; they are not inferred from local results. The Linux templates are preparation, not an installed service.

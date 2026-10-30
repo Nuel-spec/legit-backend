@@ -1,6 +1,6 @@
 # B12 backend handover
 
-Prepared 30 October 2026. B11 was explicitly accepted at 9691814; B12 is authorised for local hardening and preparation. Hosting, region, operating budget and domain are deferred by the owner. These templates are reviewable preparation, not an executed staging or production deployment. No live deployment, messages or money movement is authorised.
+Prepared 30 October 2026. B11 was explicitly accepted at 9691814; B12 was explicitly accepted on 30 October 2026 after owner-reported completion of all 12 manual Postman requests; pushing the feature branch to GitHub is authorised. Hosting, region, operating budget and domain are deferred by the owner. These templates are reviewable preparation, not an executed staging or production deployment. No live deployment, messages or money movement is authorised.
 
 ## Ownership and scope
 
@@ -49,6 +49,6 @@ See evidence/B12/load.json via the milestone report for actual hardware/timings.
 
 ## Provider and owner gates
 
-Paystack test collections/refunds/transfers, public signed webhook delivery and real Gmail receipt remain unaccepted unless separately evidenced. Local fake scenarios never satisfy those gates. Live marketing also needs sender/provider, unsubscribe UI/headers and policy approval; it stays disabled. Hosting, grants/TLS, DNS/HTTPS/renewal, production restore, capacity, supervision/alerts, staffing/retention and explicit release approval remain outstanding. B12 owner acceptance is separate from its executed local checks.
+Paystack test collections/refunds/transfers, public signed webhook delivery and real Gmail receipt remain unaccepted unless separately evidenced. Local fake scenarios never satisfy those gates. Live marketing also needs sender/provider, unsubscribe UI/headers and policy approval; it stays disabled. Hosting, grants/TLS, DNS/HTTPS/renewal, production restore, capacity, supervision/alerts, staffing/retention and explicit release approval remain outstanding. B12 owner acceptance was explicitly received on 30 October 2026, separately from its executed local checks; it does not authorise deployment or live money movement.
 
 Official references reviewed for these runbooks: [MySQL dump](https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html), [mysql2 TLS configuration](https://sidorares.github.io/node-mysql2/docs/examples/connections/create-pool#pooloptionsssl), [Express proxy trust](https://expressjs.com/en/guide/behind-proxies/), [Nginx WebSocket forwarding](https://nginx.org/en/docs/http/websocket.html), and [supported Node releases](https://nodejs.org/en/about/previous-releases). Node 24 remains an LTS line; no major runtime migration was introduced.
