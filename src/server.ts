@@ -15,15 +15,19 @@ try {
   const logger = createLogger(config.logLevel);
   const pool = createPool(config.db);
   const auth=new AuthService(new AuthRepository(pool),emailKey);
-  const server = createApp({ logger, ready: () => checkReady(pool), auth }).listen(config.port, () => {
+  let stopping = false;
+  const server = createApp({ logger,trustProxy:config.trustProxy, ready: () => {
+    if(stopping)return Promise.reject(new Error('Draining'));
+    return checkReady(pool);
+  }, auth }).listen(config.port,config.host, () => {
     logger.info({ port: config.port }, 'server listening');
     void assertDatabase(pool)
       .then(() => logger.info('Database connected successfully'))
       .catch(() => logger.error('Database connection failed. Check database configuration and availability.'));
   });
-  const realtime=attachRealtime(server,auth,new SupportService(new OrderRepository(pool),emailKey));
+  const realtime=attachRealtime(server,auth,new SupportService(new OrderRepository(pool),emailKey),true,
+    ()=>logger.error('Realtime dispatch failed; inspect database readiness and queue age.'));
   server.on('error', () => { logger.fatal('Server failed to listen'); void pool.end(); process.exitCode = 1; });
-  let stopping = false;
   const stop = () => {
     if (stopping) return;
     stopping = true;

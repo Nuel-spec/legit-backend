@@ -6,7 +6,7 @@ import {rows} from '../auth/repository.js';
 import {AuthError,type AuthService} from '../auth/service.js';
 import {SupportService} from './service.js';
 import {sendMessage,historyQuery} from './validation.js';
-export function attachRealtime(server:HttpServer,auth:AuthService,service:SupportService,auto=true){
+export function attachRealtime(server:HttpServer,auth:AuthService,service:SupportService,auto=true,onWorkerError:()=>void=()=>{}){
   const io=new Server(server,{serveClient:false,maxHttpBufferSize:16384,transports:['websocket'],allowUpgrades:false});
   // No connection-state recovery bypass: database history is authoritative after fresh auth.
   io.use(async(socket,next)=>{
@@ -31,10 +31,10 @@ export function attachRealtime(server:HttpServer,auth:AuthService,service:Suppor
       return service.history(p,input.threadId,{after:input.after,limit:input.limit});
     });
   });
-  const worker=new RealtimeWorker(io,auth,service);let busy=false;
-  const timer=auto?setInterval(()=>{if(!busy){busy=true;void worker.runOne().catch(()=>{}).finally(()=>{busy=false;});}},500):undefined;
+  const worker=new RealtimeWorker(io,auth,service);let inFlight:Promise<void>|undefined;
+  const timer=auto?setInterval(()=>{if(!inFlight){inFlight=worker.runOne().then(()=>{},()=>onWorkerError()).finally(()=>{inFlight=undefined;});}},500):undefined;
   timer?.unref();io.on('close',()=>{if(timer)clearInterval(timer);});
-  return {io,worker,stop:()=>{if(timer)clearInterval(timer);return new Promise<void>(resolve=>io.close(()=>resolve()));}};
+  return {io,worker,stop:async()=>{if(timer)clearInterval(timer);await inFlight;await new Promise<void>(resolve=>io.close(()=>resolve()));}};
 }
 export class RealtimeWorker {
   constructor(readonly io:Server,readonly auth:AuthService,readonly service:SupportService){}

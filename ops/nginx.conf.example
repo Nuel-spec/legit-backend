@@ -1,0 +1,42 @@
+# http{} context. Replace the host and certificate paths after hosting/domain approval.
+log_format legit_safe '$request_id $request_method $status $request_time $upstream_response_time';
+limit_req_zone $binary_remote_addr zone=legit_api:10m rate=20r/s;
+map $http_upgrade $legit_upgrade { default upgrade; '' close; }
+map $http_origin $legit_origin_allowed {
+    default 0;
+    '' 1;
+    'https://staging.example.invalid' 1;
+}
+server {
+    listen 80;
+    server_name staging.example.invalid;
+    return 308 https://staging.example.invalid$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name staging.example.invalid;
+    ssl_certificate /etc/legit/tls/fullchain.pem;
+    ssl_certificate_key /etc/legit/tls/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    access_log /var/log/nginx/legit-access.log legit_safe;
+    # Standard Nginx error logs may contain request URLs. Keep access restricted and
+    # redact query credentials in the log collector; never export raw proxy logs.
+    error_log /var/log/nginx/legit-error.log crit;
+    client_max_body_size 5m;
+    client_body_timeout 15s;
+    if ($legit_origin_allowed = 0) { return 403; }
+    location / {
+        limit_req zone=legit_api burst=60 nodelay;
+        limit_req_status 429;
+        proxy_pass http://127.0.0.1:4000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $legit_upgrade;
+        proxy_read_timeout 75s;
+    }
+}

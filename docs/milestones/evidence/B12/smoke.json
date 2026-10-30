@@ -1,0 +1,50 @@
+{
+  "fakeOnly": true,
+  "providerCalls": 0,
+  "reports": [
+    {
+      "milestone": "B06",
+      "requests": 32,
+      "assertions": 79,
+      "failures": 0
+    },
+    {
+      "milestone": "B07",
+      "requests": 34,
+      "assertions": 87,
+      "failures": 0
+    },
+    {
+      "milestone": "B08",
+      "requests": 55,
+      "assertions": 138,
+      "failures": 0
+    },
+    {
+      "milestone": "B09",
+      "requests": 54,
+      "assertions": 142,
+      "failures": 0
+    },
+    {
+      "milestone": "B10",
+      "requests": 44,
+      "assertions": 75,
+      "failures": 0
+    },
+    {
+      "milestone": "B11",
+      "requests": 50,
+      "assertions": 75,
+      "failures": 0
+    },
+    {
+      "milestone": "B12",
+      "requests": 12,
+      "assertions": 36,
+      "failures": 0
+    }
+  ],
+  "requests": 281,
+  "assertions": 632
+}

@@ -1,0 +1,330 @@
+newman
+
+Legit Hair Backend
+
+□ B09
+└ Setup: login seller
+  POST http://127.0.0.1:49971/api/v1/auth/login [200 OK, 1.18kB, 707ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login other
+  POST http://127.0.0.1:49971/api/v1/auth/login [200 OK, 1.18kB, 660ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login admin
+  POST http://127.0.0.1:49971/api/v1/auth/login [200 OK, 1.18kB, 645ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login finance
+  POST http://127.0.0.1:49971/api/v1/auth/login [200 OK, 1.18kB, 623ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: held and available earnings
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 2.88kB, 50ms]
+  √  HTTP 200
+  √  Request ID
+  √  NGN mode
+  √  Held fixture remains held
+
+└ New: other seller isolation
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 1.4kB, 23ms]
+  √  HTTP 200
+  √  Request ID
+  √  No foreign earnings
+
+└ New: unauthenticated earnings denied
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [401 Unauthorized, 1.1kB, 6ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: seller cannot request payouts
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [403 Forbidden, 1.09kB, 18ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: finance cannot create administrator request
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [403 Forbidden, 1.09kB, 15ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: submit encrypted synthetic bank
+  POST http://127.0.0.1:49971/api/v1/seller/bank [201 Created, 1.31kB, 44ms]
+  √  HTTP 201
+  √  Request ID
+  √  Verified synthetic account
+
+└ New: bank replay
+  POST http://127.0.0.1:49971/api/v1/seller/bank [201 Created, 1.31kB, 16ms]
+  √  HTTP 201
+  √  Request ID
+  √  Same bank
+
+└ New: changed bank key conflict
+  POST http://127.0.0.1:49971/api/v1/seller/bank [409 Conflict, 1.1kB, 15ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: masked seller bank view
+  GET http://127.0.0.1:49971/api/v1/seller/bank [200 OK, 1.32kB, 12ms]
+  √  HTTP 200
+  √  Request ID
+  √  Full account hidden
+
+└ New: finance bank review list
+  GET http://127.0.0.1:49971/api/v1/finance/banks [200 OK, 1.32kB, 13ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: administrator cannot approve bank
+  PATCH http://127.0.0.1:49971/api/v1/finance/banks/749e4886-d07e-460c-ba71-849feb7f83d4 [403 Forbidden, 1.09kB, 14ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: separate finance approves bank
+  PATCH http://127.0.0.1:49971/api/v1/finance/banks/749e4886-d07e-460c-ba71-849feb7f83d4 [200 OK, 1.3kB, 19ms]
+  √  HTTP 200
+  √  Request ID
+  √  Bank approved
+
+└ New: read commission snapshot rule
+  GET http://127.0.0.1:49971/api/v1/admin/commission [200 OK, 1.1kB, 11ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: finance cannot change commission
+  PUT http://127.0.0.1:49971/api/v1/admin/commission [403 Forbidden, 1.09kB, 13ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: version commission for future orders
+  PUT http://127.0.0.1:49971/api/v1/admin/commission [200 OK, 1.1kB, 18ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: stale commission rejected
+  PUT http://127.0.0.1:49971/api/v1/admin/commission [409 Conflict, 1.11kB, 11ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: held funds cannot pay
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [409 Conflict, 1.11kB, 25ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: payout below minimum denied
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [400 Bad Request, 1.09kB, 9ms]
+  √  HTTP 400
+  √  Request ID
+  √  Error code
+
+└ New: administrator requests rejectable payout
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [201 Created, 1.39kB, 27ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: payout exact replay
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [201 Created, 1.39kB, 14ms]
+  √  HTTP 201
+  √  Request ID
+  √  Same payout
+
+└ New: changed payout conflict
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [409 Conflict, 1.1kB, 11ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: administrator approval denied
+  PATCH http://127.0.0.1:49971/api/v1/finance/payouts/1f08b368-4394-477d-9ef0-38d37778481a [403 Forbidden, 1.09kB, 11ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: seller approval denied
+  PATCH http://127.0.0.1:49971/api/v1/finance/payouts/1f08b368-4394-477d-9ef0-38d37778481a [403 Forbidden, 1.09kB, 11ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: finance rejects unsubmitted request
+  PATCH http://127.0.0.1:49971/api/v1/finance/payouts/1f08b368-4394-477d-9ef0-38d37778481a [200 OK, 1.38kB, 17ms]
+  √  HTTP 200
+  √  Request ID
+  √  Rejected
+
+└ New: rejected funds eligible again
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 2.88kB, 28ms]
+  √  HTTP 200
+  √  Request ID
+  √  No reservation remains
+
+└ New: repeated rejection is stale
+  PATCH http://127.0.0.1:49971/api/v1/finance/payouts/1f08b368-4394-477d-9ef0-38d37778481a [409 Conflict, 1.1kB, 12ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: request eligible full fixture payout
+  POST http://127.0.0.1:49971/api/v1/admin/payouts [201 Created, 1.39kB, 32ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: requested money reserved
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 2.88kB, 26ms]
+  √  HTTP 200
+  √  Request ID
+  √  Reserved
+
+└ New: other seller payout denied
+  GET http://127.0.0.1:49971/api/v1/seller/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d [404 Not Found, 1.09kB, 14ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: finance approves main payout
+  PATCH http://127.0.0.1:49971/api/v1/finance/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d [200 OK, 1.38kB, 38ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: reconcile original transfer
+  POST http://127.0.0.1:49971/api/v1/admin/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d/reconcile [200 OK, 1.55kB, 74ms]
+  √  HTTP 200
+  √  Request ID
+  √  Succeeded
+
+└ New: repeat transfer reconciliation
+  POST http://127.0.0.1:49971/api/v1/admin/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d/reconcile [200 OK, 1.55kB, 18ms]
+  √  HTTP 200
+  √  Request ID
+  √  Still succeeded
+
+└ New: seller payout details
+  GET http://127.0.0.1:49971/api/v1/seller/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d [200 OK, 1.55kB, 14ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: administrator payout details
+  GET http://127.0.0.1:49971/api/v1/admin/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d [200 OK, 1.55kB, 15ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: seller own payout list
+  GET http://127.0.0.1:49971/api/v1/seller/payouts [200 OK, 1.77kB, 14ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: administrator payout list
+  GET http://127.0.0.1:49971/api/v1/admin/payouts [200 OK, 1.77kB, 13ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: B08 audited return on paid-out fixture
+  POST http://127.0.0.1:49971/api/v1/admin/returns/orders/f7a35316-a97b-4a3f-b99e-58894e316a55 [201 Created, 1.32kB, 30ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: B08 return approval
+  PATCH http://127.0.0.1:49971/api/v1/admin/returns/7f1b3400-145d-4430-9f15-e844d61d615d/review [200 OK, 1.33kB, 32ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: B08 inspection
+  POST http://127.0.0.1:49971/api/v1/admin/returns/7f1b3400-145d-4430-9f15-e844d61d615d/inspection [200 OK, 1.34kB, 20ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: B08 refund reconciliation
+  POST http://127.0.0.1:49971/api/v1/admin/returns/7f1b3400-145d-4430-9f15-e844d61d615d/reconcile [200 OK, 1.43kB, 45ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: paid refund creates recovery not negative payout
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 4kB, 33ms]
+  √  HTTP 200
+  √  Request ID
+  √  Nonnegative available
+
+└ New: seller cannot approve recovery
+  PATCH http://127.0.0.1:49971/api/v1/finance/recoveries/245c90c0-47f9-4206-b508-c04a73d27907 [403 Forbidden, 1.09kB, 12ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: finance approves capped recovery
+  PATCH http://127.0.0.1:49971/api/v1/finance/recoveries/245c90c0-47f9-4206-b508-c04a73d27907 [200 OK, 1.09kB, 51ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: recovery and held balance stay distinct
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 4.01kB, 26ms]
+  √  HTTP 200
+  √  Request ID
+  √  Held funds not consumed
+
+└ New: settled payout cannot be rejected manually
+  PATCH http://127.0.0.1:49971/api/v1/finance/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d [409 Conflict, 1.11kB, 17ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: forged transfer webhook denied
+  POST http://127.0.0.1:49971/api/v1/payments/webhooks/paystack [401 Unauthorized, 1.11kB, 3ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: signed transfer webhook schedules verification
+  POST http://127.0.0.1:49971/api/v1/payments/webhooks/paystack [200 OK, 1.04kB, 13ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: duplicate signed transfer webhook
+  POST http://127.0.0.1:49971/api/v1/payments/webhooks/paystack [200 OK, 1.04kB, 10ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: verify scheduled original transfer again
+  POST http://127.0.0.1:49971/api/v1/admin/payouts/9760bd4e-9503-41d3-a0c7-e8d75c6bc92d/reconcile [200 OK, 1.55kB, 50ms]
+  √  HTTP 200
+  √  Request ID
+  √  No second payment
+
+└ New: final source-linked statement
+  GET http://127.0.0.1:49971/api/v1/seller/earnings [200 OK, 4.01kB, 29ms]
+  √  HTTP 200
+  √  Request ID
+  √  No negative available
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                54 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                54 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 2 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │               142 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 8.7s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 29.36kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 69ms [min: 3ms, max: 707ms, s.d.: 167ms] │
+└─────────────────────────────────────────────────────────────────┘
+(node:14812) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

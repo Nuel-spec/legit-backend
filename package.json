@@ -41,7 +41,13 @@
     "marketing:drain": "tsx src/marketing/cli.ts",
     "marketing:work": "tsx src/marketing/cli.ts --watch",
     "seed:b11": "node scripts/seed-b11.mjs",
-    "seed:b11:local": "node scripts/seed-b11.mjs --local-development"
+    "seed:b11:local": "node scripts/seed-b11.mjs --local-development",
+    "ops:check": "tsx src/operations/cli.ts",
+    "test:release:load": "node scripts/verify-b12-load.mjs",
+    "test:release:restore": "node scripts/verify-b12-restore.mjs",
+    "test:release:smoke": "node scripts/verify-b12-smoke.mjs",
+    "test:release:workers": "node scripts/verify-b12-workers.mjs",
+    "test:release:artifacts": "node scripts/check-b12-artifacts.mjs"
   },
   "dependencies": {
     "dotenv": "18.0.7",

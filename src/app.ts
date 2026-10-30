@@ -36,9 +36,10 @@ import {MerchandisingService} from './merchandising/service.js';
 import {ReportingService} from './reporting/service.js';
 import type {TransferProvider} from './earnings/provider.js';
 
-export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService; payments?:PaymentProvider|false }) {
+export function createApp(dependencies: { ready: () => Promise<void>; logger: Logger; auth?: AuthService; payments?:PaymentProvider|false;trustProxy?:'none'|'loopback' }) {
   const app = express();
   app.disable('x-powered-by');
+  if(dependencies.trustProxy==='loopback')app.set('trust proxy','loopback');
   app.use(helmet());
   app.use((req, res, next) => {
     const supplied = req.get('x-request-id');
@@ -58,8 +59,9 @@ export function createApp(dependencies: { ready: () => Promise<void>; logger: Lo
     res.json({data:await payments.webhook(req.body,req.get('x-paystack-signature')),meta:{requestId:res.locals.requestId}});
   });
   app.use(express.json({ limit: '32kb' }));
-  app.get('/health', (_req, res) => res.json({ data: { status: 'ok' }, meta: { requestId: res.locals.requestId } }));
+  app.get('/health', (_req, res) => res.set('Cache-Control','no-store').json({ data: { status: 'ok' }, meta: { requestId: res.locals.requestId } }));
   app.get('/ready', async (_req, res) => {
+    res.set('Cache-Control','no-store');
     try { await dependencies.ready(); }
     catch { res.status(503).json({ error: { code: 'NOT_READY', message: 'Service unavailable' }, meta: { requestId: res.locals.requestId } }); return; }
     res.json({ data: { status: 'ready' }, meta: { requestId: res.locals.requestId } });

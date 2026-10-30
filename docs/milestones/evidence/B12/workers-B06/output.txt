@@ -1,0 +1,1 @@
+{"database":"isolated MySQL 8.4","checks":5,"passed":5,"failed":0,"reservationLifetimeSeconds":900,"processFirstDrainReleased":1,"processSecondDrainReleased":0,"stockRestoredOnce":true,"terminalStatusAndEventsPersisted":true}

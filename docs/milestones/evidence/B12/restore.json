@@ -1,0 +1,30 @@
+{
+  "source": "guarded disposable MySQL 8.4",
+  "target": "legit_hair_b12_restore_1793317056231",
+  "syntheticOnly": true,
+  "providerCalls": 0,
+  "nonemptyFinancialTables": [
+    "payment_ledger",
+    "refund_ledger",
+    "earnings_entries",
+    "payouts",
+    "seller_banks"
+  ],
+  "backupBytes": 371631,
+  "restoreMs": 5896.173900000001,
+  "tablesCompared": 68,
+  "rowsCompared": 1130,
+  "decryptedEmailJobs": 17,
+  "restoredSupportLeaseRecovered": true,
+  "restoredSuppressedRecipientNeverSent": true,
+  "allTableContentsEqual": true,
+  "migrationRerunUnchanged": true,
+  "checksumMismatchRejected": true,
+  "forwardMetadataRepair": true,
+  "encryptedMessagesAndJobsReadable": true,
+  "wrongKeyRejected": true,
+  "suppressionAndExpiredLeasesPreserved": true,
+  "financeMutexPreserved": true,
+  "retainedDataUntouched": true,
+  "passed": true
+}

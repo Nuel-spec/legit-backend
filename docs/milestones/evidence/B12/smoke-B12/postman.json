@@ -1,0 +1,270 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B12 synthetic fake payments; no real provider acceptance; synthetic data only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 36,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 12,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 0,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "1. Process health",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Response contract",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "2. Migrated database ready",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Response contract",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "3. Request ID round trip",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Response contract",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "4. Public categories",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "5. Public product browse",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "6. Bounded page size",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "7. Invalid product ID",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "8. Unknown query rejected",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "9. Unknown route safe response",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "Response contract",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10. Guest support denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11. Guest campaign creation denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12. Malformed JSON safely rejected",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID present",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        },
+        {
+          "name": "Response contract",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

@@ -250,6 +250,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -404,6 +407,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -542,6 +548,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -597,6 +606,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -680,6 +692,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -785,6 +800,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -858,6 +876,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -929,6 +950,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -1049,6 +1073,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -1169,6 +1196,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       },
@@ -1304,6 +1334,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -1497,6 +1530,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -1653,6 +1689,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -1783,6 +1822,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -2145,6 +2187,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -2421,6 +2466,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -2682,6 +2730,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -2972,6 +3023,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -3171,6 +3225,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -3714,6 +3771,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "requestBody": {
@@ -4037,6 +4097,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -4130,6 +4193,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": []
@@ -4257,6 +4323,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [],
@@ -4421,6 +4490,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -4544,6 +4616,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -4713,6 +4788,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -4809,6 +4887,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -4880,6 +4961,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5005,6 +5089,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5169,6 +5256,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5276,6 +5366,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5390,6 +5483,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5606,6 +5702,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5834,6 +5933,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -5961,6 +6063,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -6064,6 +6169,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -6210,6 +6318,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -6374,6 +6485,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -6481,6 +6595,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -6595,6 +6712,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -6811,6 +6931,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -7039,6 +7162,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -7166,6 +7292,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -7269,6 +7398,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -7435,6 +7567,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         },
         "parameters": [
@@ -14516,6 +14651,9 @@
           },
           "500": {
             "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -14639,6 +14777,9 @@
           },
           "500": {
             "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -14800,6 +14941,9 @@
           },
           "500": {
             "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -14920,6 +15064,9 @@
           },
           "500": {
             "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -15078,6 +15225,9 @@
           },
           "500": {
             "description": "Safe error envelope; exact codes and meaning in B06.md"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -17786,6 +17936,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -17860,6 +18013,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -17940,6 +18096,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -17996,6 +18155,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18083,6 +18245,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18135,6 +18300,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18191,6 +18359,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       },
@@ -18292,6 +18463,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18411,6 +18585,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18531,6 +18708,9 @@
           },
           "422": {
             "description": "EXPORT_TOO_LARGE / REPORT_TOO_LARGE"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18597,6 +18777,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       },
@@ -18644,6 +18827,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18694,6 +18880,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       },
@@ -18776,6 +18965,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18845,6 +19037,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       },
@@ -18919,6 +19114,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -18979,6 +19177,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19019,6 +19220,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       },
@@ -19089,6 +19293,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19142,6 +19349,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19198,6 +19408,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19270,6 +19483,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19341,6 +19557,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19391,6 +19610,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19451,6 +19673,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }
@@ -19501,6 +19726,9 @@
           },
           "429": {
             "description": "RATE_LIMITED"
+          },
+          "503": {
+            "description": "Temporary database queue saturation: DATABASE_BUSY with Retry-After: 1. /ready reports NOT_READY when its checks fail."
           }
         }
       }

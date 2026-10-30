@@ -1,0 +1,215 @@
+newman
+
+Legit Hair Backend
+
+□ B07
+└ Setup: login seller
+  POST http://127.0.0.1:49958/api/v1/auth/login [200 OK, 1.18kB, 617ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login other
+  POST http://127.0.0.1:49958/api/v1/auth/login [200 OK, 1.18kB, 582ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: login admin
+  POST http://127.0.0.1:49958/api/v1/auth/login [200 OK, 1.18kB, 549ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: customer basket
+  POST http://127.0.0.1:49958/api/v1/baskets [201 Created, 1.12kB, 23ms]
+  √  HTTP success
+  √  Request ID
+
+└ Setup: seller item
+  POST http://127.0.0.1:49958/api/v1/baskets/items [200 OK, 1.21kB, 32ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: fresh quote
+  POST http://127.0.0.1:49958/api/v1/checkout/quotes [201 Created, 2.08kB, 27ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: reserved order
+  POST http://127.0.0.1:49958/api/v1/orders [201 Created, 3.57kB, 38ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: unpaid receipt denied
+  GET http://127.0.0.1:49958/api/v1/orders/7b3a6259-4043-4e68-b1e6-e73599baeb34/receipt [409 Conflict, 1.1kB, 17ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: initialize payment
+  POST http://127.0.0.1:49958/api/v1/payments/initialize [200 OK, 1.37kB, 32ms]
+  √  HTTP 200
+  √  Request ID
+  √  Fake mode only
+
+└ New: replay initialization
+  POST http://127.0.0.1:49958/api/v1/payments/initialize [200 OK, 1.37kB, 20ms]
+  √  HTTP 200
+  √  Request ID
+  √  Same reference
+
+└ New: changed initialization key denied
+  POST http://127.0.0.1:49958/api/v1/payments/initialize [409 Conflict, 1.1kB, 15ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ New: other customer cannot verify
+  POST http://127.0.0.1:49958/api/v1/payments/verify [404 Not Found, 1.09kB, 13ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: callback tampering denied
+  POST http://127.0.0.1:49958/api/v1/payments/verify [400 Bad Request, 1.09kB, 9ms]
+  √  HTTP 400
+  √  Request ID
+  √  Error code
+
+└ New: forged webhook denied
+  POST http://127.0.0.1:49958/api/v1/payments/webhooks/paystack [401 Unauthorized, 1.11kB, 5ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: signed webhook schedules verification
+  POST http://127.0.0.1:49958/api/v1/payments/webhooks/paystack [200 OK, 1.04kB, 10ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: duplicate webhook acknowledged
+  POST http://127.0.0.1:49958/api/v1/payments/webhooks/paystack [200 OK, 1.04kB, 12ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: verify payment server-side
+  POST http://127.0.0.1:49958/api/v1/payments/verify [200 OK, 1.36kB, 38ms]
+  √  HTTP 200
+  √  Request ID
+  √  Paid
+
+└ New: replay paid verification
+  POST http://127.0.0.1:49958/api/v1/payments/verify [200 OK, 1.36kB, 12ms]
+  √  HTTP 200
+  √  Request ID
+  √  Still paid
+
+└ New: download paid receipt
+  GET http://127.0.0.1:49958/api/v1/orders/7b3a6259-4043-4e68-b1e6-e73599baeb34/receipt [200 OK, 1.85kB, 12ms]
+  √  HTTP 200
+  √  Request ID
+  √  Receipt attachment
+  √  NGN receipt
+
+└ New: other customer receipt denied
+  GET http://127.0.0.1:49958/api/v1/orders/7b3a6259-4043-4e68-b1e6-e73599baeb34/receipt [404 Not Found, 1.09kB, 12ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: staff receipt override denied
+  GET http://127.0.0.1:49958/api/v1/orders/7b3a6259-4043-4e68-b1e6-e73599baeb34/receipt [403 Forbidden, 1.09kB, 10ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+└ New: paid cancellation denied
+  PATCH http://127.0.0.1:49958/api/v1/orders/7b3a6259-4043-4e68-b1e6-e73599baeb34/status [409 Conflict, 1.11kB, 11ms]
+  √  HTTP 409
+  √  Request ID
+  √  Error code
+
+└ Setup: guest basket
+  POST http://127.0.0.1:49958/api/v1/baskets [201 Created, 1.18kB, 10ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: guest item
+  POST http://127.0.0.1:49958/api/v1/baskets/items [200 OK, 1.21kB, 16ms]
+  √  HTTP 200
+  √  Request ID
+
+└ Setup: guest quote
+  POST http://127.0.0.1:49958/api/v1/checkout/quotes [201 Created, 2.08kB, 18ms]
+  √  HTTP 201
+  √  Request ID
+
+└ Setup: guest order
+  POST http://127.0.0.1:49958/api/v1/orders [201 Created, 3.63kB, 23ms]
+  √  HTTP 201
+  √  Request ID
+
+└ New: initialize guest payment
+  POST http://127.0.0.1:49958/api/v1/payments/initialize [200 OK, 1.37kB, 22ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: verify guest payment
+  POST http://127.0.0.1:49958/api/v1/payments/verify [200 OK, 1.36kB, 25ms]
+  √  HTTP 200
+  √  Request ID
+  √  Paid
+
+└ New: guest receipt
+  GET http://127.0.0.1:49958/api/v1/orders/1a33b28d-aa48-4a4b-960b-b9c387ca5a12/receipt [200 OK, 1.85kB, 9ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: customer cannot download guest receipt
+  GET http://127.0.0.1:49958/api/v1/orders/1a33b28d-aa48-4a4b-960b-b9c387ca5a12/receipt [404 Not Found, 1.09kB, 12ms]
+  √  HTTP 404
+  √  Request ID
+  √  Error code
+
+└ New: basket secret cannot download guest receipt
+  GET http://127.0.0.1:49958/api/v1/orders/1a33b28d-aa48-4a4b-960b-b9c387ca5a12/receipt [401 Unauthorized, 1.1kB, 2ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: unauthenticated receipt denied
+  GET http://127.0.0.1:49958/api/v1/orders/1a33b28d-aa48-4a4b-960b-b9c387ca5a12/receipt [401 Unauthorized, 1.1kB, 3ms]
+  √  HTTP 401
+  √  Request ID
+  √  Error code
+
+└ New: administrator review list
+  GET http://127.0.0.1:49958/api/v1/admin/payments/review [200 OK, 1.05kB, 13ms]
+  √  HTTP 200
+  √  Request ID
+
+└ New: customer review list denied
+  GET http://127.0.0.1:49958/api/v1/admin/payments/review [403 Forbidden, 1.09kB, 11ms]
+  √  HTTP 403
+  √  Request ID
+  √  Error code
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                34 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                34 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 2 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                87 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 5.1s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 15.06kB (approx)                           │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 66ms [min: 2ms, max: 617ms, s.d.: 161ms] │
+└─────────────────────────────────────────────────────────────────┘
+(node:31552) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)

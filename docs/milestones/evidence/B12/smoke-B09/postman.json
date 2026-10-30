@@ -1,0 +1,946 @@
+{
+  "database": "MySQL 8.4 guarded disposable schema",
+  "scope": "B09 synthetic fake payments; no real provider acceptance; synthetic data only",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 54,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 56,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 54,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 54,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 54,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 142,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 54,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 2,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "failures": [],
+  "executions": [
+    {
+      "name": "Setup: login seller",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login other",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login admin",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: login finance",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: held and available earnings",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "NGN mode",
+          "passed": true
+        },
+        {
+          "name": "Held fixture remains held",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other seller isolation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "No foreign earnings",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: unauthenticated earnings denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller cannot request payouts",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance cannot create administrator request",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: submit encrypted synthetic bank",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Verified synthetic account",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: bank replay",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same bank",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: changed bank key conflict",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: masked seller bank view",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Full account hidden",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance bank review list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator cannot approve bank",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: separate finance approves bank",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Bank approved",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: read commission snapshot rule",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance cannot change commission",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: version commission for future orders",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: stale commission rejected",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: held funds cannot pay",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: payout below minimum denied",
+      "status": 400,
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator requests rejectable payout",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: payout exact replay",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Same payout",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: changed payout conflict",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator approval denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller approval denied",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance rejects unsubmitted request",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Rejected",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: rejected funds eligible again",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "No reservation remains",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: repeated rejection is stale",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: request eligible full fixture payout",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: requested money reserved",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Reserved",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: other seller payout denied",
+      "status": 404,
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance approves main payout",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: reconcile original transfer",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Succeeded",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: repeat transfer reconciliation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Still succeeded",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller payout details",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator payout details",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller own payout list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: administrator payout list",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: B08 audited return on paid-out fixture",
+      "status": 201,
+      "assertions": [
+        {
+          "name": "HTTP 201",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: B08 return approval",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: B08 inspection",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "Setup: B08 refund reconciliation",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: paid refund creates recovery not negative payout",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Nonnegative available",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: seller cannot approve recovery",
+      "status": 403,
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: finance approves capped recovery",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: recovery and held balance stay distinct",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Held funds not consumed",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: settled payout cannot be rejected manually",
+      "status": 409,
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: forged transfer webhook denied",
+      "status": 401,
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "Error code",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: signed transfer webhook schedules verification",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: duplicate signed transfer webhook",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: verify scheduled original transfer again",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "No second payment",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "New: final source-linked statement",
+      "status": 200,
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "Request ID",
+          "passed": true
+        },
+        {
+          "name": "No negative available",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
