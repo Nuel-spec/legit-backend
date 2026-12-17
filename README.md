@@ -4,6 +4,8 @@ A TypeScript and Express REST API for an e-commerce platform, built around custo
 
 The project focuses on backend architecture, secure API design, database management, transactional workflows, and reliable background processing.
 
+[![Backend Checks](https://github.com/Nuel-spec/legit-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Nuel-spec/legit-backend/actions/workflows/ci.yml)
+
 ## Tech Stack
 
 - **Runtime:** Node.js 24
