@@ -27,6 +27,58 @@ The project focuses on backend architecture, secure API design, database managem
 - Support messaging, notifications, and background workers.
 - Health checks, readiness checks, database migrations, and release tooling.
 
+  
+## System Architecture
+
+Legit Backend uses a modular, service-oriented architecture built with Node.js, Express and TypeScript.
+
+The application separates HTTP routing, business logic, data access, real-time communication and background processing.
+
+```mermaid
+flowchart TB
+    Client["Web / Mobile Clients"] --> HTTP["HTTP Server"]
+    API["API Clients"] --> HTTP
+
+    subgraph Runtime["Node.js Runtime"]
+        Bootstrap["server.ts<br/>Configuration · Logger · Database Pool"]
+        App["app.ts<br/>Express 5 · Security · Middleware"]
+        HTTP --> App
+        Bootstrap --> App
+
+        subgraph Modules["REST API · /api/v1"]
+            Auth["Authentication"]
+            Sellers["Sellers"]
+            Catalogue["Catalogue"]
+            Basket["Baskets & Checkout"]
+            Orders["Orders"]
+            Payments["Payments"]
+            Fulfilment["Fulfilment"]
+            Earnings["Earnings"]
+            Support["Support"]
+            Merchandising["Merchandising"]
+            Reporting["Reporting"]
+        end
+
+        App --> Modules
+        Modules --> Services["Business Services"]
+        Services --> Repositories["Repositories / Data Access"]
+
+        Socket["Socket.IO<br/>Authenticated WebSocket"]
+        App --- Socket
+
+        Workers["Background Workers<br/>Reservations · Email · Marketing"]
+        Services --> Workers
+    end
+
+    Repositories --> DB[("MySQL 8.4")]
+    Workers --> DB
+    Payments -.-> Provider["Payment Provider"]
+    Socket --> Clients["Connected Clients"]
+
+    DevDB["MariaDB 10.4<br/>Local Development"] -.-> Repositories
+```
+
+
 ## Engineering Highlights
 
 - Structured TypeScript application with clearly separated responsibilities.
