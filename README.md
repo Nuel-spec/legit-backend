@@ -122,16 +122,18 @@ npm run test:integration
 
 See the project documentation for database setup and test requirements.
 
+
 ## Documentation
 
-Additional project documentation covers:
+Project documentation is organised to make the API, architecture, development workflow, and release process easy to explore.
 
-- API contracts and OpenAPI specifications.
-- Architecture decisions.
-- Database and migration guides.
-- Feature and milestone documentation.
-- Testing evidence.
-- Release procedures.
+- [API Documentation](docs/api/README.md) — API conventions, endpoints, response formats, and feature-level documentation.
+- [OpenAPI Specification](docs/api/openapi.json) — machine-readable API contract.
+- [Architecture Decisions](docs/decisions/) — technical decisions and their rationale.
+- [Milestone Documentation](docs/milestones/) — implementation scope and progress.
+- [MySQL Setup](docs/local-mysql.md) — database setup and configuration.
+- [MariaDB Local Development](docs/local-mariadb.md) — local compatibility setup.
+- [Release Handover](docs/release-handover.md) — release and operational notes.
 
 ## Project Status
 
